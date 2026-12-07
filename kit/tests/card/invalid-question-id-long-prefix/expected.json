@@ -1,0 +1,25 @@
+{
+  "case": "invalid-question-id-long-prefix",
+  "note": "K8: the prefix is at most 6 characters",
+  "cards": {
+    ".kickoff/card.json": {
+      "reader": {
+        "outcome": "parsed",
+        "warnings": [
+          "bad-value"
+        ],
+        "stale": null,
+        "flags": [],
+        "next": 0,
+        "blockers": 0,
+        "questions": 0
+      },
+      "doctor": {
+        "ok": false,
+        "rules": [
+          "invalid"
+        ]
+      }
+    }
+  }
+}

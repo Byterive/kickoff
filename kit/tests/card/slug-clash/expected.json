@@ -1,0 +1,60 @@
+{
+  "case": "slug-clash",
+  "note": "two folders with the same repo under different parents; a reference to that slug is ambiguous",
+  "cards": {
+    "a/project-a/.kickoff/card.json": {
+      "reader": {
+        "outcome": "parsed",
+        "warnings": [],
+        "stale": null,
+        "flags": [
+          "repo-name-used-twice"
+        ],
+        "next": 0,
+        "blockers": 0,
+        "questions": 0
+      },
+      "doctor": {
+        "ok": true,
+        "rules": []
+      }
+    },
+    "b/project-a/.kickoff/card.json": {
+      "reader": {
+        "outcome": "parsed",
+        "warnings": [],
+        "stale": null,
+        "flags": [
+          "repo-name-used-twice"
+        ],
+        "next": 0,
+        "blockers": 0,
+        "questions": 0
+      },
+      "doctor": {
+        "ok": true,
+        "rules": []
+      }
+    },
+    "c/project-b/.kickoff/card.json": {
+      "reader": {
+        "outcome": "parsed",
+        "warnings": [],
+        "stale": null,
+        "flags": [],
+        "next": 0,
+        "blockers": 1,
+        "questions": 0
+      },
+      "doctor": {
+        "ok": true,
+        "rules": []
+      }
+    }
+  },
+  "refs": {
+    "c/project-b/.kickoff/card.json": {
+      "project-a:p1-s1": "ambiguous"
+    }
+  }
+}

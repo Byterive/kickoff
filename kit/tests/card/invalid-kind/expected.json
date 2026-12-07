@@ -1,0 +1,18 @@
+{
+  "case": "invalid-kind",
+  "note": "not our file: reader ignores it without a warning",
+  "cards": {
+    ".kickoff/card.json": {
+      "reader": {
+        "outcome": "ignored",
+        "warnings": []
+      },
+      "doctor": {
+        "ok": false,
+        "rules": [
+          "wrong-kind"
+        ]
+      }
+    }
+  }
+}

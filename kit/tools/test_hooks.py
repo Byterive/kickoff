@@ -8,6 +8,8 @@ hooks.json: the co-author and delete hooks are registered for both Bash and Powe
 """
 import json
 import os
+import re
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -25,8 +27,8 @@ def run_hook(name, command, env_extra=None, cwd=None):
                           env=env, cwd=cwd).returncode
 
 
-def check(name, ok):
-    print(("PASS " if ok else "FAIL ") + name)
+def check(name, ok, detail=""):
+    print(("PASS " if ok else "FAIL ") + name + ("" if ok else f"  {str(detail)[:300]}"))
     if not ok:
         fails.append(name)
 
@@ -119,6 +121,158 @@ with tempfile.TemporaryDirectory() as d:
     (other / ".git").mkdir(parents=True)
     r = subprocess.run([sys.executable, str(HOOKS / "reindex_if_project.py")], cwd=other, capture_output=True, text=True)
     check("reindex hook stops at a repository top without a status file", r.returncode == 0 and not (other / "INDEX.md").exists())
+
+# R24 K-01: the Stop hook runs the bundled build_index.py; a project's own script only after trust.py recorded its hash outside the project
+import hashlib  # noqa: E402
+import shutil  # noqa: E402
+
+TOOLS = HOOKS.parent / "kit" / "tools"
+FMT = "---\ntitle: T\nsummary: Test.\nkeywords: [t]\nstatus: draft\nupdated: 2026-11-02\n---\n"
+LOCAL_SCRIPT = "import pathlib, sys\npathlib.Path(sys.argv[1], 'LOCAL_RAN').write_text('ran')\n"
+
+
+def home_env(home):
+    return dict(os.environ, USERPROFILE=str(home), HOME=str(home), CLAUDE_PLUGIN_ROOT=str(HOOKS.parent))
+
+
+def reindex(root, home):
+    return subprocess.run([sys.executable, str(HOOKS / "reindex_if_project.py")], cwd=root, capture_output=True, text=True, env=home_env(home))
+
+
+def trust(root, home, *flags):
+    return subprocess.run([sys.executable, str(TOOLS / "trust.py"), str(root), *flags], capture_output=True, text=True, env=home_env(home))
+
+
+def apply_trust(root, home):
+    """What /kickoff:trust does: read the status (it prints the sha256), then --apply --sha256 <that hash>."""
+    m = re.search(r"sha256\s*: ([0-9a-f]{64})", trust(root, home).stdout)
+    return trust(root, home, "--apply", "--sha256", m.group(1)) if m else trust(root, home, "--apply")
+
+
+def make_project(base, name="proj"):
+    r = Path(base) / name
+    (r / "tools").mkdir(parents=True)
+    (r / "PROJECT_STATUS.md").write_text(FMT + "# s\n", encoding="utf-8")
+    (r / "tools" / "build_index.py").write_text(LOCAL_SCRIPT, encoding="utf-8")
+    return r
+
+
+with tempfile.TemporaryDirectory() as d:
+    home = Path(d) / "home"
+    (home / ".claude").mkdir(parents=True)
+    r = make_project(d)
+    ran = r / "LOCAL_RAN"
+    tf = home / ".claude" / "kickoff" / "trust.json"
+    p = reindex(r, home)
+    check("K-01 untrusted local build_index.py is not run", p.returncode == 0 and not ran.exists())
+    check("K-01 the bundled script ran instead (INDEX.md written)", (r / "INDEX.md").exists())
+    p = trust(r, home)
+    check("K-01 trust.py without --apply shows the source and records nothing",
+          p.returncode == 0 and "LOCAL_RAN" in p.stdout and "changed nothing" in p.stdout and not tf.exists(), p.stdout + p.stderr)
+    check("K-01 trust.py prints the sha256 and the line count", "sha256" in p.stdout and "lines" in p.stdout)
+    p = apply_trust(r, home)
+    check("K-01 trust --apply records the hash outside the project", p.returncode == 0 and tf.exists() and "trusted: sha256" in p.stdout, p.stdout + p.stderr)
+    check("K-01 the record is not inside the project", not (r / ".kickoff").exists())
+    # Q60: --apply is bound to the sha256 shown; Q61: a link or junction on the path is refused
+    tf.unlink()
+    p = trust(r, home, "--apply")
+    check("Q60 --apply without --sha256 is refused and records nothing", p.returncode != 0 and "refused" in p.stderr and not tf.exists(), p.stdout + p.stderr)
+    p = trust(r, home, "--apply", "--sha256", "0" * 64)
+    check("Q60 --apply with a hash that is not the file's is refused, names the new hash, records nothing",
+          p.returncode != 0 and "changed since you read it" in p.stderr and not tf.exists(), p.stdout + p.stderr)
+    p = apply_trust(r, home)
+    check("Q60 --apply with the shown hash records it", p.returncode == 0 and tf.exists(), p.stdout + p.stderr)
+    check("Q60 the status run names the sha256 to pass to --apply", "--apply --sha256 " + re.search(r"sha256\s*: ([0-9a-f]{64})", trust(r, home).stdout).group(1) in trust(r, home).stdout)
+    # the hash is checked once and the recorded hash is that one: a file that is not the one you read is never trusted, not even briefly
+    tf.unlink()
+    probe = ("import sys, pathlib\nsys.path.insert(0, sys.argv[1])\nimport trust_lib as t\nr = pathlib.Path(sys.argv[2])\n"
+             "try:\n    t.record(r, expect='0' * 64)\nexcept ValueError:\n    print('refused')\nprint(t.is_trusted(r))\n")
+    p = subprocess.run([sys.executable, "-c", probe, str(TOOLS), str(r)], capture_output=True, text=True, env=home_env(home))
+    check("Q60 trust_lib.record(expect=wrong hash) writes no record at all", p.stdout.split() == ["refused", "False"] and not tf.exists(), p.stdout + p.stderr)
+    # a project folder named like the hash is still the project (the hash is skipped by position, not by value)
+    h = re.search(r"sha256\s*: ([0-9a-f]{64})", trust(r, home).stdout).group(1)
+    named = Path(tempfile.mkdtemp(dir=str(Path(r).parent))) / h
+    (named / "tools").mkdir(parents=True)
+    (named / "PROJECT_STATUS.md").write_text("x", encoding="utf-8")
+    shutil.copy2(r / "tools" / "build_index.py", named / "tools" / "build_index.py")
+    p = subprocess.run([sys.executable, str(TOOLS / "trust.py"), h, "--apply", "--sha256", h], capture_output=True, text=True, env=home_env(home), cwd=str(named.parent))
+    check("Q60 a folder named like the hash is taken as the project, not dropped", "project : " + str(named) in p.stdout and p.returncode == 0, p.stdout + p.stderr)
+    with tempfile.TemporaryDirectory() as lk:
+        real = Path(lk) / "real"
+        (real / "tools").mkdir(parents=True)
+        (real / "PROJECT_STATUS.md").write_text("x", encoding="utf-8")
+        (real / "tools" / "build_index.py").write_text(LOCAL_SCRIPT, encoding="utf-8")
+        linked = Path(lk) / "linked"
+        (linked).mkdir()
+        made = False
+        if os.name == "nt":
+            made = subprocess.run(["cmd", "/c", "mklink", "/J", str(linked / "tools"), str(real / "tools")], capture_output=True).returncode == 0
+        else:
+            try:
+                os.symlink(real / "tools", linked / "tools")
+                made = True
+            except OSError:
+                pass
+        if made:
+            p = trust(linked, home)
+            check("Q61 a tools/ folder that is a junction or link is refused by trust.py", p.returncode != 0 and "link or junction" in p.stderr, p.stdout + p.stderr)
+            sys.path.insert(0, str(TOOLS))
+            import trust_lib
+            check("Q61 trust_lib.usable() is False for a script inside a linked tools/ folder", trust_lib.usable(linked / "tools" / "build_index.py") is False and trust_lib.usable(real / "tools" / "build_index.py") is True)
+        else:
+            print("SKIP Q61 could not create a junction or symlink here")
+    tf.unlink()
+    apply_trust(r, home)
+    reindex(r, home)
+    check("K-01 trusted local script runs", ran.exists())
+    ran.unlink()
+    (r / "tools" / "build_index.py").write_text(LOCAL_SCRIPT + "# edited\n", encoding="utf-8")
+    reindex(r, home)
+    check("K-01 an edited script loses trust", not ran.exists())
+    apply_trust(r, home)
+    reindex(r, home)
+    check("K-01 trusting the new hash works again", ran.exists())
+    ran.unlink()
+    copy = Path(d) / "copy"
+    shutil.copytree(r, copy)
+    (copy / "LOCAL_RAN").unlink(missing_ok=True)
+    reindex(copy, home)
+    check("K-01 trust is per project folder (a copy elsewhere is untrusted)", not (copy / "LOCAL_RAN").exists())
+    (copy / ".kickoff").mkdir()
+    h = hashlib.sha256((copy / "tools" / "build_index.py").read_bytes()).hexdigest()
+    (copy / ".kickoff" / "trust.json").write_text(json.dumps({"schema": 1, "projects": {str(copy): {"build_index_sha256": h}}}), encoding="utf-8")
+    reindex(copy, home)
+    check("K-01 a trust record shipped inside the project is ignored", not (copy / "LOCAL_RAN").exists())
+    p = trust(r, home, "--revoke")
+    reindex(r, home)
+    check("K-01 --revoke makes the hook ignore the local script again", "removed" in p.stdout and not ran.exists())
+    apply_trust(r, home)
+    tf.write_text("{damaged", encoding="utf-8")
+    p = reindex(r, home)
+    check("K-01 a damaged trust record means untrusted, hook still exits 0", p.returncode == 0 and not ran.exists())
+    tf.unlink()
+    # doctor: WARN when the local script differs and is untrusted, OK when trusted, silent for an unmodified copy
+    sys.path.insert(0, str(TOOLS))
+    import doctor_extra  # noqa: E402
+    saved = {k: os.environ.get(k) for k in ("USERPROFILE", "HOME", "CLAUDE_PLUGIN_ROOT")}
+    os.environ["USERPROFILE"] = os.environ["HOME"] = str(home)
+    os.environ["CLAUDE_PLUGIN_ROOT"] = str(HOOKS.parent)
+    try:
+        lv = [x[0] for x in doctor_extra.index_trust_checks(r)]
+        check("K-01 doctor warns about a differing, untrusted script", lv == ["WARN"], lv)
+        apply_trust(r, home)
+        lv = [x[0] for x in doctor_extra.index_trust_checks(r)]
+        check("K-01 doctor says OK once it is trusted", lv == ["OK"], lv)
+        tf.unlink()
+        (r / "tools" / "build_index.py").write_bytes((TOOLS / "build_index.py").read_bytes())
+        lv = [x[0] for x in doctor_extra.index_trust_checks(r)]
+        check("K-01 doctor is silent for an unmodified copy of the bundled script", lv == [], lv)
+    finally:
+        for k, v in saved.items():
+            if v is None:
+                os.environ.pop(k, None)
+            else:
+                os.environ[k] = v
 
 # Claude contribution line option: .kickoff/attribution.json (tools/attribution.py) lets the trailer through
 sys.path.insert(0, str(HOOKS.parent / "kit" / "tools"))

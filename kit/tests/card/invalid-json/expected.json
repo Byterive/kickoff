@@ -1,0 +1,20 @@
+{
+  "case": "invalid-json",
+  "note": "truncated file",
+  "cards": {
+    ".kickoff/card.json": {
+      "reader": {
+        "outcome": "ignored",
+        "warnings": [
+          "bad-json"
+        ]
+      },
+      "doctor": {
+        "ok": false,
+        "rules": [
+          "bad-json"
+        ]
+      }
+    }
+  }
+}

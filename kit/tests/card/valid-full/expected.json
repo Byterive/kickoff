@@ -1,0 +1,21 @@
+{
+  "case": "valid-full",
+  "note": "every key, next 3, all three blocker kinds, a plain and a prefixed question id",
+  "cards": {
+    ".kickoff/card.json": {
+      "reader": {
+        "outcome": "parsed",
+        "warnings": [],
+        "stale": null,
+        "flags": [],
+        "next": 3,
+        "blockers": 3,
+        "questions": 2
+      },
+      "doctor": {
+        "ok": true,
+        "rules": []
+      }
+    }
+  }
+}

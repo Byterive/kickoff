@@ -3,7 +3,7 @@
 
 Usage: python upgrade.py [project_root] [--apply] [--profile NAME] [--guide none|local] [--refresh-tools]
                          [--fields none|fields|plan] [--sections yes|no] [--clarity yes|no]
-Adds what is missing and never overwrites: DECISIONS.md, NEXT.md, tools/doctor.py, tools/proj_toggle.py,
+Adds what is missing: DECISIONS.md, NEXT.md, tools/doctor.py, tools/proj_toggle.py,
 .kickoff/presets/ and .kickoff/profiles/ (the always-keep list, the profile's preset and profile file, so the tools work without the plugin folder),
 .kickoff/kit/ (copies of CLAUDE_INSTRUCTIONS.md and WRAPUP_PROMPT.md that CLAUDE.md points to; a copy is refreshed
 only while it is unchanged since the kit wrote it, otherwise it is reported),
@@ -102,7 +102,7 @@ if not (root / "PROJECT_STATUS.md").exists():
 for name, tpl in (("DECISIONS.md", "DECISIONS.template.md"), ("NEXT.md", "NEXT.template.md")):
     if not (root / name).exists():
         plan(f"create {name}", lambda n=name, t=tpl: copy_template(t, root / n))
-for tool in ("doctor.py", "proj_toggle.py", "profile_lib.py", "doctor_extra.py", "companions.py"):
+for tool in ("doctor.py", "proj_toggle.py", "profile_lib.py", "doctor_extra.py", "companions.py", "trust_lib.py"):
     if not (root / "tools" / tool).exists():
         plan(f"copy tools/{tool}", lambda t=tool: (root / "tools").mkdir(exist_ok=True) or shutil.copy2(KIT / "tools" / t, root / "tools" / t))
 
@@ -219,7 +219,7 @@ if claude_file.exists():
              rewrite_refs)
 
 # tool copies inside the project (opt-in: --refresh-tools). Old copy saved under .kickoff/backup/<date>/; budgets.json is never touched.
-TOOL_NAMES = ("build_index.py", "check_budgets.py", "doctor.py", "proj_toggle.py", "plan.py", "plan_lib.py", "profile_lib.py", "doctor_extra.py", "companions.py", "fix_hashes.py")
+TOOL_NAMES = ("build_index.py", "check_budgets.py", "doctor.py", "proj_toggle.py", "plan.py", "plan_lib.py", "profile_lib.py", "doctor_extra.py", "companions.py", "fix_hashes.py", "programs.py", "programs_lib.py", "trust_lib.py")
 stale_tools = [n for n in TOOL_NAMES if (root / "tools" / n).exists() and (KIT / "tools" / n).exists() and sha(root / "tools" / n) != sha(KIT / "tools" / n)]
 
 
@@ -233,7 +233,10 @@ def refresh_tool(n):
 if "--refresh-tools" in a:
     for n in stale_tools:
         plan(f"refresh tools/{n} to kit {kit_version()} (old copy saved to .kickoff/backup/{date.today().isoformat()}/{n})", lambda n=n: refresh_tool(n))
-elif stale_tools:
+if "--refresh-tools" in a and (root / ".kickoff" / "programs.json").exists() and (root / "tools").is_dir():  # program hub member
+    for n in [n for n in ("programs.py", "programs_lib.py") if not (root / "tools" / n).exists()]:
+        plan(f"copy tools/{n} (this project is a program hub member)", lambda n=n: copy_text(KIT / "tools" / n, root / "tools" / n))
+if stale_tools and "--refresh-tools" not in a:
     print(f"INFO {len(stale_tools)} tool copy(ies) in tools/ differ from kit {kit_version()}: {', '.join(stale_tools)} (refresh with: upgrade.py --refresh-tools --apply)")
 
 want = (KIT / "gitignore" / "common.gitignore").read_text(encoding="utf-8").splitlines()
@@ -391,6 +394,6 @@ if profile and family:  # which profile version this project uses; doctor compar
 if not todo:
     print("Up to date. Nothing to add.")
 elif not apply:
-    print(f"\n{len(todo)} item(s). Re-run with --apply to do them (nothing is overwritten).")
+    print(f"\n{len(todo)} item(s). Re-run with --apply to do them.")
 else:
     print(f"\nDone: {len(todo)} item(s). Run /doctor next.")

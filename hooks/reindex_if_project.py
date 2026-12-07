@@ -2,8 +2,9 @@
 """Stop hook: regenerate INDEX.md files, only in kickoff projects.
 
 The project root is the first folder, walking up from the current folder, that holds PROJECT_STATUS.md (the walk
-stops at the repository top or the drive root). Uses the project's own tools/build_index.py, else the copy bundled with the plugin.
-Never blocks Claude.
+stops at the repository top or the drive root). Runs the build_index.py bundled with the plugin. A project's own
+tools/build_index.py runs instead only after you trusted that exact file (kit/tools/trust.py records its hash outside the project);
+otherwise the project's script is never run here. Never blocks Claude.
 """
 import os as _os
 import sys as _sys
@@ -29,9 +30,14 @@ def find_root(start):
 
 root = find_root(os.getcwd())
 if root:
-    local = os.path.join(root, "tools", "build_index.py")
-    bundled = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "kit", "tools", "build_index.py")
-    script = local if os.path.exists(local) else bundled
+    tools = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "kit", "tools")
+    script = os.path.join(tools, "build_index.py")  # the plugin's own copy: the default
+    try:
+        sys.path.insert(0, tools)
+        import trust_lib  # the plugin's copy, next to the bundled script
+        script = trust_lib.choose(root, script)  # the project's own script only when its hash is trusted
+    except Exception:
+        script = os.path.join(tools, "build_index.py")
     try:
         subprocess.run([sys.executable, script, root], timeout=60, capture_output=True)
     except Exception:

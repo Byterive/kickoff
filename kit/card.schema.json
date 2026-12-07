@@ -1,0 +1,83 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "kickoff card v1",
+  "description": "Schema 1 of .kickoff/card.json (frozen). Rules JSON Schema cannot express (file size, depth, duplicate keys, a question id's repo part equal to repo, privacy patterns, the 24-hour clock rule) are in kit/CARD_SCHEMA.md and kit/tools/test_card.py.",
+  "type": "object",
+  "required": ["kind", "schema", "generated_at", "generator", "repo", "state"],
+  "properties": {
+    "kind": { "const": "kickoff-card" },
+    "schema": { "type": "integer", "const": 1 },
+    "generated_at": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$" },
+    "generator": {
+      "type": "object",
+      "required": ["name", "version"],
+      "properties": {
+        "name": { "type": "string", "pattern": "^[a-z0-9-]{1,40}$" },
+        "version": { "type": "string", "pattern": "^[0-9A-Za-z.+-]{1,20}$" }
+      }
+    },
+    "repo": { "$ref": "#/$defs/slug" },
+    "state": { "enum": ["PLANNED", "IN_PROGRESS", "DONE", "BLOCKED", "CUT"] },
+    "phase": {
+      "type": "object",
+      "required": ["name"],
+      "properties": {
+        "id": { "$ref": "#/$defs/planId" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 80 }
+      }
+    },
+    "next": {
+      "type": "array",
+      "maxItems": 3,
+      "items": {
+        "type": "object",
+        "required": ["text"],
+        "properties": {
+          "text": { "$ref": "#/$defs/text" },
+          "ref": { "$ref": "#/$defs/planId" }
+        }
+      }
+    },
+    "blockers": {
+      "type": "array",
+      "maxItems": 10,
+      "items": {
+        "type": "object",
+        "required": ["kind", "text"],
+        "properties": {
+          "kind": { "enum": ["step", "question", "external"] },
+          "text": { "$ref": "#/$defs/text" },
+          "ref": { "type": "string" }
+        },
+        "allOf": [
+          { "if": { "properties": { "kind": { "const": "step" } } },
+            "then": { "required": ["ref"], "properties": { "ref": { "$ref": "#/$defs/stepRef" } } } },
+          { "if": { "properties": { "kind": { "const": "question" } } },
+            "then": { "required": ["ref"], "properties": { "ref": { "$ref": "#/$defs/questionId" } } } },
+          { "if": { "properties": { "kind": { "const": "external" } } },
+            "then": { "not": { "required": ["ref"] } } }
+        ]
+      }
+    },
+    "questions": {
+      "type": "array",
+      "maxItems": 20,
+      "items": {
+        "type": "object",
+        "required": ["id", "state", "text"],
+        "properties": {
+          "id": { "$ref": "#/$defs/questionId" },
+          "state": { "enum": ["open", "answered"] },
+          "text": { "$ref": "#/$defs/text" }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "slug": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]{0,63}$" },
+    "planId": { "type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$" },
+    "stepRef": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]{0,63}:[A-Za-z0-9][A-Za-z0-9._-]*$" },
+    "questionId": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]{0,63}:([A-Z][A-Z0-9]{0,5}-)?Q[0-9]{1,6}$" },
+    "text": { "type": "string", "minLength": 1, "maxLength": 300 }
+  }
+}

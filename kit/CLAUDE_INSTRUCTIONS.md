@@ -30,7 +30,7 @@ Update the matching file (knowledge, script header, result report, finding, data
 PROJECT_STATUS.md; refresh `updated:`. Do not batch everything to the end.
 
 ## Before ending a session
-Run `python tools/build_index.py` then `python tools/check_budgets.py`; fix failures by condensing
+Run `/kickoff:reindex`; fix failures by condensing
 or splitting. Ask before raising a budget. List every file created or changed.
 
 ## Verification (definition of done)

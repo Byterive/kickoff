@@ -20,7 +20,7 @@ repair, dry = "--repair" in sys.argv, "--dry-run" in sys.argv
 root = Path(args[0]).resolve() if args else Path.cwd()
 home = Path.home() / ".claude"
 HERE = Path(__file__).resolve().parent
-res = []
+res = []; os.environ["NoDefaultCurrentDirectoryInExePath"] = "1"  # never start a program from the project folder (Windows looks there first)
 
 
 def rep(level, msg):
@@ -60,11 +60,13 @@ else:
     rep("WARN", "CLAUDE.md missing")
 
 # 3. budgets + indexes
-cb = root / "tools" / "check_budgets.py"
-bi = root / "tools" / "build_index.py"
-if cb.exists() and bi.exists():
-    out = subprocess.run([sys.executable, str(bi), str(root), "--verbose"], capture_output=True, text=True)
-    r = subprocess.run([sys.executable, str(cb), str(root)], capture_output=True, text=True)
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+try: from doctor_extra import checks as extra_checks, runners  # never run project code from here: the plugin's scripts do the work (trusted own build_index.py excepted)
+except ImportError: extra_checks = runners = None
+cb, bi = root / "tools" / "check_budgets.py", root / "tools" / "build_index.py"
+if cb.exists() and bi.exists() and runners and (run := runners(root)):
+    out = subprocess.run(run[0], capture_output=True, text=True)
+    r = subprocess.run(run[1], capture_output=True, text=True)
     rep("OK" if r.returncode == 0 else "FAIL", "budgets " + ("pass" if r.returncode == 0 else "violations: run /reindex"))
     if out.returncode != 0:
         rep("FAIL", "index: " + (out.stderr.strip() or out.stdout.strip())[:200])
@@ -73,7 +75,7 @@ if cb.exists() and bi.exists():
         touched = [l.strip() for l in lines if l.startswith("  created") or l.startswith("  changed")]
         refused = [l.strip() for l in lines if l.startswith("  SKIPPED")]
         src = next((l.split("from ", 1)[1] for l in lines if "skip list from" in l), "defaults")
-        rep("OK", f"index: ran the project's own tools/build_index.py (skip list: {src}); {len(touched)} file(s) created or changed")
+        rep("OK", f"index: ran {run[2]} (skip list: {src}); {len(touched)} file(s) created or changed")
         for l in touched[:20]:
             print(f"       {l}")
         if len(touched) > 20:
@@ -81,7 +83,7 @@ if cb.exists() and bi.exists():
         for l in refused:
             rep("WARN", "index: " + l.replace("SKIPPED", "left alone:", 1))
 else:
-    rep("WARN", "tools/ missing (run /kickoff)")
+    rep("WARN", "tools/ missing (run /kickoff)" if not (cb.exists() and bi.exists()) else "budget and index check skipped: the plugin's own scripts were not found (run /kickoff:doctor from the plugin)")
 
 # 4. plugin set and stale installs
 s = load(root / ".claude" / "settings.json")
@@ -135,7 +137,7 @@ else:
             "guide manifest present" if (out / "guide.manifest.json").exists() else
             f"guide not built yet ({out.name}/guide.manifest.json missing): run guidebook update")
         gb = shutil.which("guidebook")
-        if gb:
+        if gb and root not in Path(gb).resolve().parents:  # a guidebook inside the project is project code
             st = subprocess.run([gb, "status"], cwd=root, capture_output=True, text=True)
             rep("OK" if st.returncode == 0 else "WARN", "guide is fresh" if st.returncode == 0 else
                 "guide has stale pages: run guidebook update")
@@ -301,10 +303,10 @@ if srcs.get("kit_version") and kv:
 
 git_dir = root / ".git"
 def git(*a):
-    r = subprocess.run(["git", "-C", str(root), *a], capture_output=True, text=True, encoding="utf-8", errors="replace")
-    return r.returncode, r.stdout.strip()
+    try: r = subprocess.run(["git", "-c", "core.fsmonitor=false", "-C", str(root), *a], capture_output=True, text=True, encoding="utf-8", errors="replace"); return r.returncode, r.stdout.strip()
+    except OSError: return 127, ""  # git is not installed: the git checks below are skipped
 
-if git_dir.exists():
+if git_dir.exists() and shutil.which("git"):
     stale = {}
     for fname in ("NEXT.md", "PROJECT_STATUS.md", "DECISIONS.md", "REQUIREMENTS.md", ".guidebook/state.json"):
         fp = root / fname
@@ -317,7 +319,7 @@ if git_dir.exists():
                 stale.setdefault(fname, []).append(tok)
     if stale:
         for fname, toks in stale.items():
-            rep("WARN", f"{fname}: commit hash(es) git cannot find or that no branch contains: {', '.join(sorted(toks)[:6])} (after a history rewrite use tools/fix_hashes.py)")
+            rep("WARN", f"{fname}: commit hash(es) git cannot find or that no branch contains: {', '.join(sorted(toks)[:6])} (after a history rewrite run fix_hashes.py from the kickoff plugin: kit/tools/fix_hashes.py)")
     else:
         rep("OK", "no unresolvable commit hashes in NEXT.md, PROJECT_STATUS.md, DECISIONS.md, REQUIREMENTS.md")
     nx = root / "NEXT.md"
@@ -343,7 +345,7 @@ for sp in (home / "settings.json", root / ".claude" / "settings.json", root / ".
 dis7 = os.environ.get("KICKOFF_DISABLED_HOOKS", "").split(",")
 if not any(flags.values()):
     inst = any(k.split("@")[0] == "kickoff" for k in load(home / "plugins" / "installed_plugins.json").get("plugins", {}))
-    rep("WARN", "co-author block inactive: kickoff is " + ("installed but switched off for this project (run: python tools/proj_toggle.py on kickoff)"
+    rep("WARN", "co-author block inactive: kickoff is " + ("installed but switched off for this project (run: /kickoff:plugins on kickoff)"
         if inst else "not installed (run: claude plugin install kickoff@byterive-kit)") + "; its hook is what blocks Co-Authored-By: Claude")
 elif "coauthor" in dis7:
     rep("WARN", "co-author block inactive: KICKOFF_DISABLED_HOOKS contains 'coauthor'")
@@ -355,11 +357,11 @@ else:
 # 7f. kickoff 1.4.2: local paths and private plugin names in files git tracks
 TEXT_EXT = {".md", ".json", ".txt", ".toml", ".yaml", ".yml", ".py", ".cs", ".js", ".ts", ".go", ".ps1", ".sh", ".cfg", ".ini"}
 WIN_PATH = re.compile(r"[A-Za-z]:\\{1,2}(?![^\s`'\")\]]*<)(?:[^\s`'\")\]<>|*?]+)")
-OWN_TOOLS = {"tools/" + n for n in ("doctor.py", "proj_toggle.py", "upgrade.py", "fix_hashes.py", "build_index.py", "check_budgets.py", "plan.py", "plan_lib.py")}
+OWN_TOOLS = {"tools/" + n for n in ("doctor.py", "proj_toggle.py", "upgrade.py", "fix_hashes.py", "build_index.py", "check_budgets.py", "plan.py", "plan_lib.py", "programs.py", "programs_lib.py")}
 UNIX_HOME = re.compile(r"(?:/Users|/home)/(?!<|\$|\{|you\b|user\b|name\b)[A-Za-z0-9._-]+/")
 ACCOUNT = re.compile(r"(?i)[A-Za-z]:\\{1,2}Users\\{1,2}(?!<)|(?:/Users|/home)/(?!<|\$|\{|you\b|user\b|name\b)")
-if (root / ".git").exists():
-    ls = subprocess.run(["git", "-C", str(root), "ls-files"], capture_output=True, text=True, encoding="utf-8", errors="replace").stdout.splitlines()
+if (root / ".git").exists() and shutil.which("git"):
+    ls = subprocess.run(["git", "-c", "core.fsmonitor=false", "-C", str(root), "ls-files"], capture_output=True, text=True, encoding="utf-8", errors="replace").stdout.splitlines()
     hits, acct = {}, set()
     for rel in ls:
         fp = root / rel
@@ -378,18 +380,16 @@ if (root / ".git").exists():
         rep("OK", "no absolute local paths in tracked files")
     named = sorted(k for k in s.get("enabledPlugins", {}) if "@" in k) if ".claude/settings.json" in ls else []
     if named:
-        rep("WARN", f".claude/settings.json is tracked and names {len(named)} plugin(s) (e.g. {named[0]}); run 'python tools/proj_toggle.py localize' to move them to the git-ignored settings.local.json")
+        rep("WARN", f".claude/settings.json is tracked and names {len(named)} plugin(s) (e.g. {named[0]}); run '/kickoff:plugins localize' to move them to the git-ignored settings.local.json")
     if any(r.startswith("_audit/") for r in hits):
         rep("WARN", "_audit/ has files with absolute paths (an audit should use relative paths)")
 
 # 7b. profile version, companion plugins, profile_lib in tools/ (doctor_extra.py; skipped when the copy is missing)
-sys.path.insert(0, str(Path(__file__).resolve().parent))
-try:
-    from doctor_extra import checks as extra_checks
+if extra_checks:
     for _lvl, _msg in extra_checks(root, Path(__file__).resolve().parent.parent):
         rep(_lvl, _msg)
-except ImportError:
-    print("INFO doctor_extra.py not in tools/ (profile and companion checks skipped; /kickoff:upgrade --refresh-tools)")
+else:
+    print("INFO doctor_extra.py not found next to doctor.py (profile and companion checks skipped; update the kickoff plugin)")
 # 8. hook switches
 dis = os.environ.get("KICKOFF_DISABLED_HOOKS", "")
 rep("OK", f"hooks disabled via KICKOFF_DISABLED_HOOKS: {dis}" if dis else

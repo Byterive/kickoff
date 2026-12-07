@@ -1,0 +1,22 @@
+{
+  "case": "stale",
+  "note": "last commit 10 days after generated_at",
+  "last_commit": "2026-11-30T09:30:00Z",
+  "cards": {
+    ".kickoff/card.json": {
+      "reader": {
+        "outcome": "parsed",
+        "warnings": [],
+        "stale": true,
+        "flags": [],
+        "next": 0,
+        "blockers": 0,
+        "questions": 0
+      },
+      "doctor": {
+        "ok": true,
+        "rules": []
+      }
+    }
+  }
+}

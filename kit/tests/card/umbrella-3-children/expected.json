@@ -1,0 +1,64 @@
+{
+  "case": "umbrella-3-children",
+  "note": "a plain parent folder (no card) with three children; every reference status appears once; nothing is read from the parent",
+  "cards": {
+    "project-a/.kickoff/card.json": {
+      "reader": {
+        "outcome": "parsed",
+        "warnings": [],
+        "stale": null,
+        "flags": [],
+        "next": 0,
+        "blockers": 3,
+        "questions": 0
+      },
+      "doctor": {
+        "ok": true,
+        "rules": []
+      }
+    },
+    "project-b/.kickoff/card.json": {
+      "reader": {
+        "outcome": "parsed",
+        "warnings": [],
+        "stale": null,
+        "flags": [],
+        "next": 0,
+        "blockers": 1,
+        "questions": 1
+      },
+      "doctor": {
+        "ok": true,
+        "rules": []
+      }
+    },
+    "project-c/.kickoff/card.json": {
+      "reader": {
+        "outcome": "parsed",
+        "warnings": [],
+        "stale": null,
+        "flags": [],
+        "next": 0,
+        "blockers": 1,
+        "questions": 0
+      },
+      "doctor": {
+        "ok": true,
+        "rules": []
+      }
+    }
+  },
+  "refs": {
+    "project-a/.kickoff/card.json": {
+      "project-b:p1-s2": "resolved",
+      "project-c:p9-s9": "broken",
+      "project-b:Q3": "resolved"
+    },
+    "project-b/.kickoff/card.json": {
+      "project-d:p1-s1": "unknown-repo"
+    },
+    "project-c/.kickoff/card.json": {
+      "project-a:p1-s1": "unchecked"
+    }
+  }
+}

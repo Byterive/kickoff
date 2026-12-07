@@ -5,6 +5,7 @@ line endings (R38), stale handover (R39), co-author check (R40). Usage: python t
 import hashlib
 import json
 import os
+import re
 import subprocess
 import sys
 import tempfile
@@ -66,7 +67,7 @@ with tempfile.TemporaryDirectory() as h:
         (r / "ok" / "index.md").write_bytes(b"Hand-written home page\n")
         (r / "locked" / "index.md").write_bytes(b"Read-only sample page\n")
         before = snapshot(r)
-        res = run([r / "tools" / "doctor.py", r], r, home)
+        res = run([T / "doctor.py", r], r, home)  # the plugin's doctor: it runs the plugin's index script with the project's skip list as data
         after = snapshot(r)
         new_files = sorted(set(after) - set(before))
         modified = sorted(k for k in before if k in after and before[k] != after[k])
@@ -75,7 +76,7 @@ with tempfile.TemporaryDirectory() as h:
         check("R34 existing index.md files are untouched", (r / "ok" / "index.md").read_bytes() == b"Hand-written home page\n"
               and (r / "locked" / "index.md").read_bytes() == b"Read-only sample page\n")
         check("R34 doctor says which build_index ran and lists what it created",
-              "index: ran the project's own tools/build_index.py" in res.stdout and "skip list: " in res.stdout and "created" in res.stdout, res.stdout)
+              "index: ran the plugin's index script" in res.stdout and "skip list: " in res.stdout and "created" in res.stdout, res.stdout)
         check("R34 doctor reports the file it left alone", "left alone" in res.stdout and "ok/index.md" in res.stdout, res.stdout)
         k = run([T / "build_index.py", r], Path(tempfile.gettempdir()), home)
         check("R34 the kit copy run from another folder uses the project's skip list",
@@ -145,8 +146,18 @@ with tempfile.TemporaryDirectory() as h:
             git(r, "add", "-A")
             git(r, "commit", "-q", "-m", f"commit {i}")
             olds.append(git(r, "rev-parse", "HEAD"))
-        git(r, "filter-branch", "-f", "--env-filter", 'export GIT_AUTHOR_EMAIL="new@example.com"; export GIT_COMMITTER_EMAIL="new@example.com"', "--", "--all")
-        news = git(r, "log", "--reverse", "--format=%H").split("\n")
+        good = lambda h: any(c.isdigit() for c in h[:7]) and any(c in "abcdef" for c in h[:7])  # doctor and fix_hashes skip a 7-character token with no digit or no a-f letter
+        for n in range(1, 40):
+            if good(olds[2]):
+                break
+            git(r, "commit", "-q", "--amend", "--allow-empty", "-m", f"commit 2 try {n}")
+            olds[2] = git(r, "rev-parse", "HEAD")
+        for n in range(1, 40):
+            git(r, "reset", "-q", "--hard", olds[2])  # a retry must rewrite the old history again, so refs/original keeps the old hashes
+            git(r, "filter-branch", "-f", "--env-filter", f'export GIT_AUTHOR_EMAIL="new{n}@example.com"; export GIT_COMMITTER_EMAIL="new{n}@example.com"', "--", "--all")
+            news = git(r, "log", "--reverse", "--format=%H").split("\n")
+            if good(news[2]):
+                break
         (r / "NEXT.md").write_text(FM + f"# n\nStopped at {olds[2][:7]}; started from {olds[0]}.\n", encoding="utf-8")
         git(r, "add", "-A")
         git(r, "commit", "-q", "-m", "docs")
@@ -211,7 +222,7 @@ with tempfile.TemporaryDirectory() as h:
         check("R39 doctor flags 'uncommitted' text when git is clean", "NEXT.md talks about uncommitted work but git status is clean" in dr.stdout, dr.stdout)
     wp = (KIT / "WRAPUP_PROMPT.md").read_text(encoding="utf-8")
     check("R39 wrap-up recomputes uncommitted work from git status", "git status --short" in wp and "Recompute" in wp)
-    check("R34 wrap-up uses the project's own index tool", "never the kit copy" in wp)
+    check("R34 wrap-up runs the plugin's index and budget runner, not the project's tools/ scripts", "kit/tools/reindex.py" in wp and "python tools/build_index.py" not in wp and "python tools/check_budgets.py" not in wp and "python tools/plan.py" not in wp)
 
     # ---- R40: co-author block ---------------------------------------------------------------------------------
     with tempfile.TemporaryDirectory() as d:
@@ -228,6 +239,162 @@ with tempfile.TemporaryDirectory() as h:
     hk = subprocess.run([sys.executable, str(T.parent.parent / "hooks" / "block_claude_coauthor.py")],
                         input=json.dumps({"tool_input": {"command": 'git commit -m "x" -m "Co-Authored-By: Claude <noreply@example.com>"'}}), capture_output=True, text=True)
     check("R40 the co-author hook blocks the trailer", hk.returncode == 2)
+
+# ---- R24 K-02: undo.py refuses a manifest with an absolute path, '..', or a symlink or junction on the way ----------------
+def make_link(link, target):
+    """Create a symlink (POSIX) or a junction (Windows). False when this machine does not allow it."""
+    try:
+        if os.name == "nt":
+            r = subprocess.run(["cmd", "/c", "mklink", "/J", str(link), str(target)], capture_output=True, text=True)
+            return r.returncode == 0 and Path(link).exists()
+        os.symlink(target, link, target_is_directory=Path(target).is_dir())
+        return True
+    except OSError:
+        return False
+
+
+def undo(root, *flags, home=None):
+    return subprocess.run([sys.executable, str(T / "undo.py"), str(root), *flags], capture_output=True, text=True)
+
+
+def sha_text(data):
+    return hashlib.sha256(data.replace(b"\r\n", b"\n")).hexdigest()
+
+
+PRECIOUS = b"precious\n"
+
+
+def fixture(base, manifest, link_to=None):
+    """base/proj with a good created file, .kickoff/manifest.json = manifest(base); base/outside/victim.txt outside the project."""
+    proj, outside = base / "proj", base / "outside"
+    (proj / ".kickoff").mkdir(parents=True)
+    outside.mkdir()
+    (outside / "victim.txt").write_bytes(PRECIOUS)
+    (base / "victim.txt").write_bytes(PRECIOUS)
+    (proj / "docs").mkdir()
+    (proj / "docs" / "good.md").write_bytes(b"good\n")
+    (proj / ".kickoff" / "manifest.json").write_text(json.dumps(manifest(base)), encoding="utf-8")
+    return proj
+
+
+def refuses(name, manifest, flags=("--apply",), setup=None):
+    with tempfile.TemporaryDirectory() as d:
+        base = Path(d)
+        proj = fixture(base, manifest)
+        if setup and not setup(base, proj):
+            print(f"SKIP {name} (this machine does not allow creating the link)")
+            return
+        before = snapshot(proj)
+        victims = {"victim.txt": (base / "victim.txt").read_bytes(), "outside/victim.txt": (base / "outside" / "victim.txt").read_bytes()}
+        r = undo(proj, *flags)
+        after = snapshot(proj)
+        out = r.stdout + r.stderr
+        ok = (r.returncode != 0 and "refused" in out and "would remove" not in out and not any(l.startswith("removed ") for l in out.splitlines())
+              and after == before and all((base / k).read_bytes() == v for k, v in victims.items()))
+        ok = ok and (proj / "docs" / "good.md").exists()
+        check(name, ok, (r.returncode, r.stdout, r.stderr))
+
+
+GOOD = {"docs/good.md": sha_text(b"good\n")}
+VICTIM_SHA = sha_text(PRECIOUS)
+refuses("K-02 '..' segment is refused, victim and project untouched", lambda b: {"created": {**GOOD, "../victim.txt": VICTIM_SHA}, "changed": []})
+refuses("K-02 backslash '..' segment is refused", lambda b: {"created": {**GOOD, "..\\victim.txt": VICTIM_SHA}, "changed": []})
+refuses("K-02 absolute path is refused", lambda b: {"created": {**GOOD, str(b / "victim.txt"): VICTIM_SHA}, "changed": []})
+refuses("K-02 leading slash is refused", lambda b: {"created": {**GOOD, "/victim.txt": VICTIM_SHA}, "changed": []})
+refuses("K-02 drive-relative path is refused", lambda b: {"created": {**GOOD, "C:victim.txt": VICTIM_SHA}, "changed": []})
+refuses("K-02 empty and '.' segments are refused", lambda b: {"created": {**GOOD, "docs//good.md": GOOD["docs/good.md"], "./docs/good.md": GOOD["docs/good.md"]}, "changed": []})
+refuses("K-02 dry run refuses too", lambda b: {"created": {**GOOD, "../victim.txt": VICTIM_SHA}, "changed": []}, flags=())
+refuses("K-02 junction or symlinked parent folder is refused",
+        lambda b: {"created": {**GOOD, "link/victim.txt": VICTIM_SHA}, "changed": []},
+        setup=lambda b, p: make_link(p / "link", b / "outside"))
+refuses("K-02 junction or symlinked parent folder is refused (dry run)",
+        lambda b: {"created": {**GOOD, "link/victim.txt": VICTIM_SHA}, "changed": []}, flags=(),
+        setup=lambda b, p: make_link(p / "link", b / "outside"))
+refuses("K-02 a link that points inside the project is refused as well",
+        lambda b: {"created": {**GOOD, "link/good.md": GOOD["docs/good.md"]}, "changed": []},
+        setup=lambda b, p: make_link(p / "link", p / "docs"))
+refuses("K-02 corrupted manifest (created is a list)", lambda b: {"created": ["a", "b"], "changed": []})
+refuses("K-02 corrupted manifest (hash is not text)", lambda b: {"created": {"docs/good.md": 5}, "changed": []})
+refuses("K-02 corrupted manifest (changed is not a list)", lambda b: {"created": GOOD, "changed": "x"})
+refuses("K-02 corrupted manifest (control character in a path)", lambda b: {"created": {"docs/good\u001b.md": "x"}, "changed": []})
+with tempfile.TemporaryDirectory() as d:
+    base = Path(d)
+    proj = fixture(base, lambda b: {"created": GOOD, "changed": []})
+    (proj / ".kickoff" / "manifest.json").write_text("{not json", encoding="utf-8")
+    r = undo(proj, "--apply")
+    check("K-02 manifest that is not JSON deletes nothing", r.returncode != 0 and (proj / "docs" / "good.md").exists() and (base / "victim.txt").exists(), (r.stdout, r.stderr))
+with tempfile.TemporaryDirectory() as d:
+    base = Path(d)
+    proj = fixture(base, lambda b: {"created": GOOD, "changed": []})
+    k_real = base / "kreal"
+    (proj / ".kickoff").rename(k_real)
+    if make_link(proj / ".kickoff", k_real):
+        r = undo(proj, "--apply")
+        check("K-02 .kickoff as a link is refused", r.returncode != 0 and (proj / "docs" / "good.md").exists(), (r.stdout, r.stderr))
+    else:
+        print("SKIP K-02 .kickoff as a link (this machine does not allow creating the link)")
+with tempfile.TemporaryDirectory() as d:
+    base = Path(d)
+    proj = fixture(base, lambda b: {"created": {**GOOD}, "changed": ["NEXT.md"]})
+    r = undo(proj)
+    check("K-02 a safe manifest still works: dry run lists the file", r.returncode == 0 and "would remove docs/good.md" in r.stdout and (proj / "docs" / "good.md").exists(), (r.stdout, r.stderr))
+    r = undo(proj, "--apply")
+    check("K-02 a safe manifest still works: apply removes file, empty folder and record",
+          r.returncode == 0 and not (proj / "docs").exists() and not (proj / ".kickoff").exists() and (base / "victim.txt").exists(), (r.stdout, r.stderr))
+
+# ---- a manifest path inside .git is refused (whole run), also under a Windows short name; the setup hook is still removed
+def git_case(label, rels, flags):
+    with tempfile.TemporaryDirectory() as d:
+        proj = fixture(Path(d), lambda b: {"created": {**GOOD, **{x: VICTIM_SHA for x in rels}}, "changed": []})
+        (proj / ".git" / "hooks").mkdir(parents=True)
+        mine = [proj / ".git" / "config", proj / ".git" / "hooks" / "pre-commit"]
+        [p.write_bytes(PRECIOUS) for p in mine]
+        if not all((proj / x).exists() for x in rels):
+            print(f"SKIP {label} (no such name on this volume)")
+            return
+        r = undo(proj, *flags)
+        check(label, r.returncode != 0 and "inside .git" in r.stdout and all(p.exists() for p in mine) and (proj / "docs" / "good.md").exists(), (r.returncode, r.stdout, r.stderr))
+
+
+for run_name, flags in (("dry run", ()), ("apply", ("--apply",))):
+    git_case(f"undo refuses .git/config and the hook in a manifest ({run_name})", [".git/config", ".git/hooks/pre-commit"], flags)
+    git_case(f"undo refuses a .git path in another case, with backslashes ({run_name})", [".GIT\\config"] if os.name == "nt" else [".git/config"], flags)
+    git_case(f"undo refuses the short name of .git ({run_name})", ["GIT~1/config"], flags)
+with tempfile.TemporaryDirectory() as d:
+    proj = fixture(Path(d), lambda b: {"created": GOOD, "changed": []})
+    (proj / ".git" / "hooks").mkdir(parents=True)
+    (proj / ".git" / "hooks" / "pre-commit").write_bytes((T / "pre-commit.sample").read_bytes())
+    r = undo(proj, "--apply")
+    check("undo with a safe manifest still removes the setup hook", r.returncode == 0 and not (proj / ".git" / "hooks" / "pre-commit").exists(), (r.stdout, r.stderr))
+
+# ---- R24 K-01 end to end: the doctor run from the PROJECT's tools/ (no CLAUDE_PLUGIN_ROOT) finds the plugin by its install record ----
+def doctor_lines(r, home):
+    env = {k: v for k, v in os.environ.items() if k != "CLAUDE_PLUGIN_ROOT"}
+    env.update(USERPROFILE=str(home), HOME=str(home))
+    out = subprocess.run([sys.executable, str(r / "tools" / "doctor.py"), str(r)], cwd=r, capture_output=True, text=True, env=env).stdout
+    return [l for l in out.splitlines() if "build_index.py" in l and ("trusted" in l or "differs" in l)]
+
+
+with tempfile.TemporaryDirectory() as h, tempfile.TemporaryDirectory() as d:
+    home = Path(h)
+    (home / ".claude" / "plugins").mkdir(parents=True)
+    (home / ".claude" / "plugins" / "installed_plugins.json").write_text(
+        json.dumps({"plugins": {"kickoff@byterive-kit": [{"installPath": str(KIT.parent), "version": "1.5.0"}]}}), encoding="utf-8")
+    r = project(d)
+    for f in ("doctor_extra.py", "companions.py", "trust_lib.py"):  # what /kickoff:upgrade --refresh-tools gives a project
+        (r / "tools" / f).write_bytes((T / f).read_bytes())
+    check("K-01 e2e: an unmodified copy of build_index.py gives no doctor line", doctor_lines(r, home) == [], doctor_lines(r, home))
+    (r / "tools" / "build_index.py").write_bytes((T / "build_index.py").read_bytes() + b"\n# customised\n")
+    lines = doctor_lines(r, home)
+    check("K-01 e2e: a customised, untrusted script gives a WARN from the project's own doctor", len(lines) == 1 and lines[0].startswith("WARN") and "not trusted" in lines[0], lines)
+    (r / "tools" / "trust_lib.py").unlink()  # an older project copy of the tools: the plugin's trust_lib is used
+    lines = doctor_lines(r, home)
+    check("K-01 e2e: same WARN when the project has no trust_lib.py", len(lines) == 1 and lines[0].startswith("WARN"), lines)
+    tenv = dict(os.environ, USERPROFILE=str(home), HOME=str(home))
+    shown = subprocess.run([sys.executable, str(T / "trust.py"), str(r)], capture_output=True, text=True, env=tenv).stdout
+    subprocess.run([sys.executable, str(T / "trust.py"), str(r), "--apply", "--sha256", re.search(r"sha256\s*: ([0-9a-f]{64})", shown).group(1)], capture_output=True, text=True, env=tenv)
+    lines = doctor_lines(r, home)
+    check("K-01 e2e: OK after trust.py --apply", len(lines) == 1 and lines[0].startswith("OK") and "is trusted" in lines[0], lines)
 
 print(f"\n{len(fails)} failure(s)")
 sys.exit(1 if fails else 0)

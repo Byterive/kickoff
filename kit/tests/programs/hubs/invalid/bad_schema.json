@@ -1,0 +1,92 @@
+{
+  "schema": 2,
+  "kind": "devharbor-hub",
+  "program": {
+    "key": "launch",
+    "name": "Launch 2027",
+    "prefix": "LAUNCH"
+  },
+  "subprograms": [
+    {
+      "key": "brand",
+      "name": "Brand",
+      "prefix": "BRAND",
+      "members": [
+        "brand-kit"
+      ]
+    },
+    {
+      "key": "site",
+      "name": "Website",
+      "prefix": "SITE",
+      "members": [
+        "web",
+        "api"
+      ],
+      "owner_note": "unknown keys are kept"
+    }
+  ],
+  "members": {
+    "brand-kit": {
+      "path": "../brand-kit",
+      "role": "design"
+    },
+    "web": {
+      "path": "../web"
+    },
+    "api": {
+      "path": "C:/work/api",
+      "role": "backend"
+    }
+  },
+  "goals": [
+    {
+      "id": "G1",
+      "owner": "launch",
+      "name": "Public launch",
+      "target": "2027-03-01",
+      "links": [],
+      "children": [
+        "G2",
+        "G3"
+      ],
+      "milestones": [
+        {
+          "id": "M1",
+          "name": "Beta",
+          "date": "2027-01-15",
+          "done": false
+        }
+      ]
+    },
+    {
+      "id": "G2",
+      "owner": "brand",
+      "name": "Brand ready",
+      "target": "",
+      "links": [
+        "brand-kit:p1-s2"
+      ],
+      "milestones": []
+    },
+    {
+      "id": "G3",
+      "owner": "site",
+      "name": "Site live",
+      "links": [
+        "web:p2",
+        "api:p1-s1",
+        "web:p2-s3"
+      ],
+      "milestones": [
+        {
+          "id": "M2",
+          "name": "Staging",
+          "date": "",
+          "done": true
+        }
+      ]
+    }
+  ],
+  "notes": "top-level unknown key"
+}

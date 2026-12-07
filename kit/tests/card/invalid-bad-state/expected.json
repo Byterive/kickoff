@@ -1,0 +1,20 @@
+{
+  "case": "invalid-bad-state",
+  "note": "state words are exact case",
+  "cards": {
+    ".kickoff/card.json": {
+      "reader": {
+        "outcome": "ignored",
+        "warnings": [
+          "bad-value"
+        ]
+      },
+      "doctor": {
+        "ok": false,
+        "rules": [
+          "invalid"
+        ]
+      }
+    }
+  }
+}

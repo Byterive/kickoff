@@ -1,0 +1,20 @@
+{
+  "case": "invalid-schema-negative",
+  "note": "schema -1: below 1, same as missing",
+  "cards": {
+    ".kickoff/card.json": {
+      "reader": {
+        "outcome": "ignored",
+        "warnings": [
+          "schema-missing"
+        ]
+      },
+      "doctor": {
+        "ok": false,
+        "rules": [
+          "schema-missing"
+        ]
+      }
+    }
+  }
+}

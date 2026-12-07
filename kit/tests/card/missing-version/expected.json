@@ -1,0 +1,20 @@
+{
+  "case": "missing-version",
+  "note": "",
+  "cards": {
+    ".kickoff/card.json": {
+      "reader": {
+        "outcome": "ignored",
+        "warnings": [
+          "schema-missing"
+        ]
+      },
+      "doctor": {
+        "ok": false,
+        "rules": [
+          "schema-missing"
+        ]
+      }
+    }
+  }
+}

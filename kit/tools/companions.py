@@ -39,23 +39,28 @@ def companions(profile, root, kits):
     return out
 
 
-def status(profile, root, kits):
-    """[{name, role, when, command, state, install}] for the profile's companion plugins; state is missing, installed or installed, off here."""
-    items = companions(profile, root, kits)
+def plugin_state(name, root):
+    """(state, install command or None) for one plugin name: missing, installed, or installed, off here."""
     installed = list(load(home / "plugins" / "installed_plugins.json").get("plugins", {}))
     cfg = load(home / "kickoff" / "config.json").get("marketplaces", {})
     enabled = {}
     for f in (home / "settings.json", root / ".claude" / "settings.json", root / ".claude" / "settings.local.json"):
         enabled.update(load(f).get("enabledPlugins", {}))
+    full = next((i for i in installed if i.split("@")[0] == name), None)
+    market = cfg.get(name) or (full.split("@")[1] if full and "@" in full else None)
+    off = full is not None and enabled.get(full) is False
+    state = "missing" if not full else ("installed, off here" if off else "installed")
+    cmd = None
+    if state == "missing":
+        cmd = f"claude plugin install {name}@{market}" if market else "marketplace UNKNOWN: add it to ~/.claude/kickoff/config.json"
+    return state, cmd
+
+
+def status(profile, root, kits):
+    """[{name, role, when, command, state, install}] for the profile's companion plugins; state is missing, installed or installed, off here."""
     rows = []
-    for it in items:
-        full = next((i for i in installed if i.split("@")[0] == it["name"]), None)
-        market = cfg.get(it["name"]) or (full.split("@")[1] if full and "@" in full else None)
-        off = full is not None and enabled.get(full) is False
-        state = "missing" if not full else ("installed, off here" if off else "installed")
-        cmd = None
-        if state == "missing":
-            cmd = f"claude plugin install {it['name']}@{market}" if market else "marketplace UNKNOWN: add it to ~/.claude/kickoff/config.json"
+    for it in companions(profile, root, kits):
+        state, cmd = plugin_state(it["name"], root)
         rows.append({**it, "state": state, "install": cmd})
     return rows
 

@@ -3,7 +3,7 @@ title: Commands guide and troubleshooting
 summary: Step-by-step command sequence for starting and running a project with the kickoff plugin, plus fixes for common problems.
 keywords: [commands, steps, troubleshooting, unity, plugin, how to]
 status: confirmed
-updated: 2026-10-25
+updated: 2026-12-04
 ---
 
 # Commands, step by step
@@ -59,6 +59,10 @@ Start: `/kickoff:status` -> work -> `/kickoff:wrapup`.
 | Claude forgot earlier work in a new thread | Docs were not saved | Start with `/kickoff:status`; always end threads with `/kickoff:wrapup` and check its changed-files list |
 | Edited a profile but nothing changed | Plugin uses its bundled copy | Put your own profile in the project's `.kickoff/profile.md` or in `~/.claude/kickoff/profiles/<name>/`; edits inside the plugin cache are lost on update |
 
+
+New in 1.5.0: program hubs (optional). A hub folder holds the shared goals, decisions and messages for several projects, and DevHarbor reads it. A member project has `.kickoff/programs.json`. `/kickoff:resume` then shows a "Program inbox" with the open requests and decisions addressed to it and the hub goals linked to its plan, `/kickoff:wrapup` asks before adding answers or new messages as new files in the hub, and `/kickoff:doctor` warns about a missing hub or an unknown member key. For a new hub, pick profile custom and answer Yes to "Program hub": `programs.py hub-init` adds the missing hub files and never touches `program.json`. Contract: `kit/PROGRAMS_CONTRACT.md`.
+
+Also new in 1.5.0: `/kickoff:card` writes a small git-ignored project card (`.kickoff/card.json`: state, phase, next steps, blockers, open questions; `/kickoff:wrapup` and `/kickoff:checkpoint` refresh it), `/kickoff:siblings` shows the cards of other projects you list in `.kickoff/siblings.json` (read only), `/kickoff:trust` lets the Stop hook run a project's own `tools/build_index.py` after you read it (otherwise the plugin's copy runs), `/kickoff:idea2spec` turns a rough idea into a spec with the separate idea2spec plugin and, on a GO, uses that spec as the first draft of your brief, and the profile choice in `/kickoff:kickoff` and `/kickoff:audit` lists your saved profiles first. Contract: `kit/CARD_SCHEMA.md`.
 
 New in 1.4.3: `/kickoff:upgrade` keeps the profile reference inside the project (a custom profile points at `.kickoff/profile.md`; a built-in one is copied to `.kickoff/kit/profiles/<name>.md`), with a note in DECISIONS.md. New opt-in `--refresh-tools` replaces out-of-date tool copies in `tools/` after saving the old ones to `.kickoff/backup/<date>/` (never `budgets.json`). `/kickoff:doctor` now says how to fix an inactive co-author block: install the plugin, or switch it on for the project. Tests: `kit/tools/test_upgrade143.py`.
 

@@ -99,10 +99,11 @@ def write(s, dry):
         print("(dry run: nothing written)")
         return
     proj.parent.mkdir(exist_ok=True)
-    if proj.exists():
+    had = proj.exists()
+    if had:
         shutil.copy2(proj, proj.with_name("settings.local.json.bak"))
     proj.write_text(json.dumps(s, indent=2) + "\n", encoding="utf-8")
-    print("Saved (backup: settings.local.json.bak, restore with 'undo'). Start a new session; "
+    print(("Saved (backup: settings.local.json.bak, restore with 'undo'). " if had else "Saved. ") + "Start a new session; "
           "in a terminal /reload-plugins also works.")
 
 

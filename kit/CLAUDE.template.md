@@ -7,11 +7,11 @@ following indexes/frontmatter. Project overview for humans: README.md (read only
 Rules (full text: .kickoff/kit/CLAUDE_INSTRUCTIONS.md; profile rules: the kickoff plugin kit's profiles/<PROFILE>.md or this project's .kickoff/profile.md):
 - After each meaningful step update the matching docs and PROJECT_STATUS.md; refresh `updated:`.
 - Unknown -> write UNKNOWN; never invent. Never overwrite findings silently (mark `superseded`).
-- Before ending: `python tools/build_index.py` then `python tools/check_budgets.py`; fix failures.
+- Before ending: run `/kickoff:reindex`; fix failures.
 - Ask before moving/deleting files or raising budgets. Never commit secrets. Never read .env or secrets files.
 - Git: never add `Co-Authored-By: Claude` or any Claude attribution to commits or PRs.
 - Closing a thread: follow .kickoff/kit/WRAPUP_PROMPT.md.
-- Plan file: do not edit planned dates or priority in .kickoff/plan.json unless I ask. Status and actual dates change only through tools/plan.py (done by /kickoff:wrapup).
+- Plan file: do not edit planned dates or priority in .kickoff/plan.json unless I ask. Status and actual dates change only through kickoff's `plan.py` (done by /kickoff:wrapup).
 
 ## How to verify (definition of done)
 Work is done only when these pass and you report the command run and its real output.

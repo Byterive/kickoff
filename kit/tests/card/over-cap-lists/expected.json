@@ -1,0 +1,26 @@
+{
+  "case": "over-cap-lists",
+  "note": "next has 4 entries, questions 21",
+  "cards": {
+    ".kickoff/card.json": {
+      "reader": {
+        "outcome": "parsed",
+        "warnings": [
+          "cut-list",
+          "cut-list"
+        ],
+        "stale": null,
+        "flags": [],
+        "next": 3,
+        "blockers": 0,
+        "questions": 20
+      },
+      "doctor": {
+        "ok": false,
+        "rules": [
+          "over-cap"
+        ]
+      }
+    }
+  }
+}

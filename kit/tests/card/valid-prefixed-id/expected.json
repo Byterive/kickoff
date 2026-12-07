@@ -1,0 +1,21 @@
+{
+  "case": "valid-prefixed-id",
+  "note": "K8: prefixed question ids, 6 characters is the longest prefix",
+  "cards": {
+    ".kickoff/card.json": {
+      "reader": {
+        "outcome": "parsed",
+        "warnings": [],
+        "stale": null,
+        "flags": [],
+        "next": 0,
+        "blockers": 0,
+        "questions": 2
+      },
+      "doctor": {
+        "ok": true,
+        "rules": []
+      }
+    }
+  }
+}

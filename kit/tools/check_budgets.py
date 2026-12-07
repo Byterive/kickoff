@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Check documentation/code budgets (stdlib only). Exit code 1 on any violation.
 
-Usage: python tools/check_budgets.py [project_root] [--profile NAME]
+Usage: python tools/check_budgets.py [project_root] [--profile NAME] [--budgets FILE]
 Budgets come from tools/budgets.json (optionally overridden per profile).
 Checks: frontmatter present + required fields non-empty, md length, md files per
 folder, code file length. No micro-limits on headings/paragraphs/comments.
@@ -13,6 +13,11 @@ import sys
 
 args = [a for a in sys.argv[1:]]
 profile = None
+BUDGETS = None
+if "--budgets" in args:  # a data file with the project's own limits (doctor passes tools/budgets.json); missing keys keep the defaults
+    i = args.index("--budgets")
+    BUDGETS = args[i + 1]
+    del args[i:i + 2]
 if "--profile" in args:
     i = args.index("--profile")
     profile = args[i + 1]
@@ -29,6 +34,9 @@ BASE_SKIP = {".git", "node_modules", "Library", "Temp", "Logs", "obj", "bin",
 def load():
     with open(os.path.join(HERE, "budgets.json"), encoding="utf-8") as f:
         cfg = json.load(f)
+    if BUDGETS:
+        with open(BUDGETS, encoding="utf-8") as f:
+            cfg.update(json.load(f))
     if profile:
         names = [n for n, _ in profile_lib.lineage(profile, ROOT, [os.path.dirname(HERE)])] or [profile_lib.canonical(profile)]
         for name in names:  # main profile first, then the secondary

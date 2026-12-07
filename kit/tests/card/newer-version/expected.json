@@ -1,0 +1,20 @@
+{
+  "case": "newer-version",
+  "note": "",
+  "cards": {
+    ".kickoff/card.json": {
+      "reader": {
+        "outcome": "ignored",
+        "warnings": [
+          "schema-newer"
+        ]
+      },
+      "doctor": {
+        "ok": false,
+        "rules": [
+          "schema-newer"
+        ]
+      }
+    }
+  }
+}

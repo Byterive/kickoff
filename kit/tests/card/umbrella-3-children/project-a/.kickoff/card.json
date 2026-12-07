@@ -1,0 +1,28 @@
+{
+  "kind": "kickoff-card",
+  "schema": 1,
+  "generated_at": "2026-12-02T09:30:00Z",
+  "generator": {
+    "name": "kickoff",
+    "version": "1.5.0"
+  },
+  "repo": "project-a",
+  "state": "BLOCKED",
+  "blockers": [
+    {
+      "kind": "step",
+      "ref": "project-b:p1-s2",
+      "text": "Needs the API"
+    },
+    {
+      "kind": "step",
+      "ref": "project-c:p9-s9",
+      "text": "Needs a step that does not exist"
+    },
+    {
+      "kind": "question",
+      "ref": "project-b:Q3",
+      "text": "Waits for a decision"
+    }
+  ]
+}

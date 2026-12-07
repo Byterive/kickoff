@@ -88,7 +88,7 @@ with tempfile.TemporaryDirectory() as h:
         (home / ".claude" / "plugins").mkdir()
         (home / ".claude" / "plugins" / "installed_plugins.json").write_text(json.dumps({"plugins": {"kickoff@byterive-kit": [{"scope": "user", "installPath": str(r)}]}}), encoding="utf-8")
         out = run([r / "tools" / "doctor.py", r], r, home).stdout
-        check("R49 installed but off here: doctor says how to switch it on", "kickoff is installed but switched off for this project (run: python tools/proj_toggle.py on kickoff)" in out, out)
+        check("R49 installed but off here: doctor says how to switch it on", "kickoff is installed but switched off for this project (run: /kickoff:plugins on kickoff)" in out, out)
         lst = run([r / "tools" / "proj_toggle.py", "list"], r, home).stdout
         check("R49 proj_toggle list shows kickoff once it is installed", "kickoff@byterive-kit" in lst, lst)
         (home / ".claude" / "settings.json").write_text(json.dumps({"enabledPlugins": {"kickoff@byterive-kit": True}}), encoding="utf-8")
@@ -116,6 +116,26 @@ with tempfile.TemporaryDirectory() as h:
         check("R51 budgets.json is never touched", budgets.read_text(encoding="utf-8") == '{"max_md_lines": 123}')
         again = run([T / "upgrade.py", r, "--refresh-tools"], r, home)
         check("R51 second run has nothing to refresh", "refresh tools/" not in again.stdout and "tool copy(ies)" not in again.stdout, again.stdout)
+
+    # ---- step 7 of R43: every 1.5.0 tool reaches an old project, and its own doctor works (card check falls back to the plugin's card_lib) ----
+    with tempfile.TemporaryDirectory() as d:
+        r = project(d, old_profile_ref("custom"))
+        names = ("doctor.py", "doctor_extra.py", "profile_lib.py", "trust_lib.py", "build_index.py")
+        for n in names:
+            if n == "trust_lib.py":
+                (r / "tools" / n).unlink(missing_ok=True)   # a 1.4.4 project has none: the upgrade must bring it
+                continue
+            if not (r / "tools" / n).exists():
+                (r / "tools" / n).write_bytes((T / n).read_bytes())
+            (r / "tools" / n).write_bytes(b"# old 1.4.x copy\n" + (T / n).read_bytes())
+        (r / ".kickoff").mkdir(exist_ok=True)
+        (r / ".kickoff" / "card.json").write_text('{"schema": 1}', encoding="utf-8")
+        res = run([T / "upgrade.py", r, "--refresh-tools", "--apply"], r, home)
+        eq = {n: (r / "tools" / n).read_bytes().replace(b"\r\n", b"\n") == (T / n).read_bytes().replace(b"\r\n", b"\n") for n in names}
+        check("step 7: --refresh-tools --apply refreshes the old copies and brings the missing trust_lib.py", all(eq.values()), (eq, res.stdout[-300:]))
+        out = run([r / "tools" / "doctor.py", r], r, home)
+        check("step 7: the project's refreshed doctor runs with a card present: no traceback, card rule named, text not shown",
+              "Traceback" not in out.stdout + out.stderr and "card" in out.stdout.lower(), out.stdout[-400:] + out.stderr[-300:])
 
 print(f"\n{len(fails)} failure(s)")
 sys.exit(1 if fails else 0)

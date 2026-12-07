@@ -1,0 +1,56 @@
+{
+  "kind": "kickoff-card",
+  "schema": 1,
+  "generated_at": "2026-12-02T09:30:00Z",
+  "generator": {
+    "name": "kickoff",
+    "version": "1.5.0"
+  },
+  "repo": "project-a",
+  "state": "BLOCKED",
+  "phase": {
+    "id": "p2",
+    "name": "Build"
+  },
+  "next": [
+    {
+      "text": "Wire the export",
+      "ref": "p2-s3"
+    },
+    {
+      "text": "Write the first test"
+    },
+    {
+      "text": "Update the example",
+      "ref": "p2-s5"
+    }
+  ],
+  "blockers": [
+    {
+      "kind": "step",
+      "ref": "project-b:p1-s2",
+      "text": "Needs the API"
+    },
+    {
+      "kind": "question",
+      "ref": "project-b:Q3",
+      "text": "Waits for a decision"
+    },
+    {
+      "kind": "external",
+      "text": "Waiting on vendor-x"
+    }
+  ],
+  "questions": [
+    {
+      "id": "project-a:Q12",
+      "state": "open",
+      "text": "Keep the old export?"
+    },
+    {
+      "id": "project-a:CM-Q42",
+      "state": "answered",
+      "text": "Use the shared format?"
+    }
+  ]
+}

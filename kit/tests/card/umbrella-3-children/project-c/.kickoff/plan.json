@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "phases": [
+    {
+      "id": "p1",
+      "name": "Design",
+      "status": "IN_PROGRESS",
+      "steps": [
+        {
+          "id": "p1-s1",
+          "name": "A step",
+          "status": "PLANNED"
+        }
+      ]
+    }
+  ]
+}

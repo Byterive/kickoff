@@ -1,0 +1,25 @@
+{
+  "kind": "kickoff-card",
+  "schema": 1,
+  "generated_at": "2026-12-02T09:30:00Z",
+  "generator": {
+    "name": "kickoff",
+    "version": "1.5.0"
+  },
+  "repo": "project-b",
+  "state": "IN_PROGRESS",
+  "blockers": [
+    {
+      "kind": "step",
+      "ref": "project-d:p1-s1",
+      "text": "Needs a project that has no card"
+    }
+  ],
+  "questions": [
+    {
+      "id": "project-b:Q3",
+      "state": "open",
+      "text": "Which format?"
+    }
+  ]
+}

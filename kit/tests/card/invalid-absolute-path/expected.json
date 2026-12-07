@@ -1,0 +1,25 @@
+{
+  "case": "invalid-absolute-path",
+  "note": "synthetic Windows path in a text: the doctor rejects, a reader shows the text unchanged and flags it",
+  "cards": {
+    ".kickoff/card.json": {
+      "reader": {
+        "outcome": "parsed",
+        "warnings": [
+          "path-in-text"
+        ],
+        "stale": null,
+        "flags": [],
+        "next": 1,
+        "blockers": 0,
+        "questions": 0
+      },
+      "doctor": {
+        "ok": false,
+        "rules": [
+          "path"
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "kind": "kickoff-card",
+  "generated_at": "2026-12-02T09:30:00Z",
+  "generator": {
+    "name": "kickoff",
+    "version": "1.5.0"
+  },
+  "repo": "project-a",
+  "state": "IN_PROGRESS"
+}

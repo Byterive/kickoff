@@ -77,7 +77,7 @@ Used by `plan.py init` and the bootstrap interview when the tracking tier is `pl
 - Record answers in DECISIONS.md and REQUIREMENTS.md before building.
 - Write the test first and see it fail.
 - Commit after each plan step; never add Claude attribution.
-- Run build_index and check_budgets before ending.
+- Run `/kickoff:reindex` before ending.
 
 ## DONE means
 Works on each surface used at its minimum version, `claude plugin test .` has 0 failures, a screenshot is taken on each surface, every figure is labelled.

@@ -1,0 +1,20 @@
+{
+  "case": "oversized",
+  "note": "about 70 KiB in an unknown key; the cap is 64 KiB",
+  "cards": {
+    ".kickoff/card.json": {
+      "reader": {
+        "outcome": "ignored",
+        "warnings": [
+          "too-large"
+        ]
+      },
+      "doctor": {
+        "ok": false,
+        "rules": [
+          "too-large"
+        ]
+      }
+    }
+  }
+}

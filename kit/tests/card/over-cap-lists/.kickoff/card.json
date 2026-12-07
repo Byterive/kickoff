@@ -1,0 +1,132 @@
+{
+  "kind": "kickoff-card",
+  "schema": 1,
+  "generated_at": "2026-12-02T09:30:00Z",
+  "generator": {
+    "name": "kickoff",
+    "version": "1.5.0"
+  },
+  "repo": "project-a",
+  "state": "IN_PROGRESS",
+  "next": [
+    {
+      "text": "Step 1"
+    },
+    {
+      "text": "Step 2"
+    },
+    {
+      "text": "Step 3"
+    },
+    {
+      "text": "Step 4"
+    }
+  ],
+  "questions": [
+    {
+      "id": "project-a:Q1",
+      "state": "open",
+      "text": "Question 1"
+    },
+    {
+      "id": "project-a:Q2",
+      "state": "open",
+      "text": "Question 2"
+    },
+    {
+      "id": "project-a:Q3",
+      "state": "open",
+      "text": "Question 3"
+    },
+    {
+      "id": "project-a:Q4",
+      "state": "open",
+      "text": "Question 4"
+    },
+    {
+      "id": "project-a:Q5",
+      "state": "open",
+      "text": "Question 5"
+    },
+    {
+      "id": "project-a:Q6",
+      "state": "open",
+      "text": "Question 6"
+    },
+    {
+      "id": "project-a:Q7",
+      "state": "open",
+      "text": "Question 7"
+    },
+    {
+      "id": "project-a:Q8",
+      "state": "open",
+      "text": "Question 8"
+    },
+    {
+      "id": "project-a:Q9",
+      "state": "open",
+      "text": "Question 9"
+    },
+    {
+      "id": "project-a:Q10",
+      "state": "open",
+      "text": "Question 10"
+    },
+    {
+      "id": "project-a:Q11",
+      "state": "open",
+      "text": "Question 11"
+    },
+    {
+      "id": "project-a:Q12",
+      "state": "open",
+      "text": "Question 12"
+    },
+    {
+      "id": "project-a:Q13",
+      "state": "open",
+      "text": "Question 13"
+    },
+    {
+      "id": "project-a:Q14",
+      "state": "open",
+      "text": "Question 14"
+    },
+    {
+      "id": "project-a:Q15",
+      "state": "open",
+      "text": "Question 15"
+    },
+    {
+      "id": "project-a:Q16",
+      "state": "open",
+      "text": "Question 16"
+    },
+    {
+      "id": "project-a:Q17",
+      "state": "open",
+      "text": "Question 17"
+    },
+    {
+      "id": "project-a:Q18",
+      "state": "open",
+      "text": "Question 18"
+    },
+    {
+      "id": "project-a:Q19",
+      "state": "open",
+      "text": "Question 19"
+    },
+    {
+      "id": "project-a:Q20",
+      "state": "open",
+      "text": "Question 20"
+    },
+    {
+      "id": "project-a:Q21",
+      "state": "open",
+      "text": "Question 21"
+    }
+  ]
+}

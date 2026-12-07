@@ -1,0 +1,25 @@
+{
+  "case": "invalid-path-slash-command",
+  "note": "a text that begins with /: a path under 6.1; the reader shows it unchanged and flags it",
+  "cards": {
+    ".kickoff/card.json": {
+      "reader": {
+        "outcome": "parsed",
+        "warnings": [
+          "path-in-text"
+        ],
+        "stale": null,
+        "flags": [],
+        "next": 1,
+        "blockers": 0,
+        "questions": 0
+      },
+      "doctor": {
+        "ok": false,
+        "rules": [
+          "path"
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,1 @@
+- Program hub: this folder holds the program's shared truth only (program.json, DECISIONS.md, REQUIREMENTS.md, programs/, messages/, prompts/; kit/PROGRAMS_CONTRACT.md). Never edit member projects; hand them a prompt instead. Message files in messages/ are never edited or deleted, only added.

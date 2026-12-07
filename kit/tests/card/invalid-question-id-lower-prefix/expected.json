@@ -1,0 +1,25 @@
+{
+  "case": "invalid-question-id-lower-prefix",
+  "note": "K8: the prefix must be capitals and digits; the card is kept, the question is dropped",
+  "cards": {
+    ".kickoff/card.json": {
+      "reader": {
+        "outcome": "parsed",
+        "warnings": [
+          "bad-value"
+        ],
+        "stale": null,
+        "flags": [],
+        "next": 0,
+        "blockers": 0,
+        "questions": 0
+      },
+      "doctor": {
+        "ok": false,
+        "rules": [
+          "invalid"
+        ]
+      }
+    }
+  }
+}
