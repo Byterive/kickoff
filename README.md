@@ -4,7 +4,7 @@
 
 Start any project in one command, and pick it up again tomorrow.
 
-Version 1.5.0 · MIT · Works with Claude Code
+Version 1.6.0 · MIT · Works with Claude Code
 
 ## What it does
 
@@ -50,7 +50,7 @@ After a new version is released: `/plugin marketplace update byterive-kit`.
 | `/kickoff:wrapup` | Saves knowledge and decisions, writes the next-session note | a list of changed files |
 | `/kickoff:doctor` | Health check: status freshness, `CLAUDE.md` size, budgets, plugin set, stale installs, risky permissions | OK, WARN, FAIL and INFO lines |
 | `/kickoff:upgrade` | Brings an older project up to this version; lists first and writes only after your yes; adds what is missing, can repoint old kit references in `CLAUDE.md` and refresh unedited `.kickoff/kit/` copies, and with `--refresh-tools` replaces the tool copies in `tools/` after saving the old ones | a TODO list, then the applied changes |
-| `/kickoff:plugins` | Turns plugins and skills on or off for one project | the project's on and off list; `undo` restores the backup, if there is one |
+| `/kickoff:plugins` | Turns plugins and skills on or off for one project | the project's on and off list; `undo` restores the backup of the last write, if there is one |
 | `/kickoff:audit <profile>` | Read-only inventory of an existing project; writes only to `_audit/` | `_audit/SUMMARY.md` for your review |
 | `/kickoff:status` | Summarizes `PROJECT_STATUS.md` | what is done, in progress, blocked and next |
 | `/kickoff:reindex` | Rebuilds every `INDEX.md` and checks budgets | fixed or reported violations |
@@ -110,7 +110,7 @@ Alias of `/kickoff:kickoff`, for example `/kickoff:bootstrap unity`.
 ### `/kickoff:plugins`
 - **When:** to choose which plugins and skills are on in this project.
 - **Arguments:** `list`, `on <names>`, `off <names>`, `find <term>`, `preset <profile> [--tier minimal|recommended|full]`, `choose`, `undo`.
-- **Writes and asks:** writes `.claude/settings.local.json`, keeping a backup if the file already existed. `on`, `off` and `preset` show a dry run and then apply it unless you said not to. `choose` asks, then gives you one command to run yourself. `undo` restores that backup. Start a new session to apply.
+- **Writes and asks:** writes `.claude/settings.local.json`, keeping a backup if the file already existed. `on`, `off` and `preset` show a dry run and then apply it unless you said not to. `choose` asks, then gives you one command to run yourself. `undo` restores that backup, so it reverses only the last write. Start a new session to apply.
 - **Example:** `/kickoff:plugins preset unity --tier minimal`
 
 ### `/kickoff:audit`
@@ -129,14 +129,14 @@ Alias of `/kickoff:kickoff`, for example `/kickoff:bootstrap unity`.
 ### `/kickoff:reindex`
 - **When:** after adding or changing documents, or before a commit.
 - **Arguments:** none.
-- **Writes and asks:** rebuilds the `INDEX.md` files and checks the budgets. It then fixes violations without asking first: it writes missing summaries, splits or shortens long files and creates subfolders for crowded folders. It asks before raising a budget.
+- **Writes and asks:** rebuilds the `INDEX.md` files and checks the budgets. It then fixes violations without asking first: it writes missing summaries, splits or shortens long files and creates subfolders for crowded folders. It asks before raising a budget. A subfolder with its own `.git` is left alone, and the output says so.
 - **Skill:** `index-and-budget`.
 - **Example:** `/kickoff:reindex`
 
 ### `/kickoff:undo`
 - **When:** to take back what setup created.
 - **Arguments:** `--apply`; the list is still shown and confirmed first.
-- **Writes and asks:** shows a dry run and asks. After your yes it removes the recorded files that are still unchanged and folders left empty, and `.git/hooks/pre-commit` if it is identical to the hook setup installs; any other or edited hook is kept and reported. Edited files are kept. Secret files (`.env`, `.env.*`, `*.pem`, `*.key`, `secrets/`) are never read or removed. Files that existed before setup are listed, not reverted.
+- **Writes and asks:** shows a dry run and asks. After your yes it removes the recorded files that are still unchanged and folders left empty, and `.git/hooks/pre-commit` if it is identical to the hook setup installs; any other or edited hook is kept and reported. Edited files are kept. Secret files (`.env`, `.env.*`, `*.pem`, `*.key`, `secrets/`) are never read or removed. Files that existed before setup are listed, not reverted. It refuses to run when `.kickoff/before.json` or `.kickoff/manifest.json` is a symlink, junction or hard link.
 - **Example:** `/kickoff:undo`
 
 ### `/kickoff:trust`
@@ -147,14 +147,14 @@ Alias of `/kickoff:kickoff`, for example `/kickoff:bootstrap unity`.
 
 ### `/kickoff:card`
 - **When:** to give tools that look across projects a short summary of this one.
-- **Arguments:** `--apply` writes the card.
-- **Writes and asks:** without `--apply` it shows the card and asks whether to write it. Writing creates `.kickoff/card.json` and adds that path to `.gitignore`. No card is made without a plan or a `project_status` in `PROJECT_STATUS.md`, or if a text breaks a privacy rule.
+- **Arguments:** `--apply` writes the card. `--schema 2` (or a `.kickoff/card_schema` file holding `2`) writes the schema 2 card instead (opt-in, see CHANGES.md).
+- **Writes and asks:** without `--apply` it shows the card and asks whether to write it. Writing creates `.kickoff/card.json` and adds that path to `.gitignore`. No card is made without a plan or a `project_status` in `PROJECT_STATUS.md`, or if a text matches its path, secret or e-mail patterns. The patterns do not catch every one, so read the card before you share it.
 - **Example:** `/kickoff:card --apply`
 
 ### `/kickoff:siblings`
 - **When:** to see where your related projects stand.
 - **Arguments:** `--json`.
-- **Writes and asks:** writes nothing. Reads only the folders listed in `.kickoff/siblings.json`, for example `{"paths": ["../project-b"]}`: their card, their plan and the time of their last commit. You create that file yourself.
+- **Writes and asks:** writes nothing. Reads only the folders listed in `.kickoff/siblings.json`, for example `{"paths": ["../project-b"]}`: their card, their plan and the time of their last commit. You create that file yourself. It does not print the listed folders' paths, but it shows text from their cards, and a path written there can appear.
 - **Example:** `/kickoff:siblings`
 
 ### `/kickoff:idea2spec`

@@ -48,11 +48,14 @@ def load():
 def main():
     cfg = load()
     skip = BASE_SKIP | set(cfg.get("skip_dirs", []))
-    errors = []
+    errors, nested = [], []
     for cur, dirnames, files in os.walk(ROOT):
         rel_cur = os.path.relpath(cur, ROOT).replace(os.sep, "/")
         dirnames[:] = [d for d in dirnames if d not in skip and not d.startswith(".")
                        and (rel_cur == "." and d or f"{rel_cur}/{d}") not in skip]
+        for d in [d for d in dirnames if os.path.exists(os.path.join(cur, d, ".git"))]:  # its own .git: another project
+            nested.append(d if rel_cur == "." else f"{rel_cur}/{d}")
+            dirnames.remove(d)
         mds = [f for f in files if f.endswith(".md") and f != "INDEX.md"]
         if len(mds) > cfg["max_md_per_folder"]:
             errors.append(f"{rel_cur}: {len(mds)} .md files (max {cfg['max_md_per_folder']}); "
@@ -67,6 +70,8 @@ def main():
                 n = count_lines(path)
                 if n > cfg["max_code_lines"]:
                     errors.append(f"{rel}: {n} lines (max {cfg['max_code_lines']}); split the file")
+    if nested:
+        print(f"check_budgets: skipped {len(nested)} folder(s) with their own .git: " + ", ".join(sorted(nested)))
     if errors:
         print("BUDGET VIOLATIONS:")
         for e in errors:
@@ -105,4 +110,5 @@ def check_md(path, rel, name, cfg, errors):
 
 
 if __name__ == "__main__":
+    for _s in (sys.stdout, sys.stderr): _s.reconfigure(encoding="utf-8", errors="replace")  # a piped output is cp1252 on Windows
     main()

@@ -1,0 +1,27 @@
+{
+  "case": "invalid-path-in-owner-action",
+  "note": "the schema 1 path rule applies to the new texts",
+  "cards": {
+    ".kickoff/card.json": {
+      "reader": {
+        "outcome": "parsed",
+        "warnings": [
+          "path-in-text"
+        ],
+        "stale": null,
+        "flags": [],
+        "next": 0,
+        "blockers": 0,
+        "questions": 0,
+        "owner_actions": 1,
+        "deadlines": 0
+      },
+      "doctor": {
+        "ok": false,
+        "rules": [
+          "path"
+        ]
+      }
+    }
+  }
+}

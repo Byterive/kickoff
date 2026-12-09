@@ -1,10 +1,37 @@
 ---
-title: Changes in 1.5.0, 1.4.6, 1.4.5, 1.4.4, 1.4.3, 1.4.2, 1.4.1, 1.4.0 and 1.3.0
-summary: What changed in kickoff 1.5.0 (program hubs, project card, sibling view, saved profiles, trust for the Stop hook, idea2spec), 1.4.1 (safety fixes from the guidebook project), 1.4.0 (clarity rule, requirements ledger, status sections) and 1.3.0 (defect fixes D1 to D10 and the shared plan file), files created and changed, behaviour changes, decisions taken, and how to update the installed plugin.
-keywords: [changes, release, 1.5.0, programs, hub, card, siblings, trust, idea2spec, 1.4.1, 1.4.0, 1.3.0, clarity, requirements, plan, hooks, proj_toggle]
+title: Changes in 1.6.0, 1.5.0, 1.4.6, 1.4.5, 1.4.4, 1.4.3, 1.4.2, 1.4.1, 1.4.0 and 1.3.0
+summary: What changed in kickoff 1.6.0 (three file-handling fixes, corrected wording and the opt-in card schema 2), 1.5.0 (program hubs, project card, sibling view, saved profiles, trust for the Stop hook, idea2spec), 1.4.1 (safety fixes from the guidebook project), 1.4.0 (clarity rule, requirements ledger, status sections) and 1.3.0 (defect fixes D1 to D10 and the shared plan file), files created and changed, behaviour changes, decisions taken, and how to update the installed plugin.
+keywords: [changes, release, 1.6.0, schema 2, 1.5.0, programs, hub, card, siblings, trust, idea2spec, 1.4.1, 1.4.0, 1.3.0, clarity, requirements, plan, hooks, proj_toggle]
 status: confirmed
-updated: 2026-12-08
+updated: 2026-12-09
 ---
+
+# kickoff 1.6.0 changes (2026-12-09)
+
+1.6.0 is one release: the 1.5.1 fixes (never released on their own, owner Q157 a) and card schema 2, which is opt-in. Schema 1 stays the default and is unchanged, so the card pin (`b7e4d5f`) of DevHarbor and Core still holds; a reader that knows only schema 1 ignores a schema 2 card (`schema-newer`).
+
+## Fixes (first prepared as 1.5.1)
+
+| fix | what changes |
+|---|---|
+| undo and a linked record | `/kickoff:undo` and its snapshot and record steps refuse to run, and change nothing, when `.kickoff/before.json` or `.kickoff/manifest.json` is a symlink, junction or hard link |
+| non-English file names | the tools write their output as UTF-8, so a name the Windows code page cannot show no longer stops a script; the doctor reads that output the same way |
+| nested repositories | the index and budget scripts leave a subfolder with its own `.git` (also a submodule or worktree) alone and name it in their output; `INDEX.md` files already inside it stay |
+| wording | texts about the card, `/kickoff:siblings`, `plugins undo` and `hub-init` now say what the code does: the card's path and secret patterns (schema 1) do not catch every one, `undo` reverses only the last write, `hub-init` writes only with `--apply`. No behaviour change |
+
+## Card schema 2 (opt-in)
+
+| change | detail |
+|---|---|
+| card schema 2 (`kit/CARD_SCHEMA_2.md`, `kit/card.schema2.json`) | adds optional `since` (blockers and questions), `owner_actions` (`decide`, `test`, `approve`) and `deadlines`, and six wider privacy patterns: a path or a secret inside a sentence is now caught (paths such as `src/app/main.py` or `/home/x/y`, secret file names, `password: ...`, known key shapes). A wrong `since` drops that key only; a wrong deadline date or action kind drops that entry |
+| opt-in generator | `/kickoff:card --schema 2`, or a `.kickoff/card_schema` file holding `2`. `since` is the first-seen commit date (left out when unknown, never guessed); `deadlines` come from the front matter `deadline` and `target_date`; `owner_actions` from a `**Waiting on you:**` section in NEXT.md. An entry that breaks a privacy rule is left out with one `WARN: left out ...` line (section, rule, file, line, never the text) |
+| doctor and siblings | `/kickoff:doctor` and `/kickoff:siblings` read a schema 2 card; a schema 3 card is still `schema-newer` |
+| wrap-up, checkpoint, NEXT template | the wrap-up keeps or adds the `**Waiting on you:**` section with dates; the checkpoint keeps it; the NEXT template carries a hint (a comment, ignored by the card) |
+| tests | `test_card2.py` (11 fixtures in `kit/tests/card2/`, pattern checks) and `test_card2_gen.py`; the schema 1 fixtures and tests are unchanged |
+
+Existing projects get the new wrap-up text only after `/kickoff:upgrade`, and a project keeps its old copies in `tools/` until `/kickoff:upgrade --refresh-tools`. The schema 1 card does not catch the extra paths and secrets; use schema 2 for that.
+
+Version bumped from 1.5.0 to 1.6.0 (1.5.1 was never released).
 
 # kickoff 1.5.0 changes (2026-12-08)
 

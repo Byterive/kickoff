@@ -12,7 +12,7 @@ import os
 import re
 import shutil
 import subprocess
-import sys
+import sys; [_s.reconfigure(encoding="utf-8", errors="replace") for _s in (sys.stdout, sys.stderr)]
 from pathlib import Path
 
 args = [a for a in sys.argv[1:] if not a.startswith("--")]
@@ -65,8 +65,8 @@ try: from doctor_extra import checks as extra_checks, runners  # never run proje
 except ImportError: extra_checks = runners = None
 cb, bi = root / "tools" / "check_budgets.py", root / "tools" / "build_index.py"
 if cb.exists() and bi.exists() and runners and (run := runners(root)):
-    out = subprocess.run(run[0], capture_output=True, text=True)
-    r = subprocess.run(run[1], capture_output=True, text=True)
+    out = subprocess.run(run[0], capture_output=True, text=True, encoding="utf-8", errors="replace")
+    r = subprocess.run(run[1], capture_output=True, text=True, encoding="utf-8", errors="replace")
     rep("OK" if r.returncode == 0 else "FAIL", "budgets " + ("pass" if r.returncode == 0 else "violations: run /reindex"))
     if out.returncode != 0:
         rep("FAIL", "index: " + (out.stderr.strip() or out.stdout.strip())[:200])

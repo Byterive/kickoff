@@ -50,6 +50,7 @@ Wrap up this thread:
     work, traps found. Overwrite it; /resume reads it first. Set `saved: wrapup` in its front matter (a checkpoint sets `saved: checkpoint`). Recompute "Half-done / uncommitted" from `git status --short` (list the files, or
     write "nothing uncommitted" when it is clean) and put the latest commit (`git log -1 --format='%h %cs'`) in "Stopped at"; never copy the old text. With the plan tier, list the next steps by step id from
     `python "${CLAUDE_PLUGIN_ROOT}/kit/tools/plan.py" next --count 3` (ids, not copied dates: /resume reads the live plan) plus anything I said.
+    Waiting on me: when something only I can do is open (decide, test or approve), keep or add a section `**Waiting on you:**` on its own line in NEXT.md, then one line per item: `decide|test|approve: text (since YYYY-MM-DD)`. A line already there keeps its date; a new line gets today's date; remove lines I have done. No file paths, e-mail addresses, keys or passwords in the text. Leave the section out when nothing waits on me.
 13. Program hubs (only when .kickoff/programs.json exists; otherwise skip; kit/PROGRAMS_CONTRACT.md): if this thread
     answered or closed a hub message, or raised something the program must know (a request, decision or fyi), list each as a
     numbered draft (hub, to, type, refs, reply_to, text) and ask me first. For each one I approve, run
@@ -69,7 +70,9 @@ Wrap up this thread:
     .kickoff/card.json (git-ignored) from plan.json or the front matter keys, `blocked_by` and OPEN_QUESTIONS.md. Report its one
     line. `NO CARD` (no usable state) or `REFUSED` (a text breaks a privacy rule: name the rule and the field it printed, never
     the text) or `ERROR` is only reported, never fixed by hand-editing the card, and never fails the wrap-up. Skip silently
-    when the plugin's tool is not available.
+    when the plugin's tool is not available. Schema 1 is the default; a project that holds `.kickoff/card_schema` with `2` (or when I ask for
+    `--schema 2`) gets the schema 2 card (kit/CARD_SCHEMA_2.md): add the flag to the same command and also report any
+    `WARN: left out ...` lines it prints (an entry was dropped for a privacy rule; never print its text).
 17. Finish with one summary: files created/changed, messages written to a hub, rules added, what you tested, what still needs
     my input, and the 3 things I should try first next time.
 ````

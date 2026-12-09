@@ -22,6 +22,7 @@ import os
 import re
 import shutil
 import sys
+for _s in (sys.stdout, sys.stderr): _s.reconfigure(encoding="utf-8", errors="replace")  # a piped output is cp1252 on Windows
 from pathlib import Path
 
 home = Path.home() / ".claude"

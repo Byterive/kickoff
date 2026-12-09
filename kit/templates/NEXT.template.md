@@ -16,3 +16,5 @@ saved: wrapup
 3. 
 **Half-done / uncommitted:** <files, branches, running jobs>
 **Watch out for:** <traps found this thread>
+<!-- Optional, only when something waits on the owner: add a bold line "Waiting on you:" on its own line, then one line per item,
+for example "- decide: text (since YYYY-MM-DD)". Kinds: decide, test, approve. No file paths or secrets. The card (schema 2) reads this section. -->

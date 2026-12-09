@@ -1,0 +1,23 @@
+{
+  "case": "valid-minimal-2",
+  "note": "required keys only, schema 2",
+  "cards": {
+    ".kickoff/card.json": {
+      "reader": {
+        "outcome": "parsed",
+        "warnings": [],
+        "stale": null,
+        "flags": [],
+        "next": 0,
+        "blockers": 0,
+        "questions": 0,
+        "owner_actions": 0,
+        "deadlines": 0
+      },
+      "doctor": {
+        "ok": true,
+        "rules": []
+      }
+    }
+  }
+}

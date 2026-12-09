@@ -1,0 +1,27 @@
+{
+  "case": "over-cap-deadlines",
+  "note": "11 deadlines: cut to 10",
+  "cards": {
+    ".kickoff/card.json": {
+      "reader": {
+        "outcome": "parsed",
+        "warnings": [
+          "cut-list"
+        ],
+        "stale": null,
+        "flags": [],
+        "next": 0,
+        "blockers": 0,
+        "questions": 0,
+        "owner_actions": 0,
+        "deadlines": 10
+      },
+      "doctor": {
+        "ok": false,
+        "rules": [
+          "over-cap"
+        ]
+      }
+    }
+  }
+}

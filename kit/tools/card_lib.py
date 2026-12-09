@@ -247,12 +247,12 @@ def plan_ids(folder):
     return ids
 
 
-def scan_folders(entries):
+def scan_folders(entries, read=None):
     """entries: [(label, folder, raw card bytes, last commit ISO time or None)]. Return ({label: (result, folder)}, resolve) with
-    duplicate repo names flagged `repo-name-used-twice`; resolve(ref, kind) gives resolved, broken, unchecked, ambiguous or unknown-repo."""
+    duplicate repo names flagged `repo-name-used-twice`; `read` replaces the schema 1 reader (card2_lib.reader reads both schemas); resolve(ref, kind) gives resolved, broken, unchecked, ambiguous or unknown-repo."""
     cards = {}
     for label, folder, raw, last_commit in entries:
-        cards[label] = (reader(raw, last_commit), folder)
+        cards[label] = ((read or reader)(raw, last_commit), folder)
     by_repo = {}
     for label, (r, _) in cards.items():
         if r["outcome"] == "parsed":

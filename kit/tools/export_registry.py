@@ -9,6 +9,7 @@ a project viewer to review; nothing is registered, moved or modified. Writes a f
 import json
 import os
 import sys
+for _s in (sys.stdout, sys.stderr): _s.reconfigure(encoding="utf-8", errors="replace")  # a piped output is cp1252 on Windows
 from pathlib import Path
 
 SKIP = {".git", "node_modules", "target", "dist", "build", "Library", "Temp", "Logs", "obj", "bin",

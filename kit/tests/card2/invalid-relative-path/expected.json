@@ -1,0 +1,27 @@
+{
+  "case": "invalid-relative-path",
+  "note": "P3: a relative path with a file name inside a sentence",
+  "cards": {
+    ".kickoff/card.json": {
+      "reader": {
+        "outcome": "parsed",
+        "warnings": [
+          "path-in-text"
+        ],
+        "stale": null,
+        "flags": [],
+        "next": 1,
+        "blockers": 0,
+        "questions": 0,
+        "owner_actions": 0,
+        "deadlines": 0
+      },
+      "doctor": {
+        "ok": false,
+        "rules": [
+          "path"
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "kind": "kickoff-card",
+  "schema": 2,
+  "generated_at": "2026-12-09T09:30:00Z",
+  "generator": {
+    "name": "kickoff",
+    "version": "1.6.0"
+  },
+  "repo": "project-a",
+  "state": "IN_PROGRESS",
+  "deadlines": [
+    {
+      "date": "2026-13-01",
+      "text": "Bad date"
+    },
+    {
+      "date": "2026-12-20",
+      "text": "Good date"
+    }
+  ]
+}

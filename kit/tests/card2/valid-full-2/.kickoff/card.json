@@ -1,0 +1,68 @@
+{
+  "kind": "kickoff-card",
+  "schema": 2,
+  "generated_at": "2026-12-09T09:30:00Z",
+  "generator": {
+    "name": "kickoff",
+    "version": "1.6.0"
+  },
+  "repo": "project-a",
+  "state": "IN_PROGRESS",
+  "next": [
+    {
+      "text": "Wire the export",
+      "ref": "p2-s3"
+    }
+  ],
+  "blockers": [
+    {
+      "kind": "external",
+      "text": "Waiting on vendor-x",
+      "since": "2026-12-01"
+    },
+    {
+      "kind": "question",
+      "ref": "project-b:Q3",
+      "text": "Waits for a decision"
+    }
+  ],
+  "questions": [
+    {
+      "id": "project-a:Q12",
+      "state": "open",
+      "text": "Keep the old export?",
+      "since": "2026-11-28"
+    },
+    {
+      "id": "project-a:Q13",
+      "state": "open",
+      "text": "Rename the tool?"
+    }
+  ],
+  "owner_actions": [
+    {
+      "kind": "decide",
+      "text": "Pick the name",
+      "since": "2026-12-05"
+    },
+    {
+      "kind": "test",
+      "text": "Try the export on a real project"
+    },
+    {
+      "kind": "approve",
+      "text": "Approve the release",
+      "since": "2026-12-08"
+    }
+  ],
+  "deadlines": [
+    {
+      "date": "2026-12-20",
+      "text": "Vendor review closes"
+    },
+    {
+      "date": "2026-11-30",
+      "text": "Beta ended"
+    }
+  ]
+}

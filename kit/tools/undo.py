@@ -11,13 +11,15 @@ hook is kept and reported. Nothing else under .git is touched.
 Empty folders left behind are removed one by one with rmdir; the .kickoff folder is removed last, only if it is empty.
 Path safety (R24 K-02): before it deletes or even hashes anything, undo checks every path in the manifest. A path that is absolute (any
 drive or leading slash), has a `..` or empty segment, leaves the project, or passes through a symlink, junction or other reparse point
-makes it REFUSE the whole run (dry run included) and change nothing, because one bad path means the manifest is damaged."""
+makes it REFUSE the whole run (dry run included) and change nothing, because one bad path means the manifest is damaged.
+Every mode also refuses when .kickoff/before.json or .kickoff/manifest.json is itself a symlink, junction or hard link."""
 import hashlib
 import json
 import os
 import re
 import stat
 import sys
+for _s in (sys.stdout, sys.stderr): _s.reconfigure(encoding="utf-8", errors="replace")  # a piped output is cp1252 on Windows
 from datetime import date
 from pathlib import Path
 
@@ -75,6 +77,15 @@ def is_link(p):
     except OSError:
         return False
     return stat.S_ISLNK(st.st_mode) or bool(getattr(st, "st_file_attributes", 0) & getattr(stat, "FILE_ATTRIBUTE_REPARSE_POINT", 0x400))
+
+
+def hard_linked(p):
+    """True for a file with a second name elsewhere: writing it would change that file too."""
+    try:
+        st = os.lstat(p)
+    except OSError:
+        return False
+    return stat.S_ISREG(st.st_mode) and st.st_nlink > 1
 
 
 def inside(path):
@@ -149,6 +160,9 @@ def undo_hook(apply):
 
 if K.exists() and is_link(K):
     sys.exit(".kickoff is a symlink or junction: refused, nothing changed")
+for name in ("before.json", "manifest.json"):  # checked before any read or write: a link would redirect it, even a dangling one
+    if is_link(K / name) or hard_linked(K / name):
+        sys.exit(f"refused: .kickoff/{name} is a link (symlink, junction or hard link); nothing was read or changed. Remove the link and run again.")
 if "--snapshot" in a:
     K.mkdir(exist_ok=True)
     (K / "before.json").write_text(json.dumps(files(), indent=1) + "\n", encoding="utf-8")

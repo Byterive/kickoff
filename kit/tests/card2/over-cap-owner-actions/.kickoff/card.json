@@ -1,0 +1,57 @@
+{
+  "kind": "kickoff-card",
+  "schema": 2,
+  "generated_at": "2026-12-09T09:30:00Z",
+  "generator": {
+    "name": "kickoff",
+    "version": "1.6.0"
+  },
+  "repo": "project-a",
+  "state": "IN_PROGRESS",
+  "owner_actions": [
+    {
+      "kind": "decide",
+      "text": "Decide item 0"
+    },
+    {
+      "kind": "decide",
+      "text": "Decide item 1"
+    },
+    {
+      "kind": "decide",
+      "text": "Decide item 2"
+    },
+    {
+      "kind": "decide",
+      "text": "Decide item 3"
+    },
+    {
+      "kind": "decide",
+      "text": "Decide item 4"
+    },
+    {
+      "kind": "decide",
+      "text": "Decide item 5"
+    },
+    {
+      "kind": "decide",
+      "text": "Decide item 6"
+    },
+    {
+      "kind": "decide",
+      "text": "Decide item 7"
+    },
+    {
+      "kind": "decide",
+      "text": "Decide item 8"
+    },
+    {
+      "kind": "decide",
+      "text": "Decide item 9"
+    },
+    {
+      "kind": "decide",
+      "text": "Decide item 10"
+    }
+  ]
+}

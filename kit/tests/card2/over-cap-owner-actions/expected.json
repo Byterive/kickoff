@@ -1,0 +1,27 @@
+{
+  "case": "over-cap-owner-actions",
+  "note": "11 owner_actions: cut to 10 before the entries are checked",
+  "cards": {
+    ".kickoff/card.json": {
+      "reader": {
+        "outcome": "parsed",
+        "warnings": [
+          "cut-list"
+        ],
+        "stale": null,
+        "flags": [],
+        "next": 0,
+        "blockers": 0,
+        "questions": 0,
+        "owner_actions": 10,
+        "deadlines": 0
+      },
+      "doctor": {
+        "ok": false,
+        "rules": [
+          "over-cap"
+        ]
+      }
+    }
+  }
+}

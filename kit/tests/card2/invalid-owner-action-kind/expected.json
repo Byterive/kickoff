@@ -1,0 +1,27 @@
+{
+  "case": "invalid-owner-action-kind",
+  "note": "a kind outside decide, test, approve: the entry is dropped",
+  "cards": {
+    ".kickoff/card.json": {
+      "reader": {
+        "outcome": "parsed",
+        "warnings": [
+          "bad-value"
+        ],
+        "stale": null,
+        "flags": [],
+        "next": 0,
+        "blockers": 0,
+        "questions": 0,
+        "owner_actions": 1,
+        "deadlines": 0
+      },
+      "doctor": {
+        "ok": false,
+        "rules": [
+          "invalid"
+        ]
+      }
+    }
+  }
+}

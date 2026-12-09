@@ -1,0 +1,27 @@
+{
+  "case": "invalid-since-impossible-date",
+  "note": "a since that is not a real date: that key is dropped, the entry stays",
+  "cards": {
+    ".kickoff/card.json": {
+      "reader": {
+        "outcome": "parsed",
+        "warnings": [
+          "bad-value"
+        ],
+        "stale": null,
+        "flags": [],
+        "next": 0,
+        "blockers": 0,
+        "questions": 1,
+        "owner_actions": 0,
+        "deadlines": 0
+      },
+      "doctor": {
+        "ok": false,
+        "rules": [
+          "invalid"
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "case": "invalid-since-wrong-shape",
+  "note": "a since that is not YYYY-MM-DD: that key is dropped, the entry stays",
+  "cards": {
+    ".kickoff/card.json": {
+      "reader": {
+        "outcome": "parsed",
+        "warnings": [
+          "bad-value"
+        ],
+        "stale": null,
+        "flags": [],
+        "next": 0,
+        "blockers": 1,
+        "questions": 0,
+        "owner_actions": 0,
+        "deadlines": 0
+      },
+      "doctor": {
+        "ok": false,
+        "rules": [
+          "invalid"
+        ]
+      }
+    }
+  }
+}

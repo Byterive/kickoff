@@ -226,7 +226,7 @@ readme, guide = (KIT.parent / "README.md").read_text(encoding="utf-8"), (KIT.par
 for prof in sorted(f.stem for f in (KIT / "profiles").glob("*.md") if f.stem != "INDEX"):
     check(f"README lists profile {prof}", prof in readme)
     check(f"GUIDE lists profile {prof}", prof in guide)
-for script in ("test_hooks.py", "test_plan.py", "test_safety.py", "test_privacy.py", "test_upgrade143.py", "test_families.py", "test_programs.py", "test_card.py", "test_card_gen.py", "test_siblings.py", "test_profiles.py", "test_doctor_git.py", "test_doctor_trust.py", "test_idea2spec.py", "test_archive.py"):
+for script in ("test_hooks.py", "test_plan.py", "test_safety.py", "test_privacy.py", "test_upgrade143.py", "test_families.py", "test_programs.py", "test_card.py", "test_card2.py", "test_card2_gen.py", "test_card_gen.py", "test_siblings.py", "test_profiles.py", "test_doctor_git.py", "test_doctor_trust.py", "test_idea2spec.py", "test_archive.py", "test_file_handling.py"):
     r = subprocess.run([sys.executable, str(T / script)], capture_output=True, text=True)
     fail_lines = "\n".join(l for l in r.stdout.splitlines() if l.startswith("FAIL"))  # the tail alone only shows "N failure(s)"
     check(f"{script} passes", r.returncode == 0, fail_lines[-300:] + r.stderr[-300:] if fail_lines or r.stderr else r.stdout[-300:])

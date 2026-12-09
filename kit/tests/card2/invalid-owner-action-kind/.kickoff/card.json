@@ -1,0 +1,21 @@
+{
+  "kind": "kickoff-card",
+  "schema": 2,
+  "generated_at": "2026-12-09T09:30:00Z",
+  "generator": {
+    "name": "kickoff",
+    "version": "1.6.0"
+  },
+  "repo": "project-a",
+  "state": "IN_PROGRESS",
+  "owner_actions": [
+    {
+      "kind": "review",
+      "text": "Look at it"
+    },
+    {
+      "kind": "test",
+      "text": "Try it"
+    }
+  ]
+}

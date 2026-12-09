@@ -1,0 +1,23 @@
+{
+  "case": "valid-full-2",
+  "note": "every new key; one blocker and one question with since and one without; all three action kinds; a passed deadline",
+  "cards": {
+    ".kickoff/card.json": {
+      "reader": {
+        "outcome": "parsed",
+        "warnings": [],
+        "stale": null,
+        "flags": [],
+        "next": 1,
+        "blockers": 2,
+        "questions": 2,
+        "owner_actions": 3,
+        "deadlines": 2
+      },
+      "doctor": {
+        "ok": true,
+        "rules": []
+      }
+    }
+  }
+}

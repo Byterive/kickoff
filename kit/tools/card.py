@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Write the project card .kickoff/card.json (schema 1, kit/CARD_SCHEMA.md). Stdlib only.
 
-Usage: python card.py [project_root] [--apply] [--blocklist FILE]
-Without --apply it only prints the card. Exit 0 card built (written with --apply), 3 no card (no source, or no usable repo slug),
+Usage: python card.py [project_root] [--apply] [--blocklist FILE] [--schema 2]
+Without --apply it only prints the card. Schema 1 is the default; schema 2 (opt-in, kit/CARD_SCHEMA_2.md, card2_gen.py) is chosen by --schema 2
+or by a `.kickoff/card_schema` file holding 2. Exit 0 card built (written with --apply), 3 no card (no source, or no usable repo slug),
 4 refused (a text breaks a privacy rule; the rule and the field are named, never the text), 5 a file could not be written.
 Sources: .kickoff/plan.json when valid, else the front matter key project_status of PROJECT_STATUS.md (a state word, not UNKNOWN);
 neither means no card. Next: the plan's next items, else the `next` key of NEXT.md. Blockers: the `blocked_by` key, `;` separated.
@@ -170,8 +171,18 @@ def main(argv):
     blocklist = ()
     if "--blocklist" in argv:
         blocklist = tuple(x.strip() for x in Path(argv[argv.index("--blocklist") + 1]).read_text(encoding="utf-8").splitlines() if x.strip())
-    pos = [a for i, a in enumerate(argv) if not a.startswith("--") and (i == 0 or argv[i - 1] != "--blocklist")]
+    pos = [a for i, a in enumerate(argv) if not a.startswith("--") and (i == 0 or argv[i - 1] not in ("--blocklist", "--schema"))]
     root = Path(pos[0] if pos else ".").resolve()
+    want = argv[argv.index("--schema") + 1] if "--schema" in argv and argv.index("--schema") + 1 < len(argv) else None
+    if want is None:
+        try:
+            want = (root / ".kickoff" / "card_schema").read_text(encoding="utf-8").strip() if (root / ".kickoff" / "card_schema").stat().st_size < 16 else None
+        except (OSError, UnicodeDecodeError):
+            want = None
+    if want not in (None, "1", "2"):
+        print(f"ERROR: unknown card schema {want[:20]!r} (use 1 or 2)")
+        return 2
+    schema2 = want == "2"
     repo = slug(root.name)
     if not repo:
         print("NO CARD: the folder name leaves no usable repo slug")
@@ -180,9 +191,18 @@ def main(argv):
     if card is None:
         print("NO CARD: " + why)
         return 3
-    hits = offending(card)
+    if schema2:
+        import card2_gen
+        import card2_lib
+        card, warns = card2_gen.build2(root, card, repo)
+        for w in warns:
+            print(w)
+        hits = [("secret", "repo (the folder name has a run of 32 or more letters or digits)")] if card2_lib.has_secret2(repo) else []
+        doctor = card2_lib.doctor
+    else:
+        hits, doctor = offending(card), card_lib.doctor
     raw = (json.dumps(card, indent=2, ensure_ascii=False) + "\n").encode("utf-8")
-    rules = card_lib.doctor(raw, blocklist=blocklist)
+    rules = doctor(raw, blocklist=blocklist)
     if hits or rules:
         print("REFUSED: the card breaks the privacy or schema rules; nothing written")
         for rule, where in hits:
@@ -203,9 +223,11 @@ def main(argv):
         print(f"ERROR: could not write the card or update .gitignore ({e.strerror or type(e).__name__}); no card was written")
         return 5
     print(f"OK: wrote .kickoff/card.json (repo {repo}, state {card['state']}, next {len(card.get('next', []))}, "
-          f"blockers {len(card.get('blockers', []))}, questions {len(card.get('questions', []))})")
+          f"blockers {len(card.get('blockers', []))}, questions {len(card.get('questions', []))}"
+          + (f", owner actions {len(card.get('owner_actions', []))}, deadlines {len(card.get('deadlines', []))}, schema 2" if schema2 else "") + ")")
     return 0
 
 
 if __name__ == "__main__":
+    for _s in (sys.stdout, sys.stderr): _s.reconfigure(encoding="utf-8", errors="replace")  # a piped output is cp1252 on Windows
     sys.exit(main(sys.argv[1:]))

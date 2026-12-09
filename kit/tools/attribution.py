@@ -50,6 +50,7 @@ def apply(root, yes, dry=False):
 
 
 if __name__ == "__main__":
+    for _s in (sys.stdout, sys.stderr): _s.reconfigure(encoding="utf-8", errors="replace")  # a piped output is cp1252 on Windows
     a = [x for x in sys.argv[1:] if not x.startswith("--")]
     root = Path(a[0]) if a else Path.cwd()
     if "--set" in sys.argv:

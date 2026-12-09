@@ -75,7 +75,7 @@ A reader never changes a value because of staleness; it shows a badge and the ca
 | nesting depth | 4 (the top object is depth 1) | rejects | ignores the card, one warning |
 
 ## 6. Privacy: what the doctor must reject
-The card holds no file paths. The doctor rejects a card when any string value (or key) holds:
+A card is meant to hold no file paths; the patterns below do not catch every one. The doctor rejects a card when any string value (or key) holds:
 1. an absolute path: a value that starts with `/`, `\` or `~/` or `~\` (or is `~`; a text that begins with a slash command such as `/kickoff:resume` is therefore a path, so a generator writes `Run /kickoff:resume`, with the `/` not first); or, anywhere in a value, a drive letter with `/` or `\` after it (`C:\`, not preceded by a letter or digit), `\\server\`, `file:` followed by `/` or `\`, or a `..` path segment (`..` next to a `/` or `\`, or the whole value; `wait..` is not one);
 2. an e-mail address; a URL with credentials (`scheme://user:pass@host`); `key=`, `token=`, `secret=` or `password=` (any case); or a run of 32 or more letters, digits, `+` or `/` (a hyphen or space ends a run, so hex digests and base64 are caught);
 3. a BOM, invalid UTF-8, a duplicate key at any level, or a control character other than tab, newline and carriage return;

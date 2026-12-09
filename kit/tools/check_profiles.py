@@ -7,6 +7,7 @@ and alias targets that exist. The custom profile only needs frontmatter and Defa
 import json
 import re
 import sys
+for _s in (sys.stdout, sys.stderr): _s.reconfigure(encoding="utf-8", errors="replace")  # a piped output is cp1252 on Windows
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent

@@ -1,0 +1,25 @@
+{
+  "case": "invalid-secret-key-shape",
+  "note": "S1 and S2: a secret word with a value and a known key shape inside a sentence",
+  "cards": {
+    ".kickoff/card.json": {
+      "reader": {
+        "outcome": "parsed",
+        "warnings": [],
+        "stale": null,
+        "flags": [],
+        "next": 1,
+        "blockers": 0,
+        "questions": 0,
+        "owner_actions": 0,
+        "deadlines": 1
+      },
+      "doctor": {
+        "ok": false,
+        "rules": [
+          "secret"
+        ]
+      }
+    }
+  }
+}

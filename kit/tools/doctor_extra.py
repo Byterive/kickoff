@@ -116,6 +116,21 @@ def profile_checks(root, kit):
     return out
 
 
+def _card2_lib(lib):
+    """card2_lib.py beside the card_lib that was found (None when it is not there, as in older plugin copies)."""
+    import importlib.util
+    p = Path(lib.__file__).parent / "card2_lib.py"
+    if not p.is_file():
+        return None
+    try:
+        spec = importlib.util.spec_from_file_location("card2_lib", p)
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        return mod
+    except (ImportError, OSError, ValueError):
+        return None
+
+
 def _card_lib():
     """card_lib from this folder, else the plugin's (older project copies of the tools do not have it); None when neither exists."""
     try:
@@ -148,6 +163,10 @@ def card_checks(root):
     except OSError:
         return [("WARN", "card.json cannot be read")]
     rules = lib.doctor(raw)
+    if rules == {"schema-newer"}:  # a schema 2 card (opt-in): judged by card2_lib from the same folder as card_lib
+        lib2 = _card2_lib(lib)
+        if lib2 is not None:
+            rules = lib2.doctor(raw)
     out = [("WARN", f"card.json breaks card rule(s): {', '.join(sorted(rules))} (the text is not shown; rebuild it with /kickoff:card --apply)")
            if rules else ("OK", "card.json passes the card schema and privacy rules")]
     gi = Path(root) / ".gitignore"

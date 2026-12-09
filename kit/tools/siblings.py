@@ -4,8 +4,9 @@
 Usage: python siblings.py [project_root] [--json]
 Config: .kickoff/siblings.json = {"paths": ["../project-b", "../project-c"]} (folders, relative to the project or absolute; at most 50).
 Only those folders are read, and only their .kickoff/card.json, their .kickoff/plan.json (to check a step reference) and the time of
-their last commit (git log -1). Nothing is written anywhere. Output shows repo names from the cards, never folder paths.
-Exit 0 shown, 3 no usable config. Rules for reading a card: kit/CARD_SCHEMA.md section 7 (card_lib.reader)."""
+their last commit (git log -1). Nothing is written anywhere. Output shows repo names from the cards, not the listed folders' paths;
+card text is shown unless it matches a card rule, and the patterns do not catch every path.
+Exit 0 shown, 3 no usable config. Rules for reading a card: kit/CARD_SCHEMA.md section 7 (card_lib.reader), and kit/CARD_SCHEMA_2.md for a schema 2 card (card2_lib.reader reads both)."""
 import json
 import re
 import subprocess
@@ -16,6 +17,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import card_lib  # noqa: E402
+import card2_lib  # noqa: E402
 
 MAX_SIBLINGS = 50
 
@@ -84,14 +86,14 @@ def collect(root):
                 continue
             entries.append((f"entry {n}", folder, raw, last_commit(folder)))
             idx[f"entry {n}"] = n
-    cards, resolve = card_lib.scan_folders(entries)
+    cards, resolve = card_lib.scan_folders(entries, read=card2_lib.reader)
     raw_of = {e[0]: e[2] for e in entries}
     rows = []
     for label, (res, _folder) in cards.items():
         row = {"entry": idx[label], "outcome": res["outcome"], "warnings": res["warnings"], "flags": res.get("flags", [])}
         if res["outcome"] == "parsed":
             kept, d = res["_kept"], card_lib.parse(raw_of[label])[0]
-            rules = card_lib.doctor(raw_of[label]) & SENSITIVE
+            rules = card2_lib.doctor(raw_of[label]) & SENSITIVE
             hide = "path-in-text" in res["warnings"] or bool(rules)  # the card is kept, but its text is not shown here
             if rules:
                 row["warnings"] = row["warnings"] + [f"breaks card rule(s) {', '.join(sorted(rules))}, text hidden"]

@@ -16,6 +16,7 @@ import json
 import re
 import subprocess
 import sys
+for _s in (sys.stdout, sys.stderr): _s.reconfigure(encoding="utf-8", errors="replace")  # a piped output is cp1252 on Windows
 from pathlib import Path
 
 FILES = ("NEXT.md", "PROJECT_STATUS.md", "DECISIONS.md", "REQUIREMENTS.md", ".guidebook/state.json")

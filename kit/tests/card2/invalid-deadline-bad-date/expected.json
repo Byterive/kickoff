@@ -1,0 +1,27 @@
+{
+  "case": "invalid-deadline-bad-date",
+  "note": "the date of a deadlines entry is required: the entry is dropped",
+  "cards": {
+    ".kickoff/card.json": {
+      "reader": {
+        "outcome": "parsed",
+        "warnings": [
+          "bad-value"
+        ],
+        "stale": null,
+        "flags": [],
+        "next": 0,
+        "blockers": 0,
+        "questions": 0,
+        "owner_actions": 0,
+        "deadlines": 1
+      },
+      "doctor": {
+        "ok": false,
+        "rules": [
+          "invalid"
+        ]
+      }
+    }
+  }
+}

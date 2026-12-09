@@ -3,15 +3,15 @@ title: kickoff privacy policy
 summary: What kickoff reads, writes and sends, how long data is kept, and how to contact us.
 keywords: [kickoff, privacy, data, policy]
 status: confirmed
-updated: 2026-12-08
+updated: 2026-12-09
 ---
 
 # kickoff privacy
 
-This page says what kickoff does with your data. It applies to kickoff version 1.5 and later releases of that line, until a newer version of this file replaces it. Date: 2026-12-08.
+This page says what kickoff does with your data. It applies to kickoff version 1.5 and later releases of that line, until a newer version of this file replaces it. Date: 2026-12-09.
 
 ## What it reads
-The files in the project folder where you start it, and `~/.claude/kickoff/config.json` for your settings. For the health check, the plugin switches, the companion plugin list and the Stop hook it also reads, under `~/.claude`: the list of installed plugins, the plugin and skill folders, your user `settings.json`, `kickoff/always.json` and `kickoff/trust.json`. Only when you set them up, it also reads: the card, `plan.json` and last commit time of each folder listed in `.kickoff/siblings.json` (`/kickoff:siblings`, read only); the hub folders listed in `.kickoff/programs.json`; and your saved profiles in `~/.claude/kickoff/profiles/`.
+The files in the project folder where you start it, and `~/.claude/kickoff/config.json` for your settings. For the health check, the plugin switches, the companion plugin list and the Stop hook it also reads, under `~/.claude`: the list of installed plugins, the plugin and skill folders, your user `settings.json`, `kickoff/always.json` and `kickoff/trust.json`. Only when you set them up, it also reads: the card, `plan.json` and last commit time of each folder listed in `.kickoff/siblings.json` (`/kickoff:siblings`, read only); with the opt-in schema 2 card (`--schema 2` or a `.kickoff/card_schema` file), the `git log` dates of lines in `OPEN_QUESTIONS.md` and `PROJECT_STATUS.md` (read only, local, nothing is sent); the hub folders listed in `.kickoff/programs.json`; and your saved profiles in `~/.claude/kickoff/profiles/`.
 
 ## What it writes and where
 In your project folder: `CLAUDE.md`, `PROJECT_STATUS.md`, `DECISIONS.md`, `NEXT.md`, `.gitignore`, a git hook, plan files, the `INDEX.md` files, the project's plugin on and off list, and `.kickoff/card.json` (a short summary of the project, git-ignored, written by `/kickoff:card` and by the wrap-up). After your yes, kickoff also writes message files in a program hub folder listed in `.kickoff/programs.json`, and that folder can be outside the project. When you set up a folder as a program hub, it adds the missing hub files in that folder. `/kickoff:new-profile --write` saves a profile in `~/.claude/kickoff/profiles/` when you ask, and never overwrites one. `/kickoff:upgrade` lists changes first and writes only after your yes. It adds what is missing, can repoint old kit references in `CLAUDE.md` and refresh `.kickoff/kit/` copies you have not edited, and with `--refresh-tools` replaces the tool copies in `tools/` after saving the old ones in `.kickoff/backup/`. `/kickoff:doctor --repair` removes stale plugin install records from `~/.claude/plugins/installed_plugins.json`, outside the project, after saving a copy of that file next to it.

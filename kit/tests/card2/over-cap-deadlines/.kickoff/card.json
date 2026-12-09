@@ -1,0 +1,57 @@
+{
+  "kind": "kickoff-card",
+  "schema": 2,
+  "generated_at": "2026-12-09T09:30:00Z",
+  "generator": {
+    "name": "kickoff",
+    "version": "1.6.0"
+  },
+  "repo": "project-a",
+  "state": "IN_PROGRESS",
+  "deadlines": [
+    {
+      "date": "2026-12-31",
+      "text": "Date 0"
+    },
+    {
+      "date": "2026-12-31",
+      "text": "Date 1"
+    },
+    {
+      "date": "2026-12-31",
+      "text": "Date 2"
+    },
+    {
+      "date": "2026-12-31",
+      "text": "Date 3"
+    },
+    {
+      "date": "2026-12-31",
+      "text": "Date 4"
+    },
+    {
+      "date": "2026-12-31",
+      "text": "Date 5"
+    },
+    {
+      "date": "2026-12-31",
+      "text": "Date 6"
+    },
+    {
+      "date": "2026-12-31",
+      "text": "Date 7"
+    },
+    {
+      "date": "2026-12-31",
+      "text": "Date 8"
+    },
+    {
+      "date": "2026-12-31",
+      "text": "Date 9"
+    },
+    {
+      "date": "2026-12-31",
+      "text": "Date 10"
+    }
+  ]
+}
