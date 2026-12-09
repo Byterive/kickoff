@@ -8,7 +8,7 @@ updated: 2026-12-09
 
 # kickoff 1.6.0 changes (2026-12-09)
 
-1.6.0 is one release: the 1.5.1 fixes (never released on their own, owner Q157 a) and card schema 2, which is opt-in. Schema 1 stays the default and is unchanged, so the card pin (`b7e4d5f`) of DevHarbor and Core still holds; a reader that knows only schema 1 ignores a schema 2 card (`schema-newer`).
+1.6.0 is one release: the 1.5.1 fixes (never released on their own) and card schema 2, which is opt-in. Schema 1 stays the default and is unchanged, so the card pin (`b7e4d5f`) of DevHarbor and Core still holds; a reader that knows only schema 1 ignores a schema 2 card (`schema-newer`).
 
 ## Fixes (first prepared as 1.5.1)
 

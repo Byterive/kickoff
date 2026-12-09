@@ -64,7 +64,7 @@ for case in cases:
     txt = (case / rel).read_text(encoding="utf-8")
     check(f"{case.name}: synthetic (no e-mail or drive letter)", not re.search(r"[^\s@/\"]+@[^\s@/\"]+\.[A-Za-z]{2,}|[A-Za-z]:\\\\", txt))
 
-# ---- patterns (PATTERN_BRIEF_card-schema-2.md): flagged and not flagged ----
+# ---- patterns (card schema 2 pattern list): flagged and not flagged ----
 FLAG = {
     "P1": ["fix ~/notes today"], "P2": ["see /home/user/proj", "dir /var/log/x"],
     "P3": ["Edit src/app/main.py", "open docs/PLAN.md", "Edit src\\app\\main.py", "open ./kit/tools/x.py"],

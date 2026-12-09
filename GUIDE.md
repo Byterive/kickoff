@@ -3,7 +3,7 @@ title: Commands guide and troubleshooting
 summary: Step-by-step command sequence for starting and running a project with the kickoff plugin, plus fixes for common problems.
 keywords: [commands, steps, troubleshooting, unity, plugin, how to]
 status: confirmed
-updated: 2026-12-04
+updated: 2026-12-09
 ---
 
 # Commands, step by step
@@ -61,6 +61,8 @@ Start: `/kickoff:status` -> work -> `/kickoff:wrapup`.
 
 
 New in 1.5.0: program hubs (optional). A hub folder holds the shared goals, decisions and messages for several projects, and DevHarbor reads it. A member project has `.kickoff/programs.json`. `/kickoff:resume` then shows a "Program inbox" with the open requests and decisions addressed to it and the hub goals linked to its plan, `/kickoff:wrapup` asks before adding answers or new messages as new files in the hub, and `/kickoff:doctor` warns about a missing hub or an unknown member key. For a new hub, pick profile custom and answer Yes to "Program hub": `programs.py hub-init` lists the missing hub files, writes them only with `--apply` and never touches `program.json`. Contract: `kit/PROGRAMS_CONTRACT.md`.
+
+New in 1.6.0: card schema 2 is opt-in (`/kickoff:card --schema 2`, or a `.kickoff/card_schema` file holding `2`; plain UTF-8, no BOM). Schema 1 stays the default. Contract: `kit/CARD_SCHEMA_2.md`.
 
 Also new in 1.5.0: `/kickoff:card` writes a small git-ignored project card (`.kickoff/card.json`: state, phase, next steps, blockers, open questions; `/kickoff:wrapup` and `/kickoff:checkpoint` refresh it), `/kickoff:siblings` shows the cards of other projects you list in `.kickoff/siblings.json` (read only), `/kickoff:trust` lets the Stop hook run a project's own `tools/build_index.py` after you read it (otherwise the plugin's copy runs), `/kickoff:idea2spec` turns a rough idea into a spec with the separate idea2spec plugin and, on a GO, uses that spec as the first draft of your brief, and the profile choice in `/kickoff:kickoff` and `/kickoff:audit` lists your saved profiles first. Contract: `kit/CARD_SCHEMA.md`.
 
