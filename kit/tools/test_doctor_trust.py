@@ -135,6 +135,22 @@ with tempfile.TemporaryDirectory() as tmp:
         check("a guidebook.exe in the project folder is not started by the doctor (it would end in 'guide has stale pages')", "guide has stale pages" not in r.stdout and ("guide is fresh" in r.stdout or "guidebook command not installed" in r.stdout), r.stdout)
         check("a git.exe in the project folder is not used: the real git still finds the commit hash", "git cannot find" not in r.stdout and "OK   NEXT.md present" in r.stdout, r.stdout)
 
+    # guidebook 0.3.1 and later has no bin/ folder: the doctor finds the installed plugin's scripts/guidebook and runs it with python
+    rg = project(tmp, "pguide")
+    (rg / ".kickoff").mkdir()
+    (rg / ".kickoff" / "guide.json").write_text('{"enabled": true}', encoding="utf-8")
+    (rg / "docs" / "guide").mkdir(parents=True)
+    (rg / "docs" / "guide" / "guide.manifest.json").write_text("{}", encoding="utf-8")
+    for code, want in ((0, "guide is fresh"), (1, "guide has stale pages")):
+        hg = Path(tmp) / f"homeg{code}"
+        launcher = hg / ".claude" / "plugins" / "cache" / "m" / "guidebook" / "0.3.1" / "scripts" / "guidebook"
+        launcher.parent.mkdir(parents=True)
+        launcher.write_text(f"import sys\nsys.exit({code})\n", encoding="utf-8")
+        eg = env_for(hg)
+        eg["PATH"] = os.pathsep.join(d for d in eg.get("PATH", "").split(os.pathsep) if "guidebook" not in d.lower())  # no guidebook on PATH
+        rr = subprocess.run([sys.executable, str(KIT / "tools" / "doctor.py"), str(rg)], capture_output=True, text=True, encoding="utf-8", errors="replace", env=eg, cwd=rg)
+        check(f"no guidebook on PATH: the doctor runs the installed plugin's scripts/guidebook (exit {code} gives '{want}')", want in rr.stdout, rr.stdout)
+
     # a tools/ folder that is a junction or link: WARN, never trusted
     if os.name == "nt":
         r5 = project(tmp, "pl")

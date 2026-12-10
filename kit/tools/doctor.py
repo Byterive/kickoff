@@ -137,8 +137,13 @@ else:
             "guide manifest present" if (out / "guide.manifest.json").exists() else
             f"guide not built yet ({out.name}/guide.manifest.json missing): run guidebook update")
         gb = shutil.which("guidebook")
-        if gb and root not in Path(gb).resolve().parents:  # a guidebook inside the project is project code
-            st = subprocess.run([gb, "status"], cwd=root, capture_output=True, text=True)
+        cmd = [gb] if gb else None
+        if not cmd:  # guidebook 0.3.1 and later has no bin/ folder, so it is not on PATH: use the installed plugin's launcher
+            found = sorted((home / "plugins" / "cache").glob("*/guidebook/*/scripts/guidebook"), key=lambda q: [int(x) if x.isdigit() else 0 for x in re.split(r"\D+", q.parts[-3])])
+            if found:
+                gb, cmd = str(found[-1]), [sys.executable, str(found[-1])]
+        if cmd and root not in Path(gb).resolve().parents:  # a guidebook inside the project is project code
+            st = subprocess.run(cmd + ["status"], cwd=root, capture_output=True, text=True)
             rep("OK" if st.returncode == 0 else "WARN", "guide is fresh" if st.returncode == 0 else
                 "guide has stale pages: run guidebook update")
         else:

@@ -58,7 +58,7 @@ Wrap up this thread:
     (the plugin's copy). It only adds a NEW file to
     <hub>/messages/. Never edit or delete a message file, never edit the hub's program.json, DECISIONS.md or REQUIREMENTS.md,
     and never touch another member's files. To adopt a shared decision, write "adopts <ID>" in this project's DECISIONS.md.
-14. If .kickoff/guide.json exists with "enabled": true and the `guidebook` command is available, run `guidebook update` and
+14. If .kickoff/guide.json exists with "enabled": true and the `guidebook` command (or the installed plugin's `scripts/guidebook`, run with python) is available, run `guidebook update` and
     report what changed. If it fails or is missing, say so and carry on; never fail the wrap-up because of it.
 15. If .kickoff/fields.json exists with tier "fields" or "plan", refresh the tracking
     fields (kit/FIELDS_CONTRACT.md): `project_status`, `blocked_by`, `updated` in PROJECT_STATUS.md and `next` + `updated` in

@@ -40,7 +40,7 @@ attribution to commits or PRs, unless I choose "Yes" to the setup question about
    session afterwards (terminal: /reload-plugins).
 4b. Guide: ask ONE question (skip if brief section 11 is filled): "Build a plain-language guide for this project? No / Local".
    On Local: write .kickoff/guide.json from KIT\templates\guide.json.template (contract 1; hub from ~\.claude\kickoff\config.json
-   if it exists). If the `guidebook` command exists, run `guidebook init --dry-run` and show the proposed versions; otherwise say
+   if it exists). If the `guidebook` command exists (or the installed plugin's `scripts/guidebook`, run with python), run `guidebook init --dry-run` and show the proposed versions; otherwise say
    guidebook is not installed and that the config is ready for when it is. Contract: KIT\GUIDE_CONTRACT.md.
 4c. Tracking fields (skip if brief section 12 is filled): ask ONE question: None / Fields only / Plan (kit\FIELDS_CONTRACT.md).
    Unless None, apply with `python KIT\tools\upgrade.py . --fields fields|plan --apply` after Phase 1. With Plan: interview me for

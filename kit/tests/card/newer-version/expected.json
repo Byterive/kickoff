@@ -1,6 +1,6 @@
 {
   "case": "newer-version",
-  "note": "",
+  "note": "expectation is for a schema 1 reader (the 1.5.0 pin). A reader that also reads schema 2 (1.6.0 on) parses this card as schema 2 instead, with no schema-newer; a schema 3 card is still schema-newer",
   "cards": {
     ".kickoff/card.json": {
       "reader": {

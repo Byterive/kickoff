@@ -28,7 +28,7 @@ Warning, rule and status names are defined in `kit/CARD_SCHEMA.md` sections 7 an
 | `missing-version` | no `schema` | ignored, `schema-missing` | `schema-missing` |
 | `invalid-schema-zero` | `schema` 0 | ignored, `schema-missing` | `schema-missing` |
 | `invalid-schema-negative` | `schema` -1 | ignored, `schema-missing` | `schema-missing` |
-| `newer-version` | `schema` 2 | ignored, `schema-newer` | `schema-newer` |
+| `newer-version` | `schema` 2 | ignored, `schema-newer` (schema 1 reader only; a schema 2 reader parses it) | `schema-newer` |
 | `oversized` | about 70 KiB | ignored, `too-large` | `too-large` |
 | `over-cap-lists` | next 4, questions 21 | parsed, cut, two `cut-list` | `over-cap` |
 | `slug-clash` | two folders with `repo: project-a`, one card pointing at it | both flagged `repo-name-used-twice`, reference `ambiguous` | pass |

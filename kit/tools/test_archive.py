@@ -13,6 +13,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 RECORDS = {"CLAUDE.md", "PROJECT_BRIEF.md", "PROJECT_STATUS.md", "NEXT.md", "DECISIONS.md", "REQUIREMENTS.md", "OPEN_QUESTIONS.md", "OPEN_QUESTIONS.html"}
+DEV_FILES = {"PATTERN_BRIEF_card-schema-2.md"}  # a draft brief kept in dev, export-ignored on purpose (Branding fix, 1.6.0)
 DEV_DIRS = {".claude", ".kickoff", "_audit", "exchange", ".github"}  # at the repository root only
 fails = []
 
@@ -25,7 +26,7 @@ def check(name, ok, detail=""):
 
 def may_be_left_out(path):
     top, slash, _ = path.partition("/")
-    return path in RECORDS or bool(slash) and top in DEV_DIRS or path.rsplit("/", 1)[-1] == "INDEX.md"
+    return path in RECORDS or path in DEV_FILES or bool(slash) and top in DEV_DIRS or path.rsplit("/", 1)[-1] == "INDEX.md"
 
 
 def git(*args):

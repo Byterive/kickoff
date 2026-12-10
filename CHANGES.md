@@ -1,10 +1,16 @@
 ---
-title: Changes in 1.6.0, 1.5.0, 1.4.6, 1.4.5, 1.4.4, 1.4.3, 1.4.2, 1.4.1, 1.4.0 and 1.3.0
-summary: What changed in kickoff 1.6.0 (three file-handling fixes, corrected wording and the opt-in card schema 2), 1.5.0 (program hubs, project card, sibling view, saved profiles, trust for the Stop hook, idea2spec), 1.4.1 (safety fixes from the guidebook project), 1.4.0 (clarity rule, requirements ledger, status sections) and 1.3.0 (defect fixes D1 to D10 and the shared plan file), files created and changed, behaviour changes, decisions taken, and how to update the installed plugin.
-keywords: [changes, release, 1.6.0, schema 2, 1.5.0, programs, hub, card, siblings, trust, idea2spec, 1.4.1, 1.4.0, 1.3.0, clarity, requirements, plan, hooks, proj_toggle]
+title: Changes in 1.6.1, 1.6.0, 1.5.0, 1.4.6, 1.4.5, 1.4.4, 1.4.3, 1.4.2, 1.4.1, 1.4.0 and 1.3.0
+summary: What changed in kickoff 1.6.1 (guidebook found without a PATH bin/ folder, author name Byterive, shorter README), 1.6.0 (three file-handling fixes, corrected wording and the opt-in card schema 2), 1.5.0 (program hubs, project card, sibling view, saved profiles, trust for the Stop hook, idea2spec), 1.4.1 (safety fixes from the guidebook project), 1.4.0 (clarity rule, requirements ledger, status sections) and 1.3.0 (defect fixes D1 to D10 and the shared plan file), files created and changed, behaviour changes, decisions taken, and how to update the installed plugin.
+keywords: [changes, release, 1.6.1, 1.6.0, schema 2, 1.5.0, programs, hub, card, siblings, trust, idea2spec, 1.4.1, 1.4.0, 1.3.0, clarity, requirements, plan, hooks, proj_toggle]
 status: confirmed
-updated: 2026-12-09
+updated: 2026-12-10
 ---
+
+# kickoff 1.6.1 changes (2026-12-10)
+
+- The doctor and the guide prompts find guidebook through the installed plugin's `scripts/guidebook` (run with python) when no `guidebook` command is on PATH. guidebook 0.3.1 has no `bin/` folder, so it is no longer on PATH.
+- The plugin author name is Byterive.
+- The README is shorter: the per-command detail is in the kit how-to (linked from the README).
 
 # kickoff 1.6.0 changes (2026-12-09)
 
