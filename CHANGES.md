@@ -1,10 +1,19 @@
 ---
-title: Changes in 1.6.1, 1.6.0, 1.5.0, 1.4.6, 1.4.5, 1.4.4, 1.4.3, 1.4.2, 1.4.1, 1.4.0 and 1.3.0
-summary: What changed in kickoff 1.6.1 (guidebook found without a PATH bin/ folder, author name Byterive, shorter README), 1.6.0 (three file-handling fixes, corrected wording and the opt-in card schema 2), 1.5.0 (program hubs, project card, sibling view, saved profiles, trust for the Stop hook, idea2spec), 1.4.1 (safety fixes from the guidebook project), 1.4.0 (clarity rule, requirements ledger, status sections) and 1.3.0 (defect fixes D1 to D10 and the shared plan file), files created and changed, behaviour changes, decisions taken, and how to update the installed plugin.
-keywords: [changes, release, 1.6.1, 1.6.0, schema 2, 1.5.0, programs, hub, card, siblings, trust, idea2spec, 1.4.1, 1.4.0, 1.3.0, clarity, requirements, plan, hooks, proj_toggle]
+title: Changes in 1.7.0, 1.6.1, 1.6.0, 1.5.0, 1.4.6, 1.4.5, 1.4.4, 1.4.3, 1.4.2, 1.4.1, 1.4.0 and 1.3.0
+summary: What changed in kickoff 1.7.0 (no Claude Code hooks registered, listing icon and links), 1.6.1 (guidebook found without a PATH bin/ folder, author name Byterive, shorter README), 1.6.0 (three file-handling fixes, corrected wording and the opt-in card schema 2), 1.5.0 (program hubs, project card, sibling view, saved profiles, trust for the Stop hook, idea2spec), 1.4.1 (safety fixes from the guidebook project), 1.4.0 (clarity rule, requirements ledger, status sections) and 1.3.0 (defect fixes D1 to D10 and the shared plan file), files created and changed, behaviour changes, decisions taken, and how to update the installed plugin.
+keywords: [changes, release, 1.7.0, guards, 1.6.1, 1.6.0, schema 2, 1.5.0, programs, hub, card, siblings, trust, idea2spec, 1.4.1, 1.4.0, 1.3.0, clarity, requirements, plan, hooks, proj_toggle]
 status: confirmed
-updated: 2026-12-10
+updated: 2026-12-28
 ---
+
+# kickoff 1.7.0 changes (2026-12-28)
+
+- The plugin registers no Claude Code hooks: `hooks/hooks.json` is gone. The plugin directory accepts command hooks only from Verified organizations, and Cowork and claude.ai do not run them.
+- The three hook scripts moved to `kit/guards/` as optional guards. GUIDE.md ("Optional guards") shows how to add them to your own settings.
+- `INDEX.md` files are rebuilt by `/kickoff:reindex` and `/kickoff:wrapup` (as before); there is no automatic rebuild after each turn unless you add the Stop guard. `/kickoff:trust` now governs those commands.
+- `/kickoff:doctor` reports the co-author block from the git `commit-msg` hook (or `.kickoff/attribution.json`), and warns when neither is set up.
+- plugin.json: `icon` (now `assets/icon.png`, a square 1024x1024 PNG), `supportUrl` and `documentationUrl` for the directory listing.
+- Tests: `test_hooks.py` checks the guards in their new folder and that the plugin registers no hooks; R40 and R49 follow the new doctor messages.
 
 # kickoff 1.6.1 changes (2026-12-10)
 

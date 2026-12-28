@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
-"""PreToolUse hook (Bash and PowerShell): block recursive forced deletes.
+"""Optional PreToolUse hook (Bash and PowerShell; opt-in, see GUIDE.md "Optional guards"): block recursive forced deletes.
+
+The plugin does not register this script. You add it to your own Claude Code settings if you want it.
 
 Reads the hook JSON on stdin. Exit 2 (message on stderr) blocks the call so Claude must ask the user
 first. Otherwise exit 0.

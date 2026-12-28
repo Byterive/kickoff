@@ -229,16 +229,18 @@ with tempfile.TemporaryDirectory() as h:
         r = project(d)
         (home / ".claude" / "settings.json").write_text(json.dumps({"enabledPlugins": {"kickoff@byterive-kit": True}}), encoding="utf-8")
         dr = run([r / "tools" / "doctor.py", r], r, home)
-        check("R40 doctor reports the co-author block active", "co-author block active" in dr.stdout, dr.stdout)
-        dr = run([r / "tools" / "doctor.py", r], r, home, {"KICKOFF_DISABLED_HOOKS": "coauthor"})
-        check("R40 doctor reports it inactive when the hook is switched off", "co-author block inactive: KICKOFF_DISABLED_HOOKS" in dr.stdout, dr.stdout)
-        (r / ".claude").mkdir()
-        (r / ".claude" / "settings.json").write_text(json.dumps({"enabledPlugins": {"kickoff@byterive-kit": False}}), encoding="utf-8")
+        check("R40 doctor warns that no co-author block is set up (the plugin has no hooks)", "no co-author block" in dr.stdout, dr.stdout)
+        (r / ".git" / "hooks").mkdir(parents=True, exist_ok=True)
+        (r / ".git" / "hooks" / "commit-msg").write_bytes((T / "commit-msg.sample").read_bytes())
         dr = run([r / "tools" / "doctor.py", r], r, home)
-        check("R40 doctor reports it inactive when the project turns kickoff off", "co-author block inactive: kickoff is" in dr.stdout, dr.stdout)
-    hk = subprocess.run([sys.executable, str(T.parent.parent / "hooks" / "block_claude_coauthor.py")],
+        check("R40 doctor reports the block active with the git commit-msg hook", "co-author block active (git commit-msg hook" in dr.stdout, dr.stdout)
+        (r / ".kickoff").mkdir(exist_ok=True)
+        (r / ".kickoff" / "attribution.json").write_text(json.dumps({"claude_contribution": True}), encoding="utf-8")
+        dr = run([r / "tools" / "doctor.py", r], r, home)
+        check("R40 doctor reports the contribution line allowed when the project chose it", "Claude contribution line allowed" in dr.stdout, dr.stdout)
+    hk = subprocess.run([sys.executable, str(T.parent / "guards" / "block_claude_coauthor.py")],
                         input=json.dumps({"tool_input": {"command": 'git commit -m "x" -m "Co-Authored-By: Claude <noreply@example.com>"'}}), capture_output=True, text=True)
-    check("R40 the co-author hook blocks the trailer", hk.returncode == 2)
+    check("R40 the optional co-author guard blocks the trailer", hk.returncode == 2)
 
 # ---- R24 K-02: undo.py refuses a manifest with an absolute path, '..', or a symlink or junction on the way ----------------
 def make_link(link, target):

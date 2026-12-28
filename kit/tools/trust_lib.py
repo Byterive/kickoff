@@ -1,8 +1,8 @@
 """Trust record for a project's own tools/build_index.py (stdlib only).
 
-The Stop hook runs the copy of build_index.py bundled with the plugin. A project's own tools/build_index.py runs there only after
+/kickoff:reindex runs the copy of build_index.py bundled with the plugin. A project's own tools/build_index.py runs there only after
 you trusted that exact file: its sha256 is recorded in ~/.claude/kickoff/trust.json, OUTSIDE the project (a record inside the project
-could be shipped by a cloned repo). Any change to the file makes it untrusted again. Used by hooks/reindex_if_project.py,
+could be shipped by a cloned repo). Any change to the file makes it untrusted again. Used by reindex.py, the optional guard kit/guards/reindex_if_project.py,
 doctor_extra.py and trust.py. Never raises on a missing or damaged record: that means "not trusted".
 """
 import hashlib

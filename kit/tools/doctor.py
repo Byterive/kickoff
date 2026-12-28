@@ -344,20 +344,14 @@ ga_text = ga7.read_text(encoding="utf-8", errors="ignore") if ga7.exists() else 
 if not (re.search(r"\*\.md[^\n]*eol=", ga_text) and re.search(r"\*\.json[^\n]*eol=", ga_text)):
     print("INFO recommended .gitattributes lines: '*.md text eol=lf' and '*.json text eol=lf' (/kickoff:upgrade appends them)")
 
-flags = {}
-for sp in (home / "settings.json", root / ".claude" / "settings.json", root / ".claude" / "settings.local.json"):
-    flags.update({k: v for k, v in load(sp).get("enabledPlugins", {}).items() if k.split("@")[0] == "kickoff"})
-dis7 = os.environ.get("KICKOFF_DISABLED_HOOKS", "").split(",")
-if not any(flags.values()):
-    inst = any(k.split("@")[0] == "kickoff" for k in load(home / "plugins" / "installed_plugins.json").get("plugins", {}))
-    rep("WARN", "co-author block inactive: kickoff is " + ("installed but switched off for this project (run: /kickoff:plugins on kickoff)"
-        if inst else "not installed (run: claude plugin install kickoff@byterive-kit)") + "; its hook is what blocks Co-Authored-By: Claude")
-elif "coauthor" in dis7:
-    rep("WARN", "co-author block inactive: KICKOFF_DISABLED_HOOKS contains 'coauthor'")
+cmh, af = root / ".git" / "hooks" / "commit-msg", root / ".kickoff" / "attribution.json"
+if af.exists() and '"claude_contribution": true' in af.read_text(encoding="utf-8", errors="ignore"):
+    rep("OK", "Claude contribution line allowed for this project (.kickoff/attribution.json)")
+elif cmh.exists():
+    rep("OK", "co-author block active (git commit-msg hook strips Claude lines)")
 else:
-    cmh, af = root / ".git" / "hooks" / "commit-msg", root / ".kickoff" / "attribution.json"
-    rep("OK", ("Claude contribution line allowed for this project (.kickoff/attribution.json); hook lets it through" if af.exists() and '"claude_contribution": true' in af.read_text(encoding="utf-8", errors="ignore") else "co-author block active (kickoff plugin enabled; hook blocks Co-Authored-By: Claude)") +
-        ("; git commit-msg hook installed" if cmh.exists() else "; no git commit-msg hook (optional, kit/tools/commit-msg.sample)"))
+    rep("WARN", "no co-author block: the kickoff plugin registers no Claude Code hooks. Copy kit/tools/commit-msg.sample to .git/hooks/commit-msg, "
+        "or add the optional guard kit/guards/block_claude_coauthor.py to your own Claude Code settings (GUIDE.md, Optional guards)")
 
 # 7f. kickoff 1.4.2: local paths and private plugin names in files git tracks
 TEXT_EXT = {".md", ".json", ".txt", ".toml", ".yaml", ".yml", ".py", ".cs", ".js", ".ts", ".go", ".ps1", ".sh", ".cfg", ".ini"}
@@ -395,10 +389,10 @@ if extra_checks:
         rep(_lvl, _msg)
 else:
     print("INFO doctor_extra.py not found next to doctor.py (profile and companion checks skipped; update the kickoff plugin)")
-# 8. hook switches
+# 8. optional guards (the plugin registers no Claude Code hooks; you add kit/guards/ scripts to your own settings if you want them)
 dis = os.environ.get("KICKOFF_DISABLED_HOOKS", "")
-rep("OK", f"hooks disabled via KICKOFF_DISABLED_HOOKS: {dis}" if dis else
-    "all kickoff hooks active (KICKOFF_DISABLED_HOOKS=reindex,coauthor,rmrf turns some off)")
+rep("OK", f"optional guards switched off via KICKOFF_DISABLED_HOOKS: {dis}" if dis else
+    "the plugin registers no Claude Code hooks; optional guards are in kit/guards/ (KICKOFF_DISABLED_HOOKS=reindex,coauthor,rmrf turns off the ones you added)")
 
 fails, warns = res.count("FAIL"), res.count("WARN")
 print(f"\n{fails} fail, {warns} warn")

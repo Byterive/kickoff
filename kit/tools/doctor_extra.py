@@ -66,21 +66,21 @@ def runners(root):
 
 
 def index_trust_checks(root):
-    """The Stop hook runs the plugin's build_index.py; the project's own copy runs there only when trusted (trust.py)."""
+    """/kickoff:reindex runs the plugin's build_index.py; the project's own copy runs there only when trusted (trust.py)."""
     bundled = _bundled_index()
     trust_lib = _trust_lib(bundled)
     if trust_lib is None:
         return []
     if trust_lib.is_link(trust_lib.local_script(root)) or trust_lib.is_link(Path(root) / "tools"):
-        return [("WARN", "tools/ or tools/build_index.py is a link or junction: it is never trusted and never run by the Stop hook or the doctor")]
+        return [("WARN", "tools/ or tools/build_index.py is a link or junction: it is never trusted and never run by /kickoff:reindex or the doctor")]
     st = trust_lib.status(root, bundled)
     if st == "trusted":
-        return [("OK", "tools/build_index.py is trusted (hash recorded outside the project): the Stop hook runs it")]
+        return [("OK", "tools/build_index.py is trusted (hash recorded outside the project): /kickoff:reindex runs it")]
     if st != "untrusted":
         return []
     if bundled is None:
-        return [("INFO", "tools/build_index.py is not trusted, so the Stop hook runs the plugin's copy; run /kickoff:doctor from the plugin to compare the two")]
-    return [("WARN", "tools/build_index.py differs from the plugin's copy and is not trusted: the Stop hook runs the plugin's copy, not yours. "
+        return [("INFO", "tools/build_index.py is not trusted, so /kickoff:reindex runs the plugin's copy; run /kickoff:doctor from the plugin to compare the two")]
+    return [("WARN", "tools/build_index.py differs from the plugin's copy and is not trusted: /kickoff:reindex runs the plugin's copy, not yours. "
                      "If you customised it, read it and trust it with /kickoff:trust. "
                      "If it is just an old copy, /kickoff:upgrade --refresh-tools replaces it")]
 

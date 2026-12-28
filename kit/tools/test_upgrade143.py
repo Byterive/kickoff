@@ -84,16 +84,16 @@ with tempfile.TemporaryDirectory() as h:
     with tempfile.TemporaryDirectory() as d:
         r = project(d, old_profile_ref("custom"))
         out = run([r / "tools" / "doctor.py", r], r, home).stdout
-        check("R49 not installed: doctor gives the install command", "kickoff is not installed (run: claude plugin install kickoff@byterive-kit)" in out, out)
+        check("R49 no commit-msg hook: doctor says how to set up the co-author block", "no co-author block" in out and "commit-msg.sample" in out, out)
         (home / ".claude" / "plugins").mkdir()
         (home / ".claude" / "plugins" / "installed_plugins.json").write_text(json.dumps({"plugins": {"kickoff@byterive-kit": [{"scope": "user", "installPath": str(r)}]}}), encoding="utf-8")
-        out = run([r / "tools" / "doctor.py", r], r, home).stdout
-        check("R49 installed but off here: doctor says how to switch it on", "kickoff is installed but switched off for this project (run: /kickoff:plugins on kickoff)" in out, out)
         lst = run([r / "tools" / "proj_toggle.py", "list"], r, home).stdout
         check("R49 proj_toggle list shows kickoff once it is installed", "kickoff@byterive-kit" in lst, lst)
         (home / ".claude" / "settings.json").write_text(json.dumps({"enabledPlugins": {"kickoff@byterive-kit": True}}), encoding="utf-8")
+        (r / ".git" / "hooks").mkdir(parents=True, exist_ok=True)
+        (r / ".git" / "hooks" / "commit-msg").write_bytes((T / "commit-msg.sample").read_bytes())
         out = run([r / "tools" / "doctor.py", r], r, home).stdout
-        check("R49 enabled: the co-author block is active", "co-author block active" in out, out)
+        check("R49 with the git commit-msg hook the co-author block is active", "co-author block active (git commit-msg hook" in out, out)
         (home / ".claude" / "settings.json").unlink()
         (home / ".claude" / "plugins" / "installed_plugins.json").unlink()
 
