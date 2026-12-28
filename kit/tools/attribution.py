@@ -5,7 +5,7 @@ Usage: python attribution.py <project_root> [--set yes|no] [--dry-run]
 Without --set it prints the current choice. --set writes .kickoff/attribution.json and rewrites the "Git:" rule
 in CLAUDE.md (never touches other lines). yes = commits end with the Co-Authored-By: Claude trailer and PR
 descriptions with the Generated-with-Claude-Code line; no (default) = neither. No git hook is installed.
-The kickoff co-author hook reads the same file (hooks/block_claude_coauthor.py).
+The optional co-author guard reads the same file (kit/guards/block_claude_coauthor.py).
 """
 import json
 import re

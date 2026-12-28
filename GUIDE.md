@@ -3,7 +3,7 @@ title: Commands guide and troubleshooting
 summary: Step-by-step command sequence for starting and running a project with the kickoff plugin, plus fixes for common problems.
 keywords: [commands, steps, troubleshooting, unity, plugin, how to]
 status: confirmed
-updated: 2026-12-09
+updated: 2026-12-28
 ---
 
 # Commands, step by step
@@ -46,15 +46,15 @@ Start: `/kickoff:status` -> work -> `/kickoff:wrapup`.
 | Command says unknown / skill not found | Plugin prefix missing | Use the full name `/kickoff:wrapup`, not `/wrapup` |
 | `/plugin` marketplace add fails | Wrong source or invalid JSON | Use `/plugin marketplace add Byterive/kit` (or the folder of a local clone of that repo); check its `.claude-plugin/marketplace.json` exists |
 | Claude cannot find the kit or profile files | Skill path not resolved | The kit is the plugin's `kit/` folder (`${CLAUDE_PLUGIN_ROOT}/kit`). Run `/plugin`, confirm kickoff is enabled, start a new session. Outside Claude, set `CLAUDE_PLUGIN_ROOT` or put the kit path in `.kickoff/kit_path` |
-| `python` not recognized | Python not on PATH | Install Python or run `py tools/build_index.py`; hooks fail silently if Python is missing |
+| `python` not recognized | Python not on PATH | Install Python or run `py tools/build_index.py`; the optional guards fail silently if Python is missing |
 | `check_budgets` reports missing frontmatter | A `.md` has no header | Ask Claude to add title/summary/keywords/status/updated, or add `README.md`/`CLAUDE.md` (already exempt) |
 | Budget fails: file too long / too many files | Over 300 lines or 15 .md per folder | Ask Claude to split into focused files or subfolders. Do not raise the limit unless it is justified |
 | INDEX.md out of date | Not regenerated | Run `/kickoff:reindex`. Never edit INDEX.md by hand |
 | INDEX files appear for Unity folders you do not want | Unity or library folders included | Add folder names to `skip_dirs` in `tools/budgets.json` (e.g. `Assets/ThirdParty`) |
 | Claude wants to move or rename Unity assets | Setup proposes a migration | Reject it. Moving assets without `.meta` files breaks references. Keep docs in `docs/`, leave `Assets/` as is |
-| Commit blocked with "do not add Claude as co-author" | The co-author hook worked | Re-commit without the Co-Authored-By / Generated-with line |
+| Commit blocked with "do not add Claude as co-author" | The optional co-author guard worked | Re-commit without the Co-Authored-By / Generated-with line |
 | Pre-commit hook blocks a commit | Budget violations | Read the listed files, fix them (or run `/kickoff:reindex`), commit again |
-| Hook did nothing | Folder has no `PROJECT_STATUS.md` | The auto-reindex only runs in set-up projects; run `bootstrap` first |
+| Reindex did nothing | Folder has no `PROJECT_STATUS.md` | Reindex only runs in set-up projects; run `bootstrap` first |
 | Status words missing or invented | Brief lacks definitions | Fill section 6 of `PROJECT_BRIEF.md` with exact criteria, then ask Claude to re-check statuses |
 | Claude forgot earlier work in a new thread | Docs were not saved | Start with `/kickoff:status`; always end threads with `/kickoff:wrapup` and check its changed-files list |
 | Edited a profile but nothing changed | Plugin uses its bundled copy | Put your own profile in the project's `.kickoff/profile.md` or in `~/.claude/kickoff/profiles/<name>/`; edits inside the plugin cache are lost on update |
@@ -81,3 +81,27 @@ New in 1.2: optional tracking fields (`project_status`, `target_date`, `deadline
 New in 1.1: `/kickoff:upgrade` (bring older projects up to date), optional guide setup (`.kickoff/guide.json`), `/doctor` guide checks.
 
 New in 1.0: `/kickoff:kickoff` (replaces bootstrap), `/kickoff:resume`, `/kickoff:plugins`, `/kickoff:doctor`, custom profiles, plugin presets. The full manual is in the Byterive/kit repo (`docs/howto/01-kickoff.md`).
+
+# Optional guards
+
+From 1.7.0 the plugin registers no Claude Code hooks, so it installs in Claude Code, Cowork and claude.ai alike and meets the plugin directory's rules. The three guards that 1.6 ran as hooks are still in the plugin, in `kit/guards/`, for Claude Code users who want them. Nothing runs them unless you add them yourself.
+
+| Script | Hook event | What it does |
+|---|---|---|
+| `block_rm_rf.py` | PreToolUse, matchers `Bash` and `PowerShell` | Blocks a recursive forced delete so Claude asks you first |
+| `block_claude_coauthor.py` | PreToolUse, matchers `Bash` and `PowerShell` | Blocks a commit or PR command that adds a Claude co-author or Generated-with line (unless `.kickoff/attribution.json` allows it) |
+| `reindex_if_project.py` | Stop | Rebuilds the `INDEX.md` files after each turn, in kickoff projects only |
+
+To use one, add it to the `hooks` section of your own `~/.claude/settings.json`, with the full path to the installed plugin folder (`/plugin` shows where it is). For example:
+
+```json
+{
+  "hooks": {
+    "PreToolUse": [
+      { "matcher": "Bash", "hooks": [ { "type": "command", "command": "python \"<kickoff plugin folder>/kit/guards/block_rm_rf.py\"" } ] }
+    ]
+  }
+}
+```
+
+The plugin folder changes when kickoff updates, so check the path after an update. `KICKOFF_DISABLED_HOOKS` (`rmrf`, `coauthor`, `reindex`) turns a guard off without editing settings. Without the co-author guard, the git `commit-msg` hook in `kit/tools/commit-msg.sample` strips Claude lines from commit messages; `/kickoff:doctor` says which one is in place.

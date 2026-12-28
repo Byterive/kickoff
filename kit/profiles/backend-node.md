@@ -23,7 +23,7 @@ Code: max 400 lines per .ts or .js file. Docs: default budgets.
 - Add a dependency without noting why in the README or package notes.
 
 ## DONE means
-Handler implemented, `npm test` passes, `npx tsc --noEmit` (TypeScript) and `npx eslint .` are clean, documented, migration reversible or noted.
+Handler implemented, `npm test` passes, `tsc --noEmit` (TypeScript) and `eslint .` (the project's own installed copies) are clean, documented, migration reversible or noted.
 
 ## Wrap-up additions
 Record node version, new dependencies (package.json), env vars added, and the real output of `npm test`, `tsc` and `eslint`.

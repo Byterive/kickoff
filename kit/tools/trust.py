@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Trust (or stop trusting) a project's own tools/build_index.py for the Stop hook (stdlib only).
+"""Trust (or stop trusting) a project's own tools/build_index.py for /kickoff:reindex and /kickoff:wrapup (stdlib only).
 
 Usage: python trust.py [project_root]            show the status, the sha256 and the full source of tools/build_index.py; changes nothing
        python trust.py [project_root] --apply --sha256 HASH   record the hash as trusted, only if the file still has exactly that sha256 (the one shown)
-       python trust.py [project_root] --revoke   forget the record; the hook uses the plugin's copy again
+       python trust.py [project_root] --revoke   forget the record; reindex uses the plugin's copy again
 Run this from the kickoff plugin folder (kit/tools/trust.py), never from a copy inside the project: a copy there is project code.
-The record lives in ~/.claude/kickoff/trust.json, outside the project. Without it the hook runs the plugin's bundled build_index.py.
+The record lives in ~/.claude/kickoff/trust.json, outside the project. Without it reindex runs the plugin's bundled build_index.py.
 """
 import hashlib
 import sys
@@ -40,7 +40,7 @@ print(f"script  : {local}")
 print(f"sha256  : {cur}")
 print(f"lines   : {text.count(chr(10)) + 1}")
 print(f"status  : {st}" + ("  (same as the plugin's bundled copy, nothing to trust)" if st == "same-as-bundled" else ""))
-print("----- source (this is what the Stop hook would run after every reply) -----")
+print("----- source (this is what /kickoff:reindex would run) -----")
 print(text.rstrip("\n"))
 print("----- end of source -----")
 if "--apply" in sys.argv:

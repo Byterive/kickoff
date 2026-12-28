@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Tests for the kickoff hooks (stdlib only). Usage: python test_hooks.py   (exit 1 on any failure).
+"""Tests for the optional kickoff guards in kit/guards/ (stdlib only). Usage: python test_hooks.py   (exit 1 on any failure).
 
 block_rm_rf.py: real recursive forced deletes exit 2; text that only mentions them exits 0.
 block_claude_coauthor.py: attribution in git commit / gh pr commands exits 2 (bash and PowerShell forms).
 reindex_if_project.py: finds the project root from a subfolder.
-hooks.json: the co-author and delete hooks are registered for both Bash and PowerShell.
+The plugin registers no Claude Code hooks: no hooks/hooks.json and no hooks field in plugin.json (directory rule).
 """
 import json
 import os
@@ -15,7 +15,8 @@ import sys
 import tempfile
 from pathlib import Path
 
-HOOKS = Path(__file__).resolve().parent.parent.parent / "hooks"
+PLUGIN = Path(__file__).resolve().parent.parent.parent
+HOOKS = PLUGIN / "kit" / "guards"
 fails = []
 
 
@@ -104,11 +105,10 @@ for c in COAUTHOR_BAD:
 for c in COAUTHOR_OK:
     check("coauthor allows: " + c.replace("\n", "\\n")[:50], run_hook("block_claude_coauthor.py", c) == 0)
 
-cfg = json.loads((HOOKS / "hooks.json").read_text(encoding="utf-8"))["hooks"]["PreToolUse"]
-for matcher in ("Bash", "PowerShell"):
-    cmds = " ".join(h["command"] for e in cfg if e["matcher"] == matcher for h in e["hooks"])
-    check(f"hooks.json {matcher}: coauthor registered", "block_claude_coauthor.py" in cmds)
-    check(f"hooks.json {matcher}: rm hook registered", "block_rm_rf.py" in cmds)
+manifest = json.loads((PLUGIN / ".claude-plugin" / "plugin.json").read_text(encoding="utf-8"))
+check("plugin registers no Claude Code hooks: no hooks/hooks.json", not (PLUGIN / "hooks" / "hooks.json").exists())
+check("plugin registers no Claude Code hooks: no hooks field in plugin.json", "hooks" not in manifest)
+check("plugin has no top-level bin/", not (PLUGIN / "bin").exists())
 
 with tempfile.TemporaryDirectory() as d:
     root = Path(d)
@@ -122,17 +122,17 @@ with tempfile.TemporaryDirectory() as d:
     r = subprocess.run([sys.executable, str(HOOKS / "reindex_if_project.py")], cwd=other, capture_output=True, text=True)
     check("reindex hook stops at a repository top without a status file", r.returncode == 0 and not (other / "INDEX.md").exists())
 
-# R24 K-01: the Stop hook runs the bundled build_index.py; a project's own script only after trust.py recorded its hash outside the project
+# R24 K-01: the optional Stop guard (and /kickoff:reindex) runs the bundled build_index.py; a project's own script only after trust.py recorded its hash outside the project
 import hashlib  # noqa: E402
 import shutil  # noqa: E402
 
-TOOLS = HOOKS.parent / "kit" / "tools"
+TOOLS = PLUGIN / "kit" / "tools"
 FMT = "---\ntitle: T\nsummary: Test.\nkeywords: [t]\nstatus: draft\nupdated: 2026-11-02\n---\n"
 LOCAL_SCRIPT = "import pathlib, sys\npathlib.Path(sys.argv[1], 'LOCAL_RAN').write_text('ran')\n"
 
 
 def home_env(home):
-    return dict(os.environ, USERPROFILE=str(home), HOME=str(home), CLAUDE_PLUGIN_ROOT=str(HOOKS.parent))
+    return dict(os.environ, USERPROFILE=str(home), HOME=str(home), CLAUDE_PLUGIN_ROOT=str(PLUGIN))
 
 
 def reindex(root, home):

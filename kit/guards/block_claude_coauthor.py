@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
-"""PreToolUse(Bash) hook: block git commit / gh pr commands that add Claude attribution.
+"""Optional PreToolUse(Bash) hook (opt-in, see GUIDE.md "Optional guards"): block git commit / gh pr commands that add Claude attribution.
+
+The plugin does not register this script. You add it to your own Claude Code settings if you want it.
 
 Reads the hook JSON on stdin. Exit 2 (with a message on stderr) blocks the call so Claude
 retries without the trailer. Otherwise exit 0.

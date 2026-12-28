@@ -4,7 +4,9 @@
 
 Start any project in one command, and pick it up again tomorrow.
 
-Version 1.6.1 · MIT · Works with Claude Code
+Made by [Byterive](https://byterive.com).
+
+Version 1.7.0 · MIT · Works with Claude Code
 
 ## What it does
 
@@ -55,7 +57,7 @@ After a new version is released: `/plugin marketplace update byterive-kit`.
 | `/kickoff:status` | Summarizes `PROJECT_STATUS.md` | what is done, in progress, blocked and next |
 | `/kickoff:reindex` | Rebuilds every `INDEX.md` and checks budgets | fixed or reported violations |
 | `/kickoff:undo` | Removes the files `/kickoff` created, if still unchanged; dry run first | a list, then the removals |
-| `/kickoff:trust` | Lets the Stop hook run this project's own `tools/build_index.py`, after you read it and say yes; `--revoke` undoes it | the source, then one line |
+| `/kickoff:trust` | Lets `/kickoff:reindex` and `/kickoff:wrapup` run this project's own `tools/build_index.py`, after you read it and say yes; `--revoke` undoes it | the source, then one line |
 | `/kickoff:card` | Writes this project's card (`.kickoff/card.json`) for tools that look across projects; no flag previews, `--apply` writes | the card, then one line |
 | `/kickoff:siblings` | Shows the cards of the projects you listed in `.kickoff/siblings.json`; read only | one line per project |
 | `/kickoff:idea2spec [status\|profile]` | Checks the separate idea2spec plugin is installed; a READY spec becomes the first draft of the kickoff brief; asks before anything is installed or started | the install state, then the brief draft |
@@ -66,7 +68,7 @@ After a new version is released: `/plugin marketplace update byterive-kit`.
 
 - Every command with its arguments, what it writes and what it asks, plus profiles, hooks, agents and the normal flow: the [kickoff how-to](https://github.com/Byterive/kit/blob/main/docs/howto/01-kickoff.md).
 - Profiles come in families, a main profile plus secondaries that add only what differs: backend (backend-go, backend-python, backend-rust, backend-node), frontend (frontend-react, frontend-vue), data-research (trading-research), utility (personal-utilities). Standalone: unity, netsuite, mobile-app, desktop-app, claude-plugin, or your own custom profile. `/kickoff:profiles` lists them.
-- Three hooks run on your computer as Python scripts: two safety hooks (block recursive forced deletes and Claude co-author lines in commits) and a Stop hook that regenerates `INDEX.md` files. The Stop hook runs a project's own `tools/build_index.py` only after you approve that exact file with `/kickoff:trust`. Turn hooks off with `KICKOFF_DISABLED_HOOKS` (`rmrf`, `coauthor`, `reindex`).
+- The plugin registers no Claude Code hooks. `/kickoff:reindex` and `/kickoff:wrapup` rebuild the `INDEX.md` files when you run them, with the plugin's own `build_index.py`; a project's own `tools/build_index.py` runs only after you approve that exact file with `/kickoff:trust`. Three optional guards (block recursive forced deletes, block Claude co-author lines in commits, rebuild `INDEX.md` after each turn) are in `kit/guards/` for Claude Code users who add them to their own settings; [GUIDE.md](GUIDE.md) shows how.
 - Setup also merges deny rules into the project's `.claude/settings.json` and installs a git pre-commit hook. Saved profiles go to `~/.claude/kickoff/profiles/`, and approvals from `/kickoff:trust` to `~/.claude/kickoff/trust.json`, outside the project.
 - Three review agents are included: `verifier`, `backtest-skeptic` and `netsuite-engineer`.
 
@@ -85,6 +87,10 @@ python kit/tools/smoke_test.py
 ```
 
 Other suites are in `kit/tools/` (such as `test_hooks.py`, `test_plan.py`, `test_programs.py`, `test_safety.py`, `test_card.py` and `test_siblings.py`). Each exits 1 on any failure.
+
+## Support
+
+Ask a question or report a problem on the [issues page](https://github.com/Byterive/kickoff/issues). Don't put private data in a public issue.
 
 ## Licence
 
