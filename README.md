@@ -6,6 +6,8 @@ Start any project in one command, and pick it up again tomorrow.
 
 Made by [Byterive](https://byterive.com).
 
+NetSuite and integration studio. We connect business systems and share our tools.
+
 Version 1.7.0 · MIT · Works with Claude Code
 
 ## What it does
