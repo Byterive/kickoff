@@ -8,7 +8,7 @@ updated: 2026-12-28
 
 # kickoff 1.7.0 changes (2026-12-28)
 
-- The plugin registers no Claude Code hooks: `hooks/hooks.json` is gone. The plugin directory accepts command hooks only from Verified organizations, and Cowork and claude.ai do not run them.
+- The plugin registers no Claude Code hooks: `hooks/hooks.json` is gone. The plugin directory accepts command hooks only from Verified organizations, and claude.ai chat mostly ignores them.
 - The three hook scripts moved to `kit/guards/` as optional guards. GUIDE.md ("Optional guards") shows how to add them to your own settings.
 - `INDEX.md` files are rebuilt by `/kickoff:reindex` and `/kickoff:wrapup` (as before); there is no automatic rebuild after each turn unless you add the Stop guard. `/kickoff:trust` now governs those commands.
 - `/kickoff:doctor` reports the co-author block from the git `commit-msg` hook (or `.kickoff/attribution.json`), and warns when neither is set up.

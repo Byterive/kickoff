@@ -8,7 +8,7 @@ updated: 2026-12-28
 
 # kickoff privacy
 
-This page says what kickoff does with your data. It applies to kickoff version 1.5 and later releases of that line, until a newer version of this file replaces it. Date: 2026-12-28.
+This page says what kickoff does with your data. It applies to kickoff version 1.7 and later releases, until a newer version of this file replaces it. Date: 2026-12-28.
 
 ## What it reads
 The files in the project folder where you start it, and `~/.claude/kickoff/config.json` for your settings. For the health check, the plugin switches, the companion plugin list and the index rebuild it also reads, under `~/.claude`: the list of installed plugins, the plugin and skill folders, your user `settings.json`, `kickoff/always.json` and `kickoff/trust.json`. Only when you set them up, it also reads: the card, `plan.json` and last commit time of each folder listed in `.kickoff/siblings.json` (`/kickoff:siblings`, read only); with the opt-in schema 2 card (`--schema 2` or a `.kickoff/card_schema` file), the `git log` dates of lines in `OPEN_QUESTIONS.md` and `PROJECT_STATUS.md` (read only, local, nothing is sent); the hub folders listed in `.kickoff/programs.json`; and your saved profiles in `~/.claude/kickoff/profiles/`.
@@ -33,6 +33,6 @@ We do not design kickoff for people under 18, and we do not knowingly collect da
 kickoff runs inside Claude Code. Claude Code and the other tools it works with handle your data under their own terms. This page covers only kickoff.
 
 ## Contact
-Use the contact details on [byterive.com](https://byterive.com), or open an issue at [github.com/Byterive/kickoff/issues](https://github.com/Byterive/kickoff/issues) for questions and problem reports. Don't put private data in a public issue. We do not publish an email address for privacy questions yet.
+Use the contact details on [byterive.com](https://byterive.com), or open an issue at [github.com/Byterive/kickoff/issues](https://github.com/Byterive/kickoff/issues) for questions and problem reports. Don't put private data in a public issue.
 
 *Independent project by Byterive. Not affiliated with or endorsed by Anthropic.* · [byterive.com](https://byterive.com)

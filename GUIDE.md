@@ -64,7 +64,7 @@ New in 1.5.0: program hubs (optional). A hub folder holds the shared goals, deci
 
 New in 1.6.0: card schema 2 is opt-in (`/kickoff:card --schema 2`, or a `.kickoff/card_schema` file holding `2`; plain UTF-8, no BOM). Schema 1 stays the default. Contract: `kit/CARD_SCHEMA_2.md`.
 
-Also new in 1.5.0: `/kickoff:card` writes a small git-ignored project card (`.kickoff/card.json`: state, phase, next steps, blockers, open questions; `/kickoff:wrapup` and `/kickoff:checkpoint` refresh it), `/kickoff:siblings` shows the cards of other projects you list in `.kickoff/siblings.json` (read only), `/kickoff:trust` lets the Stop hook run a project's own `tools/build_index.py` after you read it (otherwise the plugin's copy runs), `/kickoff:idea2spec` turns a rough idea into a spec with the separate idea2spec plugin and, on a GO, uses that spec as the first draft of your brief, and the profile choice in `/kickoff:kickoff` and `/kickoff:audit` lists your saved profiles first. Contract: `kit/CARD_SCHEMA.md`.
+Also new in 1.5.0: `/kickoff:card` writes a small git-ignored project card (`.kickoff/card.json`: state, phase, next steps, blockers, open questions; `/kickoff:wrapup` and `/kickoff:checkpoint` refresh it), `/kickoff:siblings` shows the cards of other projects you list in `.kickoff/siblings.json` (read only), `/kickoff:trust` lets `/kickoff:reindex` and `/kickoff:wrapup` run a project's own `tools/build_index.py` after you read it (otherwise the plugin's copy runs), `/kickoff:idea2spec` turns a rough idea into a spec with the separate idea2spec plugin and, on a GO, uses that spec as the first draft of your brief, and the profile choice in `/kickoff:kickoff` and `/kickoff:audit` lists your saved profiles first. Contract: `kit/CARD_SCHEMA.md`.
 
 New in 1.4.3: `/kickoff:upgrade` keeps the profile reference inside the project (a custom profile points at `.kickoff/profile.md`; a built-in one is copied to `.kickoff/kit/profiles/<name>.md`), with a note in DECISIONS.md. New opt-in `--refresh-tools` replaces out-of-date tool copies in `tools/` after saving the old ones to `.kickoff/backup/<date>/` (never `budgets.json`). `/kickoff:doctor` now says how to fix an inactive co-author block: install the plugin, or switch it on for the project. Tests: `kit/tools/test_upgrade143.py`.
 
@@ -88,7 +88,7 @@ From 1.7.0 the plugin registers no Claude Code hooks, so it installs in Claude C
 
 | Script | Hook event | What it does |
 |---|---|---|
-| `block_rm_rf.py` | PreToolUse, matchers `Bash` and `PowerShell` | Blocks a recursive forced delete so Claude asks you first |
+| `block_rm_rf.py` | PreToolUse, matchers `Bash` and `PowerShell` | Blocks common recursive forced deletes so Claude asks you first |
 | `block_claude_coauthor.py` | PreToolUse, matchers `Bash` and `PowerShell` | Blocks a commit or PR command that adds a Claude co-author or Generated-with line (unless `.kickoff/attribution.json` allows it) |
 | `reindex_if_project.py` | Stop | Rebuilds the `INDEX.md` files after each turn, in kickoff projects only |
 
@@ -104,4 +104,4 @@ To use one, add it to the `hooks` section of your own `~/.claude/settings.json`,
 }
 ```
 
-The plugin folder changes when kickoff updates, so check the path after an update. `KICKOFF_DISABLED_HOOKS` (`rmrf`, `coauthor`, `reindex`) turns a guard off without editing settings. Without the co-author guard, the git `commit-msg` hook in `kit/tools/commit-msg.sample` strips Claude lines from commit messages; `/kickoff:doctor` says which one is in place.
+The plugin folder changes when kickoff updates, so check the path after an update. `KICKOFF_DISABLED_HOOKS` (`rmrf`, `coauthor`, `reindex`) turns a guard off without editing settings. To strip Claude lines from commit messages without the co-author guard, copy `kit/tools/commit-msg.sample` to `.git/hooks/commit-msg`. `/kickoff:doctor` checks that git hook, not a guard in your settings.
