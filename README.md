@@ -4,6 +4,8 @@
 
 Start any project in one command, and pick it up again tomorrow.
 
+Made by [Byterive](https://byterive.com).
+
 Version 1.7.0 · MIT · Works with Claude Code
 
 ## What it does
@@ -85,6 +87,10 @@ python kit/tools/smoke_test.py
 ```
 
 Other suites are in `kit/tools/` (such as `test_hooks.py`, `test_plan.py`, `test_programs.py`, `test_safety.py`, `test_card.py` and `test_siblings.py`). Each exits 1 on any failure.
+
+## Support
+
+Ask a question or report a problem on the [issues page](https://github.com/Byterive/kickoff/issues). Don't put private data in a public issue.
 
 ## Licence
 

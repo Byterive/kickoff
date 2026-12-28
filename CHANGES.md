@@ -12,7 +12,9 @@ updated: 2026-12-28
 - The three hook scripts moved to `kit/guards/` as optional guards. GUIDE.md ("Optional guards") shows how to add them to your own settings.
 - `INDEX.md` files are rebuilt by `/kickoff:reindex` and `/kickoff:wrapup` (as before); there is no automatic rebuild after each turn unless you add the Stop guard. `/kickoff:trust` now governs those commands.
 - `/kickoff:doctor` reports the co-author block from the git `commit-msg` hook (or `.kickoff/attribution.json`), and warns when neither is set up.
-- plugin.json: `icon` (now `assets/icon.png`, a square 1024x1024 PNG), `supportUrl` and `documentationUrl` for the directory listing.
+- plugin.json: `icon` (a square 1024x1024 PNG in the assets folder), `supportUrl` and `documentationUrl` for the directory listing; the description says "optional safety guards" instead of "safety hooks".
+- README: a "Made by Byterive" line and a Support section.
+- The backend-node profile names the project's own `tsc` and `eslint` instead of an unpinned `npx` call.
 - Tests: `test_hooks.py` checks the guards in their new folder and that the plugin registers no hooks; R40 and R49 follow the new doctor messages.
 
 # kickoff 1.6.1 changes (2026-12-10)
