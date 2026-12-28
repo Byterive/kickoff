@@ -347,7 +347,7 @@ if not (re.search(r"\*\.md[^\n]*eol=", ga_text) and re.search(r"\*\.json[^\n]*eo
 cmh, af = root / ".git" / "hooks" / "commit-msg", root / ".kickoff" / "attribution.json"
 if af.exists() and '"claude_contribution": true' in af.read_text(encoding="utf-8", errors="ignore"):
     rep("OK", "Claude contribution line allowed for this project (.kickoff/attribution.json)")
-elif cmh.exists():
+elif cmh.is_file() and "laude" in cmh.read_text(encoding="utf-8", errors="ignore"):
     rep("OK", "co-author block active (git commit-msg hook strips Claude lines)")
 else:
     rep("WARN", "no co-author block: the kickoff plugin registers no Claude Code hooks. Copy kit/tools/commit-msg.sample to .git/hooks/commit-msg, "
