@@ -8,11 +8,11 @@ Made by [Byterive](https://byterive.com).
 
 NetSuite and integration studio. We connect business systems and share our tools.
 
-Version 1.0.0 · MIT · Made for Claude Code
+Version 1.0.1 · MIT · Made for Claude Code
 
 ## What it does
 
-`/kickoff-lite:kickoff` asks you a few questions about your project. Then it shows you the files it wants to create, and writes them after your yes: a brief, a status page, a decisions log, a list of requirements, a `CLAUDE.md` with the working rules, a `.gitignore`, index files and a note for the next session. It creates a project folder only when there is something to put in it. The next day, `/kickoff-lite:resume` reads that note and shows the next 3 steps.
+`/kickoff-lite:kickoff` asks you a few questions about your project. Then it shows you the files it wants to create, and writes them after your yes: a brief, a status page, a decisions log, a list of requirements, a `PROJECT_RULES.md` with the working rules, a `.gitignore`, index files and a note for the next session. It creates a project folder only when there is something to put in it. The next day, `/kickoff-lite:resume` reads that note and the rules, and shows the next 3 steps.
 
 ## Try it
 
@@ -27,15 +27,15 @@ Version 1.0.0 · MIT · Made for Claude Code
 | `/kickoff-lite:kickoff <profile>` | sets up a project; `--dry-run` writes nothing, `--plan-only` stops after the brief and the decisions log | the project files, after your yes |
 | `/kickoff-lite:resume` | shows where the last session stopped and the next 3 steps | nothing |
 | `/kickoff-lite:checkpoint` | saves the state in the middle of a session | `NEXT.md`, `PROJECT_STATUS.md`, and new requirements and decisions |
-| `/kickoff-lite:wrapup` | saves knowledge and decisions, runs the commands under "How to verify" in your `CLAUDE.md`, and writes the note for the next session | the project's notes, `CLAUDE.md` when you corrected Claude, and the `INDEX.md` files |
+| `/kickoff-lite:wrapup` | saves knowledge and decisions, runs the checks under "How to verify" in `PROJECT_RULES.md`, and writes the note for the next session | the project's notes, `PROJECT_RULES.md` when you corrected Claude, and the `INDEX.md` files |
 | `/kickoff-lite:status` | summarizes the status page | nothing |
 | `/kickoff-lite:audit <profile>` | lists what an existing project holds | only the folder `_audit/` |
 | `/kickoff-lite:reindex` | rewrites the `INDEX.md` files and checks file sizes and headers | the `INDEX.md` files; a missing header only after your yes |
 | `/kickoff-lite:profiles` | lists the project types | nothing |
 
-Project types: backend (also Go, Node, Python and Rust), frontend (also React and Vue), data research, utility, personal utilities, mobile app, desktop app, Unity, NetSuite, Claude plugin, or your own.
+Project types: backend (also Go, Node, Python and Rust), frontend (also React and Vue), data research, utility, personal utilities, mobile app, desktop app, Unity, NetSuite, or your own.
 
-Two agents are included. `verifier` runs your project's own build, test and lint commands and reports the real output. `netsuite-engineer` helps with NetSuite scripts.
+One agent is included. `netsuite-engineer` helps with NetSuite scripts. It reads and writes files and runs no commands.
 
 `NEXT.md` can start with up to 5 pinned rules that you approved. Checkpoint and wrap-up are told to keep them word for word, and resume repeats them. They are reminders to Claude, not a lock.
 
@@ -48,16 +48,19 @@ Two agents are included. `verifier` runs your project's own build, test and lint
 | Health check, undo, upgrade | no | yes |
 | Switching plugins on and off per project | no | yes |
 | Plan with dates, project cards | no | yes |
+| Working rules that Claude loads by itself in every session | no | yes |
+| Agent that checks the work before you call it done | no | yes |
+| Claude plugin project type | no | yes |
 | Trading research project type, its test log and review agent | no | yes |
 | Needs Python | no | yes |
 
-Both use the same project files, so you can change edition later. Install one of them, not both. To change, uninstall this one and follow the steps on the [kit page](https://github.com/Byterive/kit). The commands then start with `/kickoff:`. Run `/kickoff:upgrade` once in each project: it lists what it would add and writes only after your yes.
+Both use the same project files, except `PROJECT_RULES.md`, which only this edition uses. You can change edition later. Use one of them, not both. To change, remove this one and follow the steps on the [kit page](https://github.com/Byterive/kit).
 
 ## Limits
 
 - There is no undo command. The setup lists every file it creates and never overwrites one.
 - Made for Claude Code. We have not tested it in Cowork or claude.ai.
-- The rules in `CLAUDE.md` are advice to Claude. They do not block anything.
+- The rules in `PROJECT_RULES.md` are advice to Claude. They do not block anything. Claude reads them when you use resume, checkpoint or wrapup, not by itself in other sessions.
 - Privacy: see [PRIVACY.md](PRIVACY.md).
 
 ## Support

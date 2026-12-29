@@ -12,7 +12,6 @@ Show this list as it is. Then say which profile you would suggest for this folde
 - **desktop-app**: local desktop apps
 - **unity**: Unity games
 - **netsuite**: NetSuite customization projects
-- **claude-plugin**: Claude Code plugins
 - **custom**: a short interview builds a profile for this project
 
 A more specific profile includes everything its main profile has. Start with `/kickoff-lite:kickoff <profile>`.

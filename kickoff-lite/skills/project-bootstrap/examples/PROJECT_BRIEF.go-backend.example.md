@@ -24,7 +24,7 @@ Go 1.23, Postgres 16, Docker, chi router, golang-migrate. Env names only: DATABA
 p95 latency under 150 ms. JWT auth on all but /health. No breaking API changes after staging.
 
 ## 6. Definition of status words
-DONE = handler + tests pass (`go test ./...`) + documented + migration reversible.
+DONE = handler + tests pass + documented + migration reversible.
 
 ## 7. Already done / known problems
 Auth and /items done. /orders half-built. Migration 0004 not reversible.
@@ -33,4 +33,4 @@ Auth and /items done. /orders half-built. Migration 0004 not reversible.
 1) Finish /orders 2) Fix migration 0004 3) Add rate limiting 4) Staging deploy runbook.
 
 ## 9. Never do
-Touch prod, run destructive migrations unasked, commit .env, disable tests.
+Touch prod, run destructive migrations unasked, commit secrets, disable tests.

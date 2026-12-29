@@ -3,7 +3,7 @@ title: Frontend profile
 summary: Shared folder skeleton, status tables, budgets and never-do rules for web frontends; framework secondaries (frontend-react, frontend-vue) extend it.
 keywords: [frontend, web, ui, components, accessibility, family]
 status: confirmed
-updated: 2026-11-11
+updated: 2026-12-29
 ---
 
 # Profile: frontend
@@ -35,7 +35,7 @@ Offered in the setup interview as the first phases, one per line.
 - Release
 
 ## Never do
-- Commit secrets or .env files; keep API keys out of client code.
+- Commit secrets or files that hold them; keep API keys out of client code.
 - Disable lint, type-check or tests to get a build through.
 - Add a dependency without noting it and its licence.
 - Load third-party scripts without asking.

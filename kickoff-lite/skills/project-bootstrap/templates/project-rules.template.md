@@ -1,3 +1,11 @@
+---
+title: Project rules
+summary: Working rules, checks and never-do list Claude follows in this project.
+keywords: [rules, verify, never-do]
+status: confirmed
+updated: YYYY-MM-DD
+---
+
 # <project name>
 
 Profile: <PROFILE>
@@ -8,7 +16,7 @@ Start every session by reading `NEXT.md`, `PROJECT_STATUS.md` and `INDEX.md`. Op
 - Not in the files: write UNKNOWN. Never invent settings, results, versions or sources.
 - Sources that disagree: list both and mark CONFLICT. Never overwrite a conclusion silently: mark the old one `superseded` and link the new one.
 - Keep files short: 300 lines per .md file, 15 .md files per folder, 400 lines per code file. Ask before raising a limit.
-- Every .md file except README.md, CLAUDE.md and INDEX.md starts with title, summary, keywords, status and updated.
+- Every .md file except README.md and INDEX.md starts with title, summary, keywords, status and updated.
 - Ask before moving, renaming or deleting files, and before anything that cannot be undone or that others can see.
 - Never read or commit secrets. Write down only where they are kept.
 - Commit only when asked.

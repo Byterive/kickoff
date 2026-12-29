@@ -5,9 +5,9 @@ description: Read-only inventory of an existing project into _audit/ (components
 
 # project-audit
 
-Input: PROFILE, one of: backend-go, backend-node, backend-python, backend-rust, backend, claude-plugin, data-research, desktop-app, frontend-react, frontend-vue, frontend, mobile-app, netsuite, personal-utilities, unity, utility. When it is missing, show these names as a plain numbered list and ask. "Me" and "I" are the user.
+Input: PROFILE, one of: backend-go, backend-node, backend-python, backend-rust, backend, data-research, desktop-app, frontend-react, frontend-vue, frontend, mobile-app, netsuite, personal-utilities, unity, utility. When it is missing, show these names as a plain numbered list and ask. "Me" and "I" are the user.
 
-Do not move, rename, delete or restructure anything, and install nothing. Write only to the folder `_audit/`. If it already holds a finished audit, ask me before you replace it. The status tables per profile are in [status-tables.md](status-tables.md), in this skill's folder. If the project has its own `.kickoff/profile.md`, tell me, and ask whether to use the tables in that one. If you cannot read the tables, say so and ask: do not make them up.
+Do not move, rename, delete or restructure anything, and add no software. Write only to the folder `_audit/`. If it already holds a finished audit, ask me before you replace it. The status tables per profile are in [status-tables.md](status-tables.md), in this skill's folder. If the project has its own `.kickoff/profile.md`, tell me, and ask whether to use the tables in that one. If you cannot read the tables, say so and ask: do not make them up.
 
 ## Rules
 - Cite the source file path, and the line or section, for every claim.

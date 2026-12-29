@@ -3,7 +3,7 @@ title: Personal utilities profile
 summary: Lightweight skeleton, status table and relaxed budgets for productivity tools and personal helper scripts.
 keywords: [scripts, utilities, productivity, automation, personal]
 status: confirmed
-updated: 2026-10-17
+updated: 2026-12-29
 extends: utility
 ---
 
@@ -32,7 +32,7 @@ Offered in the setup interview as the first phases, one per line.
 - Polish
 
 ## Never do
-Hard-code passwords/tokens (use env vars or a config file kept out of git); delete user files without a dry-run
+Hard-code passwords/tokens (use environment variables or a config file kept out of git); delete user files without a dry-run
 mode first; add dependencies without noting them in the tool's README.
 
 ## DONE means

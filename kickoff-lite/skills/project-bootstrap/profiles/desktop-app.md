@@ -3,7 +3,7 @@ title: Desktop app profile
 summary: Folder skeleton, status tables, budgets and never-do rules for local desktop apps (default stack Tauri, Rust, React/TypeScript, SQLite).
 keywords: [desktop, tauri, rust, react, sqlite, windows]
 status: confirmed
-updated: 2026-10-31
+updated: 2026-12-29
 ---
 
 # Profile: desktop-app
@@ -38,7 +38,7 @@ Offered in the setup interview as the first phases, one per line.
 Write, move or delete user data as a side effect; read or scan outside folders the user selected; launch processes except through the allowlisted native commands with argument-safe invocation; run write operations on a user's Git repo; commit secrets; start building before the plan is approved.
 
 ## DONE means
-Feature works in a built app, acceptance criteria verified, no write access added outside its scope, documented. Verify commands (`cargo check`, `npm run build`, `tauri build`) are only used if FOUND in the repo.
+Feature works in a built app, acceptance criteria verified, no write access added outside its scope, documented. Check and build commands are only used if FOUND in the repo.
 
 ## Wrap-up additions
 Record the stack versions, new native commands and permissions added, and the real output of the verify commands.

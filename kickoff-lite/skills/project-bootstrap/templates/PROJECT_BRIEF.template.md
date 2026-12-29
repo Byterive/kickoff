@@ -12,7 +12,7 @@ updated: YYYY-MM-DD
 What are you building or finding out? What does "done" look like? (hint: measurable)
 
 ## 2. Profile
-unity | backend | backend-go | backend-python | backend-rust | backend-node | frontend | frontend-react | frontend-vue | data-research | utility | netsuite | mobile-app | personal-utilities | desktop-app | claude-plugin | custom
+unity | backend | backend-go | backend-python | backend-rust | backend-node | frontend | frontend-react | frontend-vue | data-research | utility | netsuite | mobile-app | personal-utilities | desktop-app | custom
 
 ## 3. Background and sources
 Docs, links, courses, repos, tickets, existing notes (give paths). What each one is for.
@@ -43,6 +43,6 @@ Leave blank what is not known, never guess.
 ## 11. How to run, setup, data, troubleshooting (optional)
 Anything you already know goes here; blanks are asked in the interview.
 - command that runs the project, from which folder, and what you should see:
-- setup: what must be installed or configured first (names only, never secrets):
+- setup: what must be set up or configured first (names only, never secrets):
 - data: each source, its current path, how to obtain it; the downloader if the project has one (how to run it, parameters, settings):
 - known problems and what fixes them:

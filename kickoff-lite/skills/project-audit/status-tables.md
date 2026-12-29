@@ -23,16 +23,8 @@ The tables of backend.
 ## backend
 - Endpoints: method+path | handler | auth | tests | status (PLANNED/WIP/DONE) | doc link
 - Migrations: id | purpose | applied in (local/staging/prod) | reversible?
-- Services/deploys: service | env | version | date | health
+- Services/deploys: service | environment | version | date | health
 - Tests: package | coverage % | last run | failures
-- Gaps and next steps
-
-## claude-plugin
-- Phases: phase | goal | status (PLANNED/IN_PROGRESS/DONE) | exit evidence
-- Surfaces: surface | minimum version | what draws | status (PASSED/DOUBTFUL/FAILED/UNKNOWN)
-- Features: feature | phase | data source | status
-- Risks: risk | impact | mitigation
-- Unresolved decisions: id | question | recommendation
 - Gaps and next steps
 
 ## data-research
@@ -71,9 +63,9 @@ The tables of frontend.
 
 ## netsuite
 - Environments: account alias | sandbox or production | auth id name | where the credentials are kept | notes (never the account ID, a token or a password; if an auth id name contains the account ID, write an alias)
-- Customizations: name | type | script_id/internal ID | env | status (DESIGN/DEV/SANDBOX-TESTED/PROD) | doc link
-- Deployments: date | item | from env -> to env | by | rollback plan
-- Test cases: scenario | env | expected | actual | pass/fail
+- Customizations: name | type | script_id/internal ID | environment | status (DESIGN/DEV/SANDBOX-TESTED/PROD) | doc link
+- Deployments: date | item | from environment -> to environment | by | rollback plan
+- Test cases: scenario | environment | expected | actual | pass/fail
 - Open requirements and risks (governance limits, permissions)
 - Gaps and next steps
 
