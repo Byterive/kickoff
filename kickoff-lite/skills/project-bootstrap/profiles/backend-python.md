@@ -1,7 +1,7 @@
 ---
-title: Backend Python profile
-summary: Python additions to the backend profile: python_version frontmatter, tests and lint.
-keywords: [python, fastapi, django, backend, api]
+title: Profile backend-python
+summary: What backend-python adds to the backend profile: framework frontmatter, tests and lint.
+keywords: [backend-python, fastapi, django, backend, api]
 status: confirmed
 updated: 2026-12-29
 extends: backend
@@ -12,7 +12,7 @@ extends: backend
 Extends `backend`. Everything not listed here comes from `backend`.
 
 ## Extra frontmatter
-package, endpoint, service, environment (local/staging/prod), python_version, framework (fastapi/django/flask/other)
+package, endpoint, service, environment (local/staging/prod), runtime_version, framework (fastapi/django/flask/other)
 
 ## Budgets
 Code: max 400 lines per .py file. Docs: default budgets.
@@ -26,4 +26,4 @@ Code: max 400 lines per .py file. Docs: default budgets.
 Handler implemented, the project's tests pass, its lint is clean, documented, migration reversible or noted.
 
 ## Wrap-up additions
-Record python version, new dependencies, environment variables added, and the real output of the tests and lint.
+Record the runtime version, new dependencies, environment variables added, and the real output of the tests and lint.

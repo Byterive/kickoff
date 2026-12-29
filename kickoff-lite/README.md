@@ -8,7 +8,7 @@ Made by [Byterive](https://byterive.com).
 
 NetSuite and integration studio. We connect business systems and share our tools.
 
-Version 1.0.1 · MIT · Made for Claude Code
+Version 1.0.2 · MIT · Made for Claude Code
 
 ## What it does
 
@@ -33,7 +33,7 @@ Version 1.0.1 · MIT · Made for Claude Code
 | `/kickoff-lite:reindex` | rewrites the `INDEX.md` files and checks file sizes and headers | the `INDEX.md` files; a missing header only after your yes |
 | `/kickoff-lite:profiles` | lists the project types | nothing |
 
-Project types: backend (also Go, Node, Python and Rust), frontend (also React and Vue), data research, utility, personal utilities, mobile app, desktop app, Unity, NetSuite, or your own.
+Project types: backend (also `backend-go`, `backend-node`, `backend-python` and `backend-rust`), frontend (also `frontend-react` and `frontend-vue`), data research, utility, personal utilities, mobile app, desktop app, Unity, NetSuite, or your own.
 
 One agent is included. `netsuite-engineer` helps with NetSuite scripts. It reads and writes files and runs no commands.
 
@@ -52,7 +52,6 @@ One agent is included. `netsuite-engineer` helps with NetSuite scripts. It reads
 | Agent that checks the work before you call it done | no | yes |
 | Claude plugin project type | no | yes |
 | Trading research project type, its test log and review agent | no | yes |
-| Needs Python | no | yes |
 
 Both use the same project files, except `PROJECT_RULES.md`, which only this edition uses. You can change edition later, but the full one does not read that file: ask Claude to move your rules over. Use one of them, not both. To change, remove this one and follow the steps on the [kit page](https://github.com/Byterive/kit).
 

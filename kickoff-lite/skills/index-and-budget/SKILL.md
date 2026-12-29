@@ -13,7 +13,7 @@ Work in the folder that holds PROJECT_STATUS.md. If there is none, say so and st
 If the project has its own index script in `tools/`, its INDEX.md files are made by that script. Do not write them by hand and do not run the script: tell me, and continue with the size and header checks.
 
 ## Which folders
-Leave out `.git`, every folder whose name starts with a dot, `node_modules`, `bin`, `obj`, `Library`, `Temp`, `Logs`, `vendor`, `venv`, `__pycache__`, `_inbox`, folders that git ignores, a subfolder with its own `.git`, and every linked folder (a symbolic link or a junction). Never write outside the project folder. If `tools/` or `.kickoff/` holds a budgets file, also leave out its `skip_dirs` and use its limits.
+Leave out `.git`, every folder whose name starts with a dot, folders that hold build output, caches or downloaded packages, the Unity folders `Library`, `Temp`, `Logs` and `obj`, `_inbox`, folders that git ignores, a subfolder with its own `.git`, and every linked folder (a symbolic link or a junction). Never write outside the project folder. If `tools/` or `.kickoff/` holds a budgets file, also leave out its `skip_dirs` and use its limits.
 
 ## INDEX.md
 1. Read the front matter of each .md file, not the body. Take title, summary, keywords and status from it.
