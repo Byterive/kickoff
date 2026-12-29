@@ -3,12 +3,12 @@ title: kickoff-lite privacy policy
 summary: What kickoff-lite reads, writes and sends, how long data is kept, and how to contact us.
 keywords: [kickoff-lite, privacy, data, policy]
 status: confirmed
-updated: 2026-12-29
+updated: 2026-12-30
 ---
 
 # kickoff-lite privacy
 
-This page says what kickoff-lite does with your data. It applies to version 1.0.3 and later, until a newer version of this file replaces it. Date: 2026-12-29.
+This page says what kickoff-lite does with your data. It applies to version 1.0.4 and later, until a newer version of this file replaces it. Date: 2026-12-30.
 
 kickoff-lite is text only. It holds instructions that Claude follows, and no program of its own.
 

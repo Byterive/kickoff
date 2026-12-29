@@ -1,7 +1,7 @@
 {
   "name": "kickoff-lite",
   "displayName": "Kickoff Lite",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "description": "Start a project and pick it up again in the next session: a short interview, a project brief, a status page, a decisions log and a next-session note. Text-only edition of kickoff, without scripts.",
   "author": {
     "name": "Byterive",

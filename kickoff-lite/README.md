@@ -2,13 +2,13 @@
 
 Start a project, and pick it up again in the next session.
 
-This is the text-only edition of kickoff. It has no scripts and no hooks: Claude does the work by following written steps. The full edition, with a health check, undo, upgrade, plugin switches and plan tracking, is on the [Byterive kit page](https://github.com/Byterive/kit).
+This is the text-only edition of kickoff. It has no scripts and no hooks: Claude does the work by following written steps. The full edition, with a health check, undo, upgrade, choice of plugins and plan tracking, is on the [Byterive kit page](https://github.com/Byterive/kit).
 
 Made by [Byterive](https://byterive.com).
 
 NetSuite and integration studio. We connect business systems and share our tools.
 
-Version 1.0.3 · MIT · Made for Claude Code
+Version 1.0.4 · MIT · Made for Claude Code
 
 ## What it does
 
@@ -33,7 +33,7 @@ Version 1.0.3 · MIT · Made for Claude Code
 | `/kickoff-lite:reindex` | rewrites the `INDEX.md` files and checks file sizes and headers | the `INDEX.md` files; a missing header only after your yes |
 | `/kickoff-lite:profiles` | lists the project types | nothing |
 
-Project types: backend (also `backend-go`, `backend-node`, `backend-rust` and `backend-python`), frontend (also `frontend-react` and `frontend-vue`), data research, utility, personal utilities, mobile app, desktop app, Unity, NetSuite, or your own.
+Project types: backend, frontend (the list from `/kickoff-lite:profiles` shows the variants), data research, utility, personal utilities, mobile app, desktop app, Unity, NetSuite, or your own.
 
 One agent is included. `netsuite-engineer` helps with NetSuite scripts. It reads and writes files and runs no commands.
 
@@ -46,14 +46,14 @@ One agent is included. `netsuite-engineer` helps with NetSuite scripts. It reads
 | Setup, resume, checkpoint, wrap-up, status, audit | yes | yes |
 | Index files and size checks | Claude reads and writes them, so check the result in large projects | done by a script |
 | Health check, undo, upgrade | no | yes |
-| Switching plugins on and off per project | no | yes |
+| Choice of plugins for each project | no | yes |
 | Plan with dates, project cards | no | yes |
 | Working rules that Claude loads by itself in every session | no | yes |
 | Agent that checks the work before you call it done | no | yes |
-| Claude plugin project type | no | yes |
+| Project type for plugin authors | no | yes |
 | Trading research project type, its test log and review agent | no | yes |
 
-Both use the same project files, except `PROJECT_RULES.md`, which only this edition uses. You can change edition later, but the full one does not read that file: ask Claude to move your rules over. Use one of them, not both. To change, remove this one and follow the steps on the [kit page](https://github.com/Byterive/kit).
+Both use the same project files, except `PROJECT_RULES.md`, which only this edition uses. You can change edition later, but the full one does not read that file: ask Claude to move your rules over. Use one of them, not both. The steps for changing are on the [kit page](https://github.com/Byterive/kit).
 
 ## Limits
 
