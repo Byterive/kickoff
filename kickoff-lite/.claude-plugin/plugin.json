@@ -2,12 +2,13 @@
   "name": "kickoff-lite",
   "displayName": "Kickoff Lite",
   "version": "1.0.0",
-  "description": "Start a project and pick it up again in the next session: a short interview, project folders, a status page, a decisions log and a next-session note. Text-only edition of kickoff, without scripts.",
+  "description": "Start a project and pick it up again in the next session: a short interview, a project brief, a status page, a decisions log and a next-session note. Text-only edition of kickoff, without scripts.",
   "author": {
     "name": "Byterive",
     "url": "https://byterive.com"
   },
   "homepage": "https://byterive.com",
+  "supportUrl": "https://github.com/Byterive/kickoff/issues",
   "privacyPolicyUrl": "https://github.com/Byterive/kickoff/blob/directory/kickoff-lite/PRIVACY.md",
   "repository": "https://github.com/Byterive/kickoff",
   "license": "MIT",

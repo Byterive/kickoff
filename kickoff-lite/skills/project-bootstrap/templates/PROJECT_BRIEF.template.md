@@ -3,7 +3,7 @@ title: Project brief template
 summary: Fill-in-the-blanks brief that gives Claude the maximum project detail once, before setup.
 keywords: [brief, template, requirements]
 status: draft
-updated: 2026-10-25
+updated: YYYY-MM-DD
 ---
 
 # PROJECT_BRIEF (copy to project root, fill in, delete the hints)

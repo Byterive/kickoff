@@ -19,10 +19,10 @@ updated: 2026-12-29
 ## 2. Brief
 Read PROJECT_BRIEF.md. If it is missing, ask me at most 5 questions: the goal, the profile, the sources, what Claude must never do in this project, and the next steps. Draft the brief from `templates/PROJECT_BRIEF.template.md` and show it to me. Three filled examples are in `examples/`.
 
-With `--plan-only`: write PROJECT_BRIEF.md, and DECISIONS.md with a section "Unresolved decisions" for every open choice that changes the scope. Then stop.
+With `--plan-only`: after my yes, write PROJECT_BRIEF.md, and DECISIONS.md with a section "Unresolved decisions" for every open choice that changes the scope. Then stop.
 
 ## 3. Profile
-Use `.kickoff/profile.md` when it exists, otherwise `profiles/<PROFILE>.md`. When a profile says `extends: <name>`, read that one too: it holds everything the first one does not repeat. For `custom`, follow `profiles/custom.md`.
+Use `profiles/<PROFILE>.md`. If the project has a `.kickoff/profile.md`, tell me, and ask which of the two to use. The old name `go-backend` means `backend-go`. When a profile says `extends: <name>`, read that one too: it holds everything the first one does not repeat. For `custom`, follow `profiles/custom.md`.
 
 Offer the profile's "Default phases" as the first phases of the project. I can change them or skip them. Do not guess dates.
 
@@ -42,7 +42,7 @@ Leave an existing file as it is, unless a line below says to add to it.
 4. **DECISIONS.md**, **NEXT.md** and **REQUIREMENTS.md** from `templates/`. Set today's date and keep `saved: wrapup` in NEXT.md. Leave the pinned rules out of NEXT.md until I name one.
 5. **CLAUDE.md** from `templates/project-rules.template.md`, with the profile name and my answer to "never do". Fill "How to verify" only with commands you find in the project, such as in a README, a build file or a CI file, and name that file. Never invent a command. Add the block of `templates/clarity-rule.md`. If a CLAUDE.md exists, show me the sections that are missing and add them only after my yes.
 6. **.gitignore** from `ignore-lists.md`: the common list plus the list of the profile. If the file exists, add only the missing lines.
-7. **INDEX.md** files, with the index-and-budget skill.
+7. **INDEX.md** files, in the form the index-and-budget skill gives. Create only the ones that do not exist yet, and do not change any other file.
 
 Every .md file you write, except README.md, CLAUDE.md and INDEX.md, starts with title, summary (one specific sentence), keywords, status and updated (YYYY-MM-DD).
 

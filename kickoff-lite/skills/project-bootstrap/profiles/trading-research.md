@@ -32,7 +32,7 @@ Offered in the setup interview as the first phases, one per line.
 - Research
 - Backtest
 - Paper
-- Live
+- Live (done by you, never by Claude)
 
 ## Never do
 Live trading or orders; report results without fees/slippage stated; mix in-sample and out-of-sample silently; delete result files.

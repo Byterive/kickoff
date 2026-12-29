@@ -12,7 +12,7 @@ Version 1.0.0 · MIT · Made for Claude Code
 
 ## What it does
 
-`/kickoff-lite:kickoff` asks you a few questions about your project. Then it shows you the files it wants to create, and writes them after your yes: the project folders, a brief, a status page, a decisions log, a list of requirements, a `CLAUDE.md` with the working rules, and a note for the next session. The next day, `/kickoff-lite:resume` reads that note and shows the next 3 steps.
+`/kickoff-lite:kickoff` asks you a few questions about your project. Then it shows you the files it wants to create, and writes them after your yes: a brief, a status page, a decisions log, a list of requirements, a `CLAUDE.md` with the working rules, a `.gitignore`, index files and a note for the next session. It creates a project folder only when there is something to put in it. The next day, `/kickoff-lite:resume` reads that note and shows the next 3 steps.
 
 ## Try it
 
@@ -24,18 +24,18 @@ Version 1.0.0 · MIT · Made for Claude Code
 
 | command | what it does | what it writes |
 |---|---|---|
-| `/kickoff-lite:kickoff <profile>` | sets up a project; `--dry-run` writes nothing, `--plan-only` stops after the brief | the project files, after your yes |
+| `/kickoff-lite:kickoff <profile>` | sets up a project; `--dry-run` writes nothing, `--plan-only` stops after the brief and the decisions log | the project files, after your yes |
 | `/kickoff-lite:resume` | shows where the last session stopped and the next 3 steps | nothing |
-| `/kickoff-lite:checkpoint` | saves the state in the middle of a session | `NEXT.md`, `PROJECT_STATUS.md`, and new decisions |
-| `/kickoff-lite:wrapup` | saves knowledge and decisions, and writes the note for the next session | the project's notes and `INDEX.md` files |
+| `/kickoff-lite:checkpoint` | saves the state in the middle of a session | `NEXT.md`, `PROJECT_STATUS.md`, and new requirements and decisions |
+| `/kickoff-lite:wrapup` | saves knowledge and decisions, runs the commands under "How to verify" in your `CLAUDE.md`, and writes the note for the next session | the project's notes, `CLAUDE.md` when you corrected Claude, and the `INDEX.md` files |
 | `/kickoff-lite:status` | summarizes the status page | nothing |
 | `/kickoff-lite:audit <profile>` | lists what an existing project holds | only the folder `_audit/` |
-| `/kickoff-lite:reindex` | rewrites the `INDEX.md` files and checks file sizes and headers | the `INDEX.md` files |
+| `/kickoff-lite:reindex` | rewrites the `INDEX.md` files and checks file sizes and headers | the `INDEX.md` files; a missing header only after your yes |
 | `/kickoff-lite:profiles` | lists the project types | nothing |
 
 Project types: backend (also Go, Node, Python and Rust), frontend (also React and Vue), data research, trading research, utility, personal utilities, mobile app, desktop app, Unity, NetSuite, Claude plugin, or your own.
 
-Three agents are included. `verifier` runs your project's own test commands and reports the real output. `backtest-skeptic` looks for mistakes in trading backtests and only reads files. `netsuite-engineer` helps with NetSuite scripts.
+Three agents are included. `verifier` runs your project's own build, test and lint commands and reports the real output. `backtest-skeptic` looks for mistakes in trading backtests and only reads files. `netsuite-engineer` helps with NetSuite scripts.
 
 `NEXT.md` can start with up to 5 pinned rules that you approved. Checkpoint and wrap-up are told to keep them word for word, and resume repeats them. They are reminders to Claude, not a lock.
 
@@ -50,7 +50,7 @@ Three agents are included. `verifier` runs your project's own test commands and 
 | Plan with dates, project cards | no | yes |
 | Needs Python | no | yes |
 
-Both use the same project files, so you can change edition later. Install one of them, not both. To change, uninstall this one and follow the steps on the [kit page](https://github.com/Byterive/kit). The commands then start with `/kickoff:`. Run `/kickoff:upgrade` once in each project: it lists what the full edition would add and writes only after your yes.
+Both use the same project files, so you can change edition later. Install one of them, not both. To change, uninstall this one and follow the steps on the [kit page](https://github.com/Byterive/kit). The commands then start with `/kickoff:`. Run `/kickoff:upgrade` once in each project: it lists what it would add and writes only after your yes.
 
 ## Limits
 

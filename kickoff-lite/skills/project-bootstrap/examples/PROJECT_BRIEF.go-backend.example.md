@@ -12,7 +12,7 @@ updated: 2026-10-17
 REST API for stock tracking used by a web admin. Done = 12 endpoints, 80% test coverage, deployed to staging.
 
 ## 2. Profile
-go-backend
+backend-go
 
 ## 3. Background and sources
 Existing spec: docs/api/openapi.yaml. Legacy schema dump in _inbox/legacy.sql.

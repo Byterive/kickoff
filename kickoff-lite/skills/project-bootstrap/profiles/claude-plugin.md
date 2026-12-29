@@ -26,7 +26,7 @@ phase, surface (terminal, desktop, vscode, all), source (observed, configured, i
 - Gaps and next steps
 
 ## Budgets
-Code: max 400 lines per file. Docs: kit defaults.
+Code: max 400 lines per file. Docs: default budgets.
 
 ## Default phases
 Offered in the setup interview as the first phases, one per line.
@@ -73,7 +73,7 @@ Offered in the setup interview as the first phases, one per line.
 - Clarify before building: a numbered brief with options, a recommendation and a question for each item; wait for an answer to each number.
 - Record answers in DECISIONS.md and REQUIREMENTS.md before building.
 - Write the test first and see it fail.
-- Commit after each plan step; never add Claude attribution.
+- Commit only when asked; never add Claude attribution.
 - Run `/kickoff-lite:reindex` before ending.
 
 ## DONE means

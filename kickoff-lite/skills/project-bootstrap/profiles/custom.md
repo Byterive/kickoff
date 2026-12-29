@@ -15,4 +15,4 @@ Used when no built-in profile fits. Ask me at most 5 questions, with a suggestio
 4. What must Claude never do?
 5. Which phases does it go through?
 
-Then write `.kickoff/profile.md` in the project, with the same sections as the built-in profiles: Folder skeleton, Extra frontmatter, PROJECT_STATUS.md tables, Budgets, Default phases, Never do, DONE means, Wrap-up additions. Show it to me before you write it.
+Then draft `.kickoff/profile.md` for the project, with the same sections as the built-in profiles: Folder skeleton, Extra frontmatter, PROJECT_STATUS.md tables, Budgets, Default phases, Never do, DONE means, Wrap-up additions. Show it to me, add it to the list of files, and write it only after my yes. With `--dry-run`, only show it.

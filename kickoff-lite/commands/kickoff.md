@@ -1,5 +1,5 @@
 ---
-description: "Start a project end to end: brief interview, folders, status page, decisions log, next-session note"
+description: "Start a project end to end: brief interview, project brief, status page, decisions log, next-session note"
 argument-hint: "<profile|custom> [--dry-run] [--plan-only]"
 allowed-tools: Read, Grep, Glob
 ---
