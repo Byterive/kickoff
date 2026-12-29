@@ -27,7 +27,7 @@ Version 1.0.1 · MIT · Made for Claude Code
 | `/kickoff-lite:kickoff <profile>` | sets up a project; `--dry-run` writes nothing, `--plan-only` stops after the brief and the decisions log | the project files, after your yes |
 | `/kickoff-lite:resume` | shows where the last session stopped and the next 3 steps | nothing |
 | `/kickoff-lite:checkpoint` | saves the state in the middle of a session | `NEXT.md`, `PROJECT_STATUS.md`, and new requirements and decisions |
-| `/kickoff-lite:wrapup` | saves knowledge and decisions, runs the checks under "How to verify" in `PROJECT_RULES.md`, and writes the note for the next session | the project's notes, `PROJECT_RULES.md` when you corrected Claude, and the `INDEX.md` files |
+| `/kickoff-lite:wrapup` | saves knowledge and decisions, runs the checks under "How to verify" in `PROJECT_RULES.md` (without that file, those your project's documentation names), and writes the note for the next session | the project's notes, `PROJECT_RULES.md` when you corrected Claude, and the `INDEX.md` files |
 | `/kickoff-lite:status` | summarizes the status page | nothing |
 | `/kickoff-lite:audit <profile>` | lists what an existing project holds | only the folder `_audit/` |
 | `/kickoff-lite:reindex` | rewrites the `INDEX.md` files and checks file sizes and headers | the `INDEX.md` files; a missing header only after your yes |
@@ -54,7 +54,7 @@ One agent is included. `netsuite-engineer` helps with NetSuite scripts. It reads
 | Trading research project type, its test log and review agent | no | yes |
 | Needs Python | no | yes |
 
-Both use the same project files, except `PROJECT_RULES.md`, which only this edition uses. You can change edition later. Use one of them, not both. To change, remove this one and follow the steps on the [kit page](https://github.com/Byterive/kit).
+Both use the same project files, except `PROJECT_RULES.md`, which only this edition uses. You can change edition later, but the full one does not read that file: ask Claude to move your rules over. Use one of them, not both. To change, remove this one and follow the steps on the [kit page](https://github.com/Byterive/kit).
 
 ## Limits
 

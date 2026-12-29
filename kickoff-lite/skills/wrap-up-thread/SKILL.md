@@ -16,7 +16,7 @@ Follow these steps in order. They are the only list of wrap-up steps: if the pro
 5. **How to run, Setup, Data, Troubleshooting**, when PROJECT_STATUS.md has these sections. For what this session touched, replace GUESSED with what you saw run, and quote the output. Add the problems we met: what you saw, why, and what fixed it. Never invent a command.
 6. **Requirements**, when REQUIREMENTS.md exists. Add each requirement I agreed to in this session, in my words, with its status and evidence. Keep unanswered questions OPEN. If something changed without my explicit answer, list it as a numbered question with your recommendation, not as decided.
 7. **Verify.** Run the checks under "How to verify" in PROJECT_RULES.md and quote their real output. Without that file, use the checks the project's own documentation names. Ask me before you run one that adds software, pushes, deploys, deletes or sends something. If a command is UNKNOWN or failed, say so. Never write "should work".
-8. **Corrections.** If I corrected you in this session, add one line per correction to "Mistakes Claude made before" in PROJECT_RULES.md: what went wrong and the rule that prevents it.
+8. **Corrections.** If I corrected you in this session, add one line per correction to "Mistakes Claude made before" in PROJECT_RULES.md: what went wrong and the rule that prevents it. Without that file, list them in the summary of step 14.
 9. **Decisions.** Add this session's decisions to DECISIONS.md, newest first, one line each, with the reason.
 10. **NEXT.md.** Write it again, in the layout of the existing file or of [next-template.md](next-template.md) in this skill's folder:
     - `saved: wrapup` and today's date in the front matter.
