@@ -33,9 +33,9 @@ Version 1.0.0 · MIT · Made for Claude Code
 | `/kickoff-lite:reindex` | rewrites the `INDEX.md` files and checks file sizes and headers | the `INDEX.md` files; a missing header only after your yes |
 | `/kickoff-lite:profiles` | lists the project types | nothing |
 
-Project types: backend (also Go, Node, Python and Rust), frontend (also React and Vue), data research, trading research, utility, personal utilities, mobile app, desktop app, Unity, NetSuite, Claude plugin, or your own.
+Project types: backend (also Go, Node, Python and Rust), frontend (also React and Vue), data research, utility, personal utilities, mobile app, desktop app, Unity, NetSuite, Claude plugin, or your own.
 
-Three agents are included. `verifier` runs your project's own build, test and lint commands and reports the real output. `backtest-skeptic` looks for mistakes in trading backtests and only reads files. `netsuite-engineer` helps with NetSuite scripts.
+Two agents are included. `verifier` runs your project's own build, test and lint commands and reports the real output. `netsuite-engineer` helps with NetSuite scripts.
 
 `NEXT.md` can start with up to 5 pinned rules that you approved. Checkpoint and wrap-up are told to keep them word for word, and resume repeats them. They are reminders to Claude, not a lock.
 
@@ -48,6 +48,7 @@ Three agents are included. `verifier` runs your project's own build, test and li
 | Health check, undo, upgrade | no | yes |
 | Switching plugins on and off per project | no | yes |
 | Plan with dates, project cards | no | yes |
+| Trading research project type, its test log and review agent | no | yes |
 | Needs Python | no | yes |
 
 Both use the same project files, so you can change edition later. Install one of them, not both. To change, uninstall this one and follow the steps on the [kit page](https://github.com/Byterive/kit). The commands then start with `/kickoff:`. Run `/kickoff:upgrade` once in each project: it lists what it would add and writes only after your yes.

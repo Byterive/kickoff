@@ -1,6 +1,6 @@
 ---
 name: project-bootstrap
-description: Set up a project end to end (state check, brief interview, optional audit, folders, CLAUDE.md, status page, decisions log, next-session note, .gitignore) for a built-in or custom profile. Use when starting a project or when the user names a kickoff profile (unity, backend, backend-go, backend-python, backend-rust, backend-node, frontend, frontend-react, frontend-vue, data-research, utility, netsuite, mobile-app, personal-utilities, trading-research, desktop-app, claude-plugin, custom).
+description: Set up a project end to end (state check, brief interview, optional audit, folders, CLAUDE.md, status page, decisions log, next-session note, .gitignore) for a built-in or custom profile. Use when starting a project or when the user names a kickoff profile (unity, backend, backend-go, backend-python, backend-rust, backend-node, frontend, frontend-react, frontend-vue, data-research, utility, netsuite, mobile-app, personal-utilities, desktop-app, claude-plugin, custom).
 ---
 
 # project-bootstrap

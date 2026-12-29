@@ -82,13 +82,6 @@ The tables of frontend.
 - Ideas backlog
 - Next steps
 
-## trading-research
-- Setups: name | source lesson | status PASSED/FAILED/DOUBTFUL/UNTESTED | evidence link
-- Tests: setup | direction | assets | timeframe | date range | spot/futures | leverage | fees+slippage | script | result | trades, win%, PF, return, max DD
-- Assets x setups coverage matrix
-- Data sources: provider | assets | timeframe | range | quirks (e.g. bid/ask swaps, DST)
-- Gaps: untested setup x direction x asset x spot/futures x leverage, ranked
-
 ## unity
 - Features: feature | system | status (IDEA/WIP/DONE/CUT) | owner | evidence/link
 - Bugs: id | symptom | repro | severity | status

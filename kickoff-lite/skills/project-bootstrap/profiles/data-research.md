@@ -1,14 +1,12 @@
 ---
 title: Data research profile
-summary: Shared folder skeleton, status tables and never-do rules for data analysis and research projects; trading-research extends it.
-keywords: [data, research, analysis, notebooks, experiments, family]
+summary: Shared folder skeleton, status tables and never-do rules for data analysis and research projects.
+keywords: [data, research, analysis, notebooks, experiments]
 status: confirmed
 updated: 2026-11-11
 ---
 
 # Profile: data-research
-
-Main profile of the data-research family. `trading-research` extends it.
 
 ## Folder skeleton
 data/ (source notes and download scripts, not raw data) | notebooks/ | scripts/ | results/ (one report per experiment) | findings/ (confirmed conclusions) | docs/ | tools/

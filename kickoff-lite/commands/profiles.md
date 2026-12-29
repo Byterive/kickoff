@@ -6,7 +6,7 @@ Show this list as it is. Then say which profile you would suggest for this folde
 
 - **backend**: services and APIs. More specific: backend-go, backend-node, backend-python, backend-rust
 - **frontend**: web user interfaces. More specific: frontend-react, frontend-vue
-- **data-research**: data analysis and research. More specific: trading-research
+- **data-research**: data analysis and research
 - **utility**: scripts and small tools. More specific: personal-utilities
 - **mobile-app**: Android and iOS apps
 - **desktop-app**: local desktop apps

@@ -12,7 +12,7 @@ updated: YYYY-MM-DD
 What are you building or finding out? What does "done" look like? (hint: measurable)
 
 ## 2. Profile
-unity | backend | backend-go | backend-python | backend-rust | backend-node | frontend | frontend-react | frontend-vue | data-research | utility | netsuite | mobile-app | personal-utilities | trading-research | desktop-app | claude-plugin | custom
+unity | backend | backend-go | backend-python | backend-rust | backend-node | frontend | frontend-react | frontend-vue | data-research | utility | netsuite | mobile-app | personal-utilities | desktop-app | claude-plugin | custom
 
 ## 3. Background and sources
 Docs, links, courses, repos, tickets, existing notes (give paths). What each one is for.

@@ -158,17 +158,6 @@ dist/
 .venv/
 ```
 
-## trading-research
-
-```text
-# raw market data and big result dumps (keep scripts and reports)
-data/raw/
-data/*.csv
-data/*.parquet
-*.feather
-results/*.pkl
-```
-
 ## unity
 
 ```text
