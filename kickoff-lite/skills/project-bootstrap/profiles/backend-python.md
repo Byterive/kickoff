@@ -1,6 +1,6 @@
 ---
 title: Profile backend-python
-summary: What backend-python adds to the backend profile: framework frontmatter, tests and lint.
+summary: Additions to the backend profile for FastAPI, Django and Flask services: framework frontmatter, tests and lint.
 keywords: [backend-python, fastapi, django, backend, api]
 status: confirmed
 updated: 2026-12-29

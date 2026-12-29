@@ -8,7 +8,7 @@ updated: 2026-12-29
 
 # kickoff-lite privacy
 
-This page says what kickoff-lite does with your data. It applies to version 1.0.2 and later, until a newer version of this file replaces it. Date: 2026-12-29.
+This page says what kickoff-lite does with your data. It applies to version 1.0.3 and later, until a newer version of this file replaces it. Date: 2026-12-29.
 
 kickoff-lite is text only. It holds instructions that Claude follows, and no program of its own.
 

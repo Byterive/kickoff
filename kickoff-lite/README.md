@@ -8,7 +8,7 @@ Made by [Byterive](https://byterive.com).
 
 NetSuite and integration studio. We connect business systems and share our tools.
 
-Version 1.0.2 · MIT · Made for Claude Code
+Version 1.0.3 · MIT · Made for Claude Code
 
 ## What it does
 
@@ -33,7 +33,7 @@ Version 1.0.2 · MIT · Made for Claude Code
 | `/kickoff-lite:reindex` | rewrites the `INDEX.md` files and checks file sizes and headers | the `INDEX.md` files; a missing header only after your yes |
 | `/kickoff-lite:profiles` | lists the project types | nothing |
 
-Project types: backend (also `backend-go`, `backend-node`, `backend-python` and `backend-rust`), frontend (also `frontend-react` and `frontend-vue`), data research, utility, personal utilities, mobile app, desktop app, Unity, NetSuite, or your own.
+Project types: backend (also `backend-go`, `backend-node`, `backend-rust` and `backend-python`), frontend (also `frontend-react` and `frontend-vue`), data research, utility, personal utilities, mobile app, desktop app, Unity, NetSuite, or your own.
 
 One agent is included. `netsuite-engineer` helps with NetSuite scripts. It reads and writes files and runs no commands.
 
