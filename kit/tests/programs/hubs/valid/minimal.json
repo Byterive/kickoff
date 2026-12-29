@@ -1,9 +1,0 @@
-{
-  "schema": 1,
-  "kind": "devharbor-hub",
-  "program": {
-    "key": "solo",
-    "name": "Solo",
-    "prefix": "SOLO"
-  }
-}
