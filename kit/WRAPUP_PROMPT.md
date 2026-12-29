@@ -3,7 +3,7 @@ title: Wrap-up prompt
 summary: Closing message to send at the end of every thread so knowledge, status and indexes are saved before the thread is closed.
 keywords: [wrap-up, handover, close thread, update docs]
 status: confirmed
-updated: 2026-11-14
+updated: 2026-12-24
 ---
 
 # Wrap-up prompt
@@ -51,6 +51,8 @@ Wrap up this thread:
     write "nothing uncommitted" when it is clean) and put the latest commit (`git log -1 --format='%h %cs'`) in "Stopped at"; never copy the old text. With the plan tier, list the next steps by step id from
     `python "${CLAUDE_PLUGIN_ROOT}/kit/tools/plan.py" next --count 3` (ids, not copied dates: /resume reads the live plan) plus anything I said.
     Waiting on me: when something only I can do is open (decide, test or approve), keep or add a section `**Waiting on you:**` on its own line in NEXT.md, then one line per item: `decide|test|approve: text (since YYYY-MM-DD)`. A line already there keeps its date; a new line gets today's date; remove lines I have done. No file paths, e-mail addresses, keys or passwords in the text. Leave the section out when nothing waits on me.
+    Pinned rules: a `**Pinned rules:**` section at the top of NEXT.md holds at most 5 rules I approved. Copy it over unchanged. Never add,
+    reword, drop or reorder a rule yourself: propose a change as a numbered question. Leave the section out when I approved none.
 13. Program hubs (only when .kickoff/programs.json exists; otherwise skip; kit/PROGRAMS_CONTRACT.md): if this thread
     answered or closed a hub message, or raised something the program must know (a request, decision or fyi), list each as a
     numbered draft (hub, to, type, refs, reply_to, text) and ask me first. For each one I approve, run

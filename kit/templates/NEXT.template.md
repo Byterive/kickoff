@@ -9,6 +9,8 @@ saved: wrapup
 
 # NEXT
 
+<!-- Optional, at most 5 lines, only rules the owner approved word for word: add a bold line "Pinned rules:" on its own line here at the top,
+then one line per rule starting with "- ". /kickoff:resume restates them. No file paths or secrets. -->
 **Stopped at:** <one line>
 **Next 3 steps:**
 1. 

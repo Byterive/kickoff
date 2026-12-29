@@ -46,7 +46,7 @@ Start: `/kickoff:status` -> work -> `/kickoff:wrapup`.
 | Command says unknown / skill not found | Plugin prefix missing | Use the full name `/kickoff:wrapup`, not `/wrapup` |
 | `/plugin` marketplace add fails | Wrong source or invalid JSON | Use `/plugin marketplace add Byterive/kit` (or the folder of a local clone of that repo); check its `.claude-plugin/marketplace.json` exists |
 | Claude cannot find the kit or profile files | Skill path not resolved | The kit is the plugin's `kit/` folder (`${CLAUDE_PLUGIN_ROOT}/kit`). Run `/plugin`, confirm kickoff is enabled, start a new session. Outside Claude, set `CLAUDE_PLUGIN_ROOT` or put the kit path in `.kickoff/kit_path` |
-| `python` not recognized | Python not on PATH | Install Python or run `py tools/build_index.py`; the optional guards fail silently if Python is missing |
+| `python` not recognized | Python not on PATH | Install Python or run `py tools/build_index.py`; the optional guards do not work without Python, and on Windows without Git Bash a failing PreToolUse guard blocks the command |
 | `check_budgets` reports missing frontmatter | A `.md` has no header | Ask Claude to add title/summary/keywords/status/updated, or add `README.md`/`CLAUDE.md` (already exempt) |
 | Budget fails: file too long / too many files | Over 300 lines or 15 .md per folder | Ask Claude to split into focused files or subfolders. Do not raise the limit unless it is justified |
 | INDEX.md out of date | Not regenerated | Run `/kickoff:reindex`. Never edit INDEX.md by hand |
@@ -61,6 +61,10 @@ Start: `/kickoff:status` -> work -> `/kickoff:wrapup`.
 
 
 New in 1.5.0: program hubs (optional). A hub folder holds the shared goals, decisions and messages for several projects, and DevHarbor reads it. A member project has `.kickoff/programs.json`. `/kickoff:resume` then shows a "Program inbox" with the open requests and decisions addressed to it and the hub goals linked to its plan, `/kickoff:wrapup` asks before adding answers or new messages as new files in the hub, and `/kickoff:doctor` warns about a missing hub or an unknown member key. For a new hub, pick profile custom and answer Yes to "Program hub": `programs.py hub-init` lists the missing hub files, writes them only with `--apply` and never touches `program.json`. Contract: `kit/PROGRAMS_CONTRACT.md`.
+
+New in 1.8.0: an optional compaction guard. When Claude Code compacts a session in a kickoff project, it tells the summary what to keep (decisions, open questions, open tasks, changed files) and then shows Claude `NEXT.md` and the git state again. It writes no files, so `/kickoff:checkpoint` is still how you save. It runs only if you add it to your settings: see "Optional guards" below. `NEXT.md` can also start with a `**Pinned rules:**` section, at most 5 rules you approved, which `/kickoff:resume` restates each time.
+
+New in 1.6.1: the doctor and the guide prompts find guidebook through the installed plugin's `scripts/guidebook` when no `guidebook` command is on PATH.
 
 New in 1.6.0: card schema 2 is opt-in (`/kickoff:card --schema 2`, or a `.kickoff/card_schema` file holding `2`; plain UTF-8, no BOM). Schema 1 stays the default. Contract: `kit/CARD_SCHEMA_2.md`.
 
@@ -84,13 +88,14 @@ New in 1.0: `/kickoff:kickoff` (replaces bootstrap), `/kickoff:resume`, `/kickof
 
 # Optional guards
 
-From 1.7.0 the plugin registers no Claude Code hooks, so it installs in Claude Code, Cowork and claude.ai alike and meets the plugin directory's rules. The three guards that 1.6 ran as hooks are still in the plugin, in `kit/guards/`, for Claude Code users who want them. Nothing runs them unless you add them yourself.
+From 1.7.0 the plugin registers no Claude Code hooks. It is made for Claude Code; we have not tested it in Cowork or claude.ai. The three guards that 1.6 ran as hooks are still in the plugin, in `kit/guards/`, for Claude Code users who want them. A fourth, the compaction guard, is new in 1.8.0. Nothing runs them unless you add them yourself.
 
 | Script | Hook event | What it does |
 |---|---|---|
 | `block_rm_rf.py` | PreToolUse, matchers `Bash` and `PowerShell` | Blocks common recursive forced deletes so Claude asks you first |
 | `block_claude_coauthor.py` | PreToolUse, matchers `Bash` and `PowerShell` | Blocks a commit or PR command that adds a Claude co-author or Generated-with line (unless `.kickoff/attribution.json` allows it) |
 | `reindex_if_project.py` | Stop | Rebuilds the `INDEX.md` files after each turn, in kickoff projects only |
+| `compact_handoff.py` | PreCompact, and SessionStart with matcher `compact` | Tells the compaction summary what to keep, then shows Claude `NEXT.md` and the git state again, in kickoff projects only; writes no files |
 
 To use one, add it to the `hooks` section of your own `~/.claude/settings.json`, with the full path to the installed plugin folder (`/plugin` shows where it is). For example:
 
@@ -104,4 +109,19 @@ To use one, add it to the `hooks` section of your own `~/.claude/settings.json`,
 }
 ```
 
-The plugin folder changes when kickoff updates, so check the path after an update. `KICKOFF_DISABLED_HOOKS` (`rmrf`, `coauthor`, `reindex`) turns a guard off without editing settings. To strip Claude lines from commit messages without the co-author guard, copy `kit/tools/commit-msg.sample` to `.git/hooks/commit-msg`. `/kickoff:doctor` checks that git hook, not a guard in your settings.
+The compaction guard needs two entries:
+
+```json
+{
+  "hooks": {
+    "PreCompact": [
+      { "hooks": [ { "type": "command", "command": "python \"<kickoff plugin folder>/kit/guards/compact_handoff.py\"; exit 0", "timeout": 30 } ] }
+    ],
+    "SessionStart": [
+      { "matcher": "compact", "hooks": [ { "type": "command", "command": "python \"<kickoff plugin folder>/kit/guards/compact_handoff.py\"; exit 0", "timeout": 30 } ] }
+    ]
+  }
+}
+```
+
+Write the folder with forward slashes, also on Windows: a single backslash breaks the JSON. If your system has only `python3` (as on Ubuntu), write `python3` instead of `python`. The plugin folder changes when kickoff updates, so correct the path after every update. Python exits with code 2 when the script is not there, and Claude Code reads that as "block": an old path can block every Bash command (the two PreToolUse guards) or keep Claude from stopping (the Stop guard). The compaction entries end in `; exit 0`, so an old path there only switches the guard off. `KICKOFF_DISABLED_HOOKS` (`rmrf`, `coauthor`, `reindex`, `compact`) turns a guard off without editing settings. To strip Claude lines from commit messages without the co-author guard, copy `kit/tools/commit-msg.sample` to `.git/hooks/commit-msg`. `/kickoff:doctor` checks that git hook, not a guard in your settings.

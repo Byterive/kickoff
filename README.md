@@ -8,7 +8,7 @@ Made by [Byterive](https://byterive.com).
 
 NetSuite and integration studio. We connect business systems and share our tools.
 
-Version 1.7.0 · MIT · Works with Claude Code
+Version 1.8.0 · MIT · Works with Claude Code
 
 ## What it does
 
@@ -70,14 +70,15 @@ After a new version is released: `/plugin marketplace update byterive-kit`.
 
 - Every command with its arguments, what it writes and what it asks, plus profiles, hooks, agents and the normal flow: the [kickoff how-to](https://github.com/Byterive/kit/blob/main/docs/howto/01-kickoff.md).
 - Profiles come in families, a main profile plus secondaries that add only what differs: backend (backend-go, backend-python, backend-rust, backend-node), frontend (frontend-react, frontend-vue), data-research (trading-research), utility (personal-utilities). Standalone: unity, netsuite, mobile-app, desktop-app, claude-plugin, or your own custom profile. `/kickoff:profiles` lists them.
-- The plugin registers no Claude Code hooks. `/kickoff:reindex` and `/kickoff:wrapup` rebuild the `INDEX.md` files when you run them, with the plugin's own `build_index.py`; they run a project's own `tools/build_index.py` only after you approve that exact file with `/kickoff:trust`. The git pre-commit hook that setup installs runs the project's own copies. Three optional guards (block common recursive forced deletes, block Claude co-author lines in commits, rebuild `INDEX.md` after each turn) are in `kit/guards/` for Claude Code users who add them to their own settings; [GUIDE.md](GUIDE.md) shows how.
+- The plugin registers no Claude Code hooks. `/kickoff:reindex` and `/kickoff:wrapup` rebuild the `INDEX.md` files when you run them, with the plugin's own `build_index.py`; they run a project's own `tools/build_index.py` only after you approve that exact file with `/kickoff:trust`. The git pre-commit hook that setup installs runs the project's own copies. Four optional guards (block common recursive forced deletes, block Claude co-author lines in commits, rebuild `INDEX.md` after each turn, show Claude `NEXT.md` and the git state again after a compaction) are in `kit/guards/` for Claude Code users who add them to their own settings; [GUIDE.md](GUIDE.md) shows how.
 - Setup also merges deny rules into the project's `.claude/settings.json` and installs a git pre-commit hook. Saved profiles go to `~/.claude/kickoff/profiles/`, and approvals from `/kickoff:trust` to `~/.claude/kickoff/trust.json`, outside the project.
+- `NEXT.md` can start with up to 5 pinned rules that you approved: checkpoint and wrap-up are told to keep them word for word, and `/kickoff:resume` repeats them.
 - Three review agents are included: `verifier`, `backtest-skeptic` and `netsuite-engineer`.
 
 ## Needs and limits
 
 - Python 3 (standard library only) for the tools.
-- Plugin switches are not available in Cowork projects.
+- Made for Claude Code. We have not tested it in Cowork or claude.ai, and plugin switches are not available in Cowork projects.
 - Profiles may suggest companion plugins by name, such as Unity's own skills and frontend-design. Third-party ones are not made or endorsed by us, and nothing is installed without your yes.
 - The clarity rule (Claude asks first when a requirement is new) is advice to Claude, not a blocking hook.
 - Privacy: see [PRIVACY.md](PRIVACY.md).

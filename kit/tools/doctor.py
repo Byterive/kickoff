@@ -392,7 +392,7 @@ else:
 # 8. optional guards (the plugin registers no Claude Code hooks; you add kit/guards/ scripts to your own settings if you want them)
 dis = os.environ.get("KICKOFF_DISABLED_HOOKS", "")
 rep("OK", f"optional guards switched off via KICKOFF_DISABLED_HOOKS: {dis}" if dis else
-    "the plugin registers no Claude Code hooks; optional guards are in kit/guards/ (KICKOFF_DISABLED_HOOKS=reindex,coauthor,rmrf turns off the ones you added)")
+    "the plugin registers no Claude Code hooks; optional guards are in kit/guards/ (KICKOFF_DISABLED_HOOKS=reindex,coauthor,rmrf,compact turns off the ones you added)")
 
 fails, warns = res.count("FAIL"), res.count("WARN")
 print(f"\n{fails} fail, {warns} warn")

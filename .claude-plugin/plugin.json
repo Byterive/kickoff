@@ -1,6 +1,6 @@
 {
   "name": "kickoff",
-  "version": "1.7.0",
+  "version": "1.8.0",
   "description": "Start any project in one command: brief interview, per-project plugin set, folders, status, decisions, gitignore, health check, resume and wrap-up. Built-in and custom profiles, optional safety guards, three review agents.",
   "author": {
     "name": "Byterive",

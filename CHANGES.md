@@ -1,10 +1,19 @@
 ---
-title: Changes in 1.7.0, 1.6.1, 1.6.0, 1.5.0, 1.4.6, 1.4.5, 1.4.4, 1.4.3, 1.4.2, 1.4.1, 1.4.0 and 1.3.0
-summary: What changed in kickoff 1.7.0 (no Claude Code hooks registered, listing icon and links), 1.6.1 (guidebook found without a PATH bin/ folder, author name Byterive, shorter README), 1.6.0 (three file-handling fixes, corrected wording and the opt-in card schema 2), 1.5.0 (program hubs, project card, sibling view, saved profiles, trust for the Stop hook, idea2spec), 1.4.1 (safety fixes from the guidebook project), 1.4.0 (clarity rule, requirements ledger, status sections) and 1.3.0 (defect fixes D1 to D10 and the shared plan file), files created and changed, behaviour changes, decisions taken, and how to update the installed plugin.
-keywords: [changes, release, 1.7.0, guards, 1.6.1, 1.6.0, schema 2, 1.5.0, programs, hub, card, siblings, trust, idea2spec, 1.4.1, 1.4.0, 1.3.0, clarity, requirements, plan, hooks, proj_toggle]
+title: Changes in 1.8.0, 1.7.0, 1.6.1, 1.6.0, 1.5.0, 1.4.6, 1.4.5, 1.4.4, 1.4.3, 1.4.2, 1.4.1, 1.4.0 and 1.3.0
+summary: What changed in kickoff 1.8.0 (pinned rules in NEXT.md, an optional compaction guard, NetSuite environments table), 1.7.0 (no Claude Code hooks registered, listing icon and links), 1.6.1 (guidebook found without a PATH bin/ folder, author name Byterive, shorter README), 1.6.0 (three file-handling fixes, corrected wording and the opt-in card schema 2), 1.5.0 (program hubs, project card, sibling view, saved profiles, trust for the Stop hook, idea2spec), 1.4.1 (safety fixes from the guidebook project), 1.4.0 (clarity rule, requirements ledger, status sections) and 1.3.0 (defect fixes D1 to D10 and the shared plan file), files created and changed, behaviour changes, decisions taken, and how to update the installed plugin.
+keywords: [changes, release, 1.8.0, pinned rules, compaction, 1.7.0, guards, 1.6.1, 1.6.0, schema 2, 1.5.0, programs, hub, card, siblings, trust, idea2spec, 1.4.1, 1.4.0, 1.3.0, clarity, requirements, plan, hooks, proj_toggle]
 status: confirmed
-updated: 2026-12-28
+updated: 2026-12-29
 ---
+
+# kickoff 1.8.0 changes (2026-12-29)
+
+- New optional guard `kit/guards/compact_handoff.py`, for kickoff projects only. Before a compaction it tells the summary what to keep; after it, it shows Claude `NEXT.md` (quoted as project data, cut at 5,000 characters) and the live git state. It writes no files and does not record decisions or tasks itself. The plugin does not register it: GUIDE.md ("Optional guards") shows the settings to add. Off switch: `KICKOFF_DISABLED_HOOKS=compact`. Tests: `kit/tools/test_compact_hook.py`.
+- NEXT.md can hold a `**Pinned rules:**` section: at most 5 rules you approved. `/kickoff:checkpoint` and `/kickoff:wrapup` are told to keep it word for word, and `/kickoff:resume` restates it.
+- The `netsuite` profile has an Environments table: account alias, sandbox or production, auth id name, and where the credentials are kept. Account IDs still stay out of the files.
+- `/kickoff:plugins` points to `claude plugin details <name>` for a plugin's estimated token cost.
+- Setup finds guidebook through the installed plugin's `scripts/guidebook` when no `guidebook` command is on PATH, as the doctor and the wrap-up already do.
+- GUIDE.md and README say that kickoff is not tested in Cowork or claude.ai; GUIDE.md said it installs there.
 
 # kickoff 1.7.0 changes (2026-12-28)
 

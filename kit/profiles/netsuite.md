@@ -3,7 +3,7 @@ title: NetSuite profile
 summary: Folder skeleton, status tables, budgets and never-do rules for NetSuite customization projects (SuiteScript, records, workflows).
 keywords: [netsuite, suitescript, saved search, workflow, sandbox]
 status: confirmed
-updated: 2026-10-17
+updated: 2026-12-24
 ---
 
 # Profile: netsuite
@@ -16,6 +16,7 @@ docs/requirements | docs/scripts (one note per SuiteScript: type, trigger, recor
 script_id, script_type (UserEvent/Client/Suitelet/MapReduce/Scheduled/RESTlet), record_type, env (sandbox/prod), deployment_id, api_version
 
 ## PROJECT_STATUS.md tables
+- Environments: account alias | sandbox or production | auth id name | where the credentials are kept | notes (never the account ID, a token or a password; if an auth id name contains the account ID, write an alias)
 - Customizations: name | type | script_id/internal ID | env | status (DESIGN/DEV/SANDBOX-TESTED/PROD) | doc link
 - Deployments: date | item | from env -> to env | by | rollback plan
 - Test cases: scenario | env | expected | actual | pass/fail
